@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "host": "hamid.localhost",
+  "template": "hamid-diamond",
+  "presentation": "Diamond Atelier",
+  "image": "hamid-api:hamid-6ebc45ee25-20261129-v7",
+  "checks": [
+    "Go formatting, vet, all unit/HTTP tests and build",
+    "241 frontend tests passed, zero skipped, two test-file workers",
+    "17 targeted navigation/card tests passed",
+    "initial HTML renders asymmetric Atelier cover and four selected cards",
+    "all five live dock destinations and current destination",
+    "mobile drawer open/close",
+    "size M, unavailable XL, basket add/remove and live count",
+    "existing catalog and stock preserved"
+  ],
+  "browser": {
+    "mobile320": {
+      "width": 320,
+      "scrollWidth": 305
+    },
+    "mobile390": {
+      "width": 390,
+      "scrollWidth": 375,
+      "navBackground": "rgb(16, 46, 35)",
+      "navDestinations": 5
+    },
+    "tablet768": {
+      "width": 768,
+      "scrollWidth": 753
+    },
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "brokenImages": 0
+  },
+  "screenshots": [
+    "design/hamid/atelier-mobile-390.jpg",
+    "design/hamid/atelier-desktop.jpg"
+  ]
+}

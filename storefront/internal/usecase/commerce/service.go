@@ -3,26 +3,27 @@ package commerce
 import (
 	"context"
 	"fmt"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/google/uuid"
 	"net/url"
-	"regexp"
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/google/uuid"
 )
 
 type Service struct {
-	repo     Repository
-	payments PaymentRegistry
-	origin   string
+	repo               Repository
+	payments           PaymentRegistry
+	origin             string
+	NotificationTester NotificationTestSender
 }
 
 func (s *Service) Settings(ctx context.Context) (shop.Settings, error) {
 	return s.repo.Settings(ctx, false)
 }
 
-// Catalog collections are always arrays at the application boundary, including
+// Catalog lists are always arrays at the application boundary, including
 // products stored before optional attachment rules were configured.
 func catalogProduct(p shop.Product) shop.Product {
 	if p.Variants == nil {
@@ -30,6 +31,9 @@ func catalogProduct(p shop.Product) shop.Product {
 	}
 	if p.Attachments == nil {
 		p.Attachments = []shop.AttachmentRule{}
+	}
+	if p.Tags == nil {
+		p.Tags = []string{}
 	}
 	return p
 }
@@ -50,7 +54,6 @@ func (s *Service) Product(ctx context.Context, id string) (shop.Product, error) 
 	p, err := s.repo.Product(ctx, id)
 	return catalogProduct(p), err
 }
-func (s *Service) Articles(ctx context.Context) ([]shop.Article, error) { return s.repo.Articles(ctx) }
 func (s *Service) SaveProduct(ctx context.Context, u shop.User, p shop.Product) error {
 	if !u.CanManage() {
 		return shop.ErrForbidden
@@ -63,10 +66,27 @@ func (s *Service) SaveProduct(ctx context.Context, u shop.User, p shop.Product) 
 			p.Variants[i].ID = uuid.NewString()
 		}
 	}
+	if err := p.ValidateAttributes(); err != nil {
+		return err
+	}
+	p.NormalizeVariantLabels()
 	if err := p.Validate(); err != nil {
 		return err
 	}
+	p.Tags = shop.NormalizeCatalogLabels(p.Tags)
 	return s.repo.Atomic(ctx, func(ctx context.Context) error {
+		if resolver, ok := s.repo.(interface {
+			ResolveProductTaxonomy(context.Context, shop.Product) (shop.Product, error)
+		}); ok {
+			var err error
+			p, err = resolver.ResolveProductTaxonomy(ctx, p)
+			if err != nil {
+				return err
+			}
+			if err = p.Validate(); err != nil {
+				return err
+			}
+		}
 		if err := s.repo.SaveProduct(ctx, p); err != nil {
 			return err
 		}
@@ -74,24 +94,19 @@ func (s *Service) SaveProduct(ctx context.Context, u shop.User, p shop.Product) 
 	})
 }
 
-var colorRE = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
-
 func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Settings) error {
-	if err := next.ValidateContent(); err != nil {
-		return err
-	}
-	if err := validateMerchandising(next); err != nil {
-		return err
-	}
 	if !u.CanManage() {
 		return shop.ErrForbidden
 	}
-	for key, value := range next.Content {
-		if len(key) > 50 || len(value) > 8000 {
-			return shop.ErrInvalid
-		}
+	var err error
+	next.EnamadHTML, err = shop.SanitizeEnamad(next.EnamadHTML)
+	if err != nil {
+		return err
 	}
-	if strings.TrimSpace(next.Name) == "" || len(next.Name) > 200 || !colorRE.MatchString(next.Accent) || next.Shipping < 0 || next.Shipping > 1_000_000_000_000 || next.FreeShipping < 0 || next.FreeShipping > 1_000_000_000_000_000 {
+	if err := next.Validate(); err != nil {
+		return err
+	}
+	if strings.TrimSpace(next.Name) == "" || len(next.Name) > 200 || next.Shipping < 0 || next.Shipping > 1_000_000_000_000 || next.FreeShipping < 0 || next.FreeShipping > 1_000_000_000_000_000 {
 		return shop.ErrInvalid
 	}
 	if next.Logo != "" && !strings.HasPrefix(next.Logo, "/assets/") && !strings.HasPrefix(next.Logo, "/media/") {
@@ -99,7 +114,10 @@ func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Setti
 	}
 	if next.GapchiURL != "" {
 		v, e := url.Parse(next.GapchiURL)
-		if e != nil || v.Scheme != "https" || v.Host == "" || v.User != nil || v.RawQuery != "" || v.Fragment != "" {
+		origin, _ := url.Parse(s.origin)
+		local := func(host string) bool { return host == "localhost" || strings.HasSuffix(host, ".localhost") }
+		localHTTP := e == nil && v.Scheme == "http" && local(v.Hostname()) && origin != nil && local(origin.Hostname())
+		if e != nil || v.Scheme != "https" && !localHTTP || v.Host == "" || v.User != nil || v.RawQuery != "" || v.Fragment != "" {
 			return shop.ErrInvalid
 		}
 	}
@@ -112,14 +130,22 @@ func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Setti
 			return shop.ErrConflict
 		}
 		if u.Role != "admin" {
-			next.Theme = old.Theme
+			next.OrderNotifications = old.OrderNotifications
+			next.EnamadHTML = old.EnamadHTML
 			next.Modules = old.Modules
+			next.Gateways = old.Gateways
+			next.GapchiURL, next.GapchiChannel = old.GapchiURL, old.GapchiChannel
+			next.GapchiIdentitySecret, next.ClearGapchiIdentitySecret = old.GapchiIdentitySecret, false
+			next.Torob = old.Torob
+			next.SnappShop = old.SnappShop
 		}
-		if _, ok := shop.FindTheme(next.Theme); !ok {
-			return shop.ErrInvalid
-		}
+		// Merchandising is edited through the collection operation so a branding
+		// form cannot silently remove a seller's collections.
+		next.Collections = old.Collections
+		next.Banners = old.Banners
+		next.Theme = next.Theme.Defaults()
 		seen := map[string]bool{}
-		if len(next.Gateways) != len(old.Gateways) {
+		if len(next.Gateways) > 16 {
 			return shop.ErrInvalid
 		}
 		for i := range next.Gateways {
@@ -129,15 +155,26 @@ func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Setti
 				return shop.ErrInvalid
 			}
 			seen[g.ID] = true
-			foundDescriptor := false
-			for _, existing := range old.Gateways {
-				if existing.ID == g.ID {
-					g.Name = existing.Name
-					g.BNPL = existing.BNPL
-					foundDescriptor = true
+			// Adapter metadata cannot be forged by an admin settings request.
+			if registry, ok := s.payments.(interface {
+				NormalizeGateway(shop.Gateway) shop.Gateway
+			}); ok {
+				*g = registry.NormalizeGateway(*g)
+			} else {
+				for _, existing := range old.Gateways {
+					if existing.ID == g.ID {
+						g.BNPL, g.Sandbox = existing.BNPL, existing.Sandbox
+						if existing.Sandbox {
+							g.Credential = existing.Credential
+						}
+					}
 				}
 			}
-			if !foundDescriptor {
+			g.Name = strings.TrimSpace(g.Name)
+			if g.Name == "" {
+				g.Name = g.ID
+			}
+			if g.Name == "" || len(g.Name) > 200 || len(g.Credential) > 10000 || len(g.Policy.Products) > 500 || len(g.Policy.Variants) > 500 {
 				return shop.ErrInvalid
 			}
 			if g.Policy.Mode != "all" && g.Policy.Mode != "blacklist" && g.Policy.Mode != "whitelist" {
@@ -148,6 +185,10 @@ func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Setti
 					g.Credential = before.Credential
 				}
 			}
+			if err := s.updateGatewayCredentials(g); err != nil {
+				return err
+			}
+
 			if g.Enabled {
 				if validator, ok := p.(interface{ ValidateConfiguration(shop.Gateway) error }); ok {
 					if e := validator.ValidateConfiguration(*g); e != nil {
@@ -165,6 +206,32 @@ func (s *Service) SaveSettings(ctx context.Context, u shop.User, next shop.Setti
 			next.Torob.WebhookToken = old.Torob.WebhookToken
 		}
 		next.Torob.ClearToken = false
+		if next.SnappShop.ClearToken {
+			next.SnappShop.Token = ""
+		} else if next.SnappShop.Token == "" {
+			next.SnappShop.Token = old.SnappShop.Token
+		}
+		next.SnappShop.ClearToken = false
+		if next.ClearGapchiIdentitySecret {
+			next.GapchiIdentitySecret = ""
+		} else if next.GapchiIdentitySecret == "" {
+			next.GapchiIdentitySecret = old.GapchiIdentitySecret
+		}
+		next.ClearGapchiIdentitySecret = false
+		next.OrderNotifications = next.OrderNotifications.Normalized()
+		if next.OrderNotifications.ClearToken {
+			next.OrderNotifications.BotToken = ""
+		} else if next.OrderNotifications.BotToken == "" && next.OrderNotifications.Provider == old.OrderNotifications.Provider {
+			next.OrderNotifications.BotToken = old.OrderNotifications.BotToken
+		}
+		next.OrderNotifications.ClearToken = false
+		next.OrderNotifications.Configured = next.OrderNotifications.BotToken != ""
+		if err := next.OrderNotifications.ValidateReady(); err != nil {
+			return err
+		}
+		if next.SnappShop.Enabled && len(next.SnappShop.Token) < 24 {
+			return fmt.Errorf("%w: توکن خروجی کاتالوگ باید حداقل ۲۴ نویسه باشد", shop.ErrInvalid)
+		}
 		next.Revision++
 		if err = s.repo.SaveSettings(ctx, next); err != nil {
 			return err
@@ -187,6 +254,25 @@ func (s *Service) SaveCampaign(ctx context.Context, u shop.User, d shop.Discount
 		d.ID = uuid.NewString()
 	}
 	d.Code = strings.ToUpper(strings.TrimSpace(d.Code))
+	if err := shop.ValidateCatalogLabels(d.Categories, 50); err != nil {
+		return err
+	}
+	if err := shop.ValidateCatalogLabels(d.Tags, 50); err != nil {
+		return err
+	}
+	d.Categories, d.Tags = shop.NormalizeCatalogLabels(d.Categories), shop.NormalizeCatalogLabels(d.Tags)
+	if len(d.Categories) > 0 {
+		categories, err := s.Categories(ctx, u)
+		if err != nil {
+			return err
+		}
+		for _, label := range d.Categories {
+			if !slices.ContainsFunc(categories, func(c shop.Category) bool { return shop.NormalizeCatalogLabel(c.Name) == label }) {
+				return fmt.Errorf("%w: دسته‌بندی انتخاب‌شده پیدا نشد", shop.ErrInvalid)
+			}
+		}
+	}
+	d.StartsAt, d.EndsAt = d.StartsAt.UTC(), d.EndsAt.UTC()
 	if d.MinQuantity < 0 || d.BuyQuantity < 0 || d.FreeQuantity < 0 || (d.Kind == "buy_x_get_y" && (d.BuyQuantity < 1 || d.FreeQuantity < 1)) {
 		return shop.ErrInvalid
 	}
@@ -267,7 +353,7 @@ func (s *Service) quote(ctx context.Context, u shop.User, lines []shop.CartLine,
 				return q, fmt.Errorf("%w: تعداد فایل «%s» باید بین %d و %d باشد", shop.ErrInvalid, rule.Label, rule.Min*n, rule.Max*n)
 			}
 		}
-		q.Lines = append(q.Lines, shop.OrderLine{Slug: p.Slug, ProductID: p.ID, VariantID: v.ID, Name: p.Name, Variant: v.Name, Price: v.Price, Quantity: l.Quantity, Attachments: l.Attachments, Rules: rules})
+		q.Lines = append(q.Lines, shop.OrderLine{Slug: p.Slug, Category: p.Category, CategoryPath: slices.Clone(p.CategoryPath), Tags: slices.Clone(p.Tags), Brand: p.Brand, ProductID: p.ID, VariantID: v.ID, Name: p.Name, Variant: p.VariantLabel(v), Price: v.Price, Quantity: l.Quantity, Attachments: l.Attachments, Rules: rules})
 		q.Subtotal += v.Price * int64(l.Quantity)
 		grams += p.WeightGrams * l.Quantity
 	}
@@ -351,7 +437,7 @@ func (s *Service) quote(ctx context.Context, u shop.User, lines []shop.CartLine,
 			continue
 		}
 		allowed := true
-		if g.BNPL {
+		if g.BNPL || g.Policy.Mode != "" {
 			for _, l := range q.Lines {
 				if !g.Policy.Allows(l.ProductID, l.VariantID) {
 					allowed = false
@@ -448,7 +534,6 @@ func (s *Service) Checkout(ctx context.Context, u shop.User, in Checkout) (shop.
 			out.Status = "processing"
 			out.Gateway = "free"
 			out.Reference = "FREE-" + out.ID[:8]
-			out.PaymentURL = "/account?paid=" + out.ID
 		}
 		savedSettings, configErr := s.repo.Settings(ctx, false)
 		if configErr != nil {
@@ -482,14 +567,8 @@ func (s *Service) Checkout(ctx context.Context, u shop.User, in Checkout) (shop.
 	if out.Gateway == "free" {
 		return out, out.PaymentURL, nil
 	}
-	settings, err := s.Settings(ctx)
-	if err != nil {
-		return out, "", err
-	}
-	gateway := out.GatewayConfig
-	_ = settings
 	provider, _ := s.payments.Provider(out.Gateway)
-	res, err := provider.Request(ctx, gateway, PaymentRequest{OrderID: out.ID, Amount: out.Quote.Total, Phone: u.Phone, Shipping: out.Quote.Shipping, Discount: out.Quote.Discount, Origin: s.origin, IP: in.ClientIP, Callback: s.origin + "/payment/callback/" + out.ID, Lines: out.Quote.Lines})
+	res, err := provider.Request(ctx, out.GatewayConfig, PaymentRequest{OrderID: out.ID, Amount: out.Quote.Total, Phone: u.Phone, Shipping: out.Quote.Shipping, Discount: out.Quote.Discount, Origin: s.origin, IP: in.ClientIP, Callback: s.origin + "/payment/callback/" + out.ID, Lines: out.Quote.Lines, Address: out.Address})
 	if err != nil {
 		return out, "", fmt.Errorf("ارتباط با درگاه کامل نشد. سفارش %s ذخیره شد؛ از پنل سفارش‌ها پیگیری کنید", out.ID[:8])
 	}
@@ -499,12 +578,18 @@ func (s *Service) Checkout(ctx context.Context, u shop.User, in Checkout) (shop.
 		if e != nil {
 			return e
 		}
+		if current.Status != "awaiting_payment" || current.PaymentStatus != "pending" {
+			return shop.ErrConflict
+		}
 		current.Authority = res.Authority
 		current.PaymentURL = res.URL
 		out = current
 		return s.repo.SaveOrder(ctx, current)
 	})
-	return out, res.URL, err
+	if err != nil {
+		return out, "", err
+	}
+	return out, res.URL, nil
 }
 func (s *Service) Verify(ctx context.Context, id string) (shop.Order, error) {
 	o, e := s.repo.Order(ctx, id, false)
@@ -514,22 +599,19 @@ func (s *Service) Verify(ctx context.Context, id string) (shop.Order, error) {
 	if o.PaymentStatus == "paid" {
 		return o, nil
 	}
-	if o.Authority == "" {
+	if o.Authority == "" || o.PaymentStatus != "pending" {
 		return o, shop.ErrConflict
 	}
-	settings, e := s.Settings(ctx)
-	if e != nil {
-		return o, e
-	}
-	g := o.GatewayConfig
-	_ = settings
 	p, ok := s.payments.Provider(o.Gateway)
 	if !ok {
 		return o, shop.ErrInvalid
 	}
-	ref, e := p.Verify(ctx, g, o)
+	ref, e := p.Verify(ctx, o.GatewayConfig, o)
 	if e != nil {
 		return o, e
+	}
+	if strings.TrimSpace(ref) == "" {
+		return o, fmt.Errorf("%w: تأیید پرداخت بدون شماره پیگیری معتبر نیست", shop.ErrInvalid)
 	}
 	e = s.repo.Atomic(ctx, func(ctx context.Context) error {
 		current, e := s.repo.Order(ctx, id, true)
@@ -539,6 +621,9 @@ func (s *Service) Verify(ctx context.Context, id string) (shop.Order, error) {
 		if current.PaymentStatus == "paid" {
 			o = current
 			return nil
+		}
+		if current.PaymentStatus != "pending" {
+			return shop.ErrConflict
 		}
 		expired := current.Status == "expired"
 		current.PaymentStatus = "paid"
@@ -554,8 +639,18 @@ func (s *Service) Verify(ctx context.Context, id string) (shop.Order, error) {
 		if e = s.repo.SaveOrder(ctx, current); e != nil {
 			return e
 		}
+		if err := s.repo.Audit(ctx, "gateway", "payment.verified", id); err != nil {
+			return err
+		}
+		if events, ok := s.repo.(interface {
+			EnqueuePaidOrderNotification(context.Context, shop.Order) error
+		}); ok {
+			if err := events.EnqueuePaidOrderNotification(ctx, current); err != nil {
+				return err
+			}
+		}
 		o = current
-		return s.repo.Audit(ctx, "gateway", "payment.verified", id)
+		return nil
 	})
 	return o, e
 }
@@ -682,6 +777,9 @@ func (s *Service) CancelOrder(ctx context.Context, u shop.User, id string) error
 		o, e := s.repo.Order(ctx, id, true)
 		if e != nil {
 			return e
+		}
+		if o.LegacySource != "" {
+			return fmt.Errorf("سفارش منتقل‌شده از فروشگاه قبلی نیازمند رسیدگی دستی است")
 		}
 		if o.UserID != u.ID && !u.CanManage() {
 			return shop.ErrForbidden

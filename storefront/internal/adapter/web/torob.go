@@ -1,6 +1,7 @@
 package web
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/PouryDev/storefront/internal/adapter/torob"
@@ -38,7 +39,7 @@ func (s *Server) torobRoutes(m *http.ServeMux) {
 		}
 		result, err := s.Feed.Read(r.Context(), in)
 		if err != nil {
-			if err == shop.ErrInvalid {
+			if errors.Is(err, shop.ErrInvalid) {
 				jsonOut(w, 400, map[string]string{"error": "invalid request parameters"})
 			} else {
 				failure(w, err)
@@ -49,16 +50,24 @@ func (s *Server) torobRoutes(m *http.ServeMux) {
 		for _, p := range result.Products {
 			products = append(products, torob.MapProduct(s.Origin, p))
 		}
-		var cursor *string
-		if in.Sort == "product_id_desc" && len(products) == 100 {
-			last := products[len(products)-1].ID
-			cursor = &last
+		type feedResponse struct {
+			Version    string          `json:"api_version"`
+			Page       int             `json:"current_page,omitempty"`
+			Total      int             `json:"total"`
+			MaxPages   int             `json:"max_pages"`
+			NextCursor *string         `json:"next_cursor"`
+			Products   []torob.Product `json:"products"`
 		}
-		page := 1
+		response := feedResponse{
+			Version: "torob_api_v3", Total: result.Total, MaxPages: max(1, (result.Total+99)/100),
+			NextCursor: result.NextCursor, Products: products,
+		}
 		if in.Page != nil {
-			page = *in.Page
+			response.Page = *in.Page
+		} else if in.Sort != "product_id_desc" {
+			response.Page = 1
 		}
-		jsonOut(w, 200, map[string]any{"api_version": "torob_api_v3", "current_page": page, "total": result.Total, "max_pages": max(1, (result.Total+99)/100), "next_cursor": cursor, "products": products})
+		jsonOut(w, 200, response)
 	})
 	m.HandleFunc("GET /api/seller/torob", s.protected(func(w http.ResponseWriter, r *http.Request, u shop.User) {
 		if s.Feed == nil {
@@ -70,6 +79,6 @@ func (s *Server) torobRoutes(m *http.ServeMux) {
 			failure(w, err)
 			return
 		}
-		jsonOut(w, 200, map[string]any{"endpoint": s.Origin + torobPath, "sitemap": s.Origin + "/sitemap.xml", "sync": status})
+		jsonOut(w, 200, map[string]any{"endpoint": s.Origin + torobPath, "sync": status})
 	}, true))
 }

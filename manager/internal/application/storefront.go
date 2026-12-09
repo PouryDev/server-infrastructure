@@ -3,9 +3,11 @@ package application
 import (
 	"context"
 	"fmt"
-	"github.com/PouryDev/server-infrastructure/manager/internal/domain"
 	"regexp"
+	"slices"
 	"strings"
+
+	"github.com/PouryDev/server-infrastructure/manager/internal/domain"
 )
 
 type StorefrontRunner interface {
@@ -25,11 +27,8 @@ func (s *Storefront) Catalog(ctx context.Context) (domain.StorefrontCatalog, err
 }
 func (s *Storefront) Create(ctx context.Context, actor string, in domain.StorefrontSpec) (domain.StorefrontJob, error) {
 	var zero domain.StorefrontJob
-	if in.Accent != "" && !regexp.MustCompile(`^#[0-9a-fA-F]{6}$`).MatchString(in.Accent) {
-		return zero, fmt.Errorf("invalid brand color")
-	}
-	if !in.Demo && (in.SMSKey == "" || in.SMSTemplate == "") {
-		return zero, fmt.Errorf("configure SMS credentials before creating a live store")
+	if (in.SMSKey == "") != (in.SMSTemplate == "") {
+		return zero, fmt.Errorf("provide both SMS credentials and template, or leave both empty for password login")
 	}
 	if len(in.SMSKey) > 1000 || len(in.SMSTemplate) > 100 || strings.ContainsAny(in.SMSKey+in.SMSTemplate, "\r\n") {
 		return zero, fmt.Errorf("invalid SMS configuration")
@@ -48,28 +47,11 @@ func (s *Storefront) Create(ctx context.Context, actor string, in domain.Storefr
 	if e != nil {
 		return zero, e
 	}
-	image, theme := false, false
-	for _, v := range catalog.Images {
-		if v == in.Image {
-			image = true
-		}
-	}
-	for _, v := range catalog.Themes {
-		if v.ID == in.Theme {
-			theme = true
-		}
-	}
-	if !image || !theme {
-		return zero, fmt.Errorf("choose an available storefront image and theme")
+	if !slices.Contains(catalog.Images, in.Image) {
+		return zero, fmt.Errorf("choose an available storefront image")
 	}
 	for _, m := range in.Modules {
-		found := false
-		for _, v := range catalog.Modules {
-			if v.ID == m {
-				found = true
-			}
-		}
-		if !found {
+		if !slices.ContainsFunc(catalog.Modules, func(module domain.StorefrontModule) bool { return module.ID == m }) {
 			return zero, fmt.Errorf("unknown storefront module")
 		}
 	}

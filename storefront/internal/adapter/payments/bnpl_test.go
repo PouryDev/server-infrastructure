@@ -3,17 +3,27 @@ package payments
 import (
 	"context"
 	"encoding/json"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/PouryDev/storefront/internal/usecase/commerce"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/PouryDev/storefront/internal/usecase/commerce"
 )
 
 func testCredentials() shop.Gateway {
 	return shop.Gateway{Credential: `{"username":"merchant","password":"password","clientId":"client","clientSecret":"secret","merchantId":"123","serviceId":"svc","base":"https://api.snapppay.ir"}`}
 }
+
+func testOnlineCredentials(kind string) shop.Gateway {
+	g := testCredentials()
+	if kind == "torobpay" {
+		g.Credential = strings.Replace(g.Credential, "https://api.snapppay.ir", "https://cpg.torobpay.com", 1)
+	}
+	return g
+}
+
 func TestOnlineBNPLMustSettle(t *testing.T) {
 	for _, kind := range []string{"snappay", "torobpay"} {
 		t.Run(kind, func(t *testing.T) {
@@ -52,10 +62,10 @@ func TestOnlineBNPLMustSettle(t *testing.T) {
 			defer server.Close()
 			b := BNPL{Kind: kind, Client: server.Client(), TestBase: server.URL}
 			o := shop.Order{ID: "order", Authority: "token"}
-			if _, e := b.Verify(context.Background(), testCredentials(), o); e != nil || !verified || !settled {
+			if _, e := b.Verify(context.Background(), testOnlineCredentials(kind), o); e != nil || !verified || !settled {
 				t.Fatal(e, verified, settled)
 			}
-			if _, e := b.Verify(context.Background(), testCredentials(), o); e != nil {
+			if _, e := b.Verify(context.Background(), testOnlineCredentials(kind), o); e != nil {
 				t.Fatal("repeat settled verification", e)
 			}
 		})
@@ -160,6 +170,45 @@ func TestSnappAndTorobHaveSeparateDocumentedCartArithmetic(t *testing.T) {
 		if test.kind == "snappay" && cart["isShipmentIncluded"] != false {
 			t.Fatal("shipping counted incorrectly")
 		}
+	}
+}
+
+func TestTorobPayTokenRequiresProviderAmountAndBindsCallback(t *testing.T) {
+	amount := 120000
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/oauth/token") {
+			_, _ = w.Write([]byte(`{"access_token":"access"}`))
+			return
+		}
+		var in struct {
+			Callback     string `json:"returnURL"`
+			Address      string `json:"address"`
+			Registration string `json:"registration_phone_number"`
+		}
+		if e := json.NewDecoder(r.Body).Decode(&in); e != nil || in.Callback != "https://shop.example/callback?transactionId=order" || in.Address != "خیابان" || in.Registration != "09121234567" {
+			t.Error(in, e)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"successful": true, "response": map[string]any{
+			"paymentToken": "token", "paymentPageUrl": "https://cpg.torobpay.com/checkout", "amount": amount,
+		}})
+	}))
+	defer server.Close()
+	b := BNPL{Kind: "torobpay", Client: server.Client(), TestBase: server.URL}
+	in := commerce.PaymentRequest{OrderID: "order", Callback: "https://shop.example/callback", Phone: "+989121234567", Amount: 120000, Address: shop.Address{Street: "خیابان"}}
+	result, err := b.Request(context.Background(), testOnlineCredentials(b.Kind), in)
+	if err != nil || result.Authority != "token" {
+		t.Fatal(result, err)
+	}
+	amount--
+	if _, err = b.Request(context.Background(), testOnlineCredentials(b.Kind), in); err == nil {
+		t.Fatal("token with different IRR amount accepted")
+	}
+	order := shop.Order{ID: "order", Gateway: "torobpay", Authority: "token", Quote: shop.Quote{Total: in.Amount}}
+	if _, err = BindCallback(order, map[string]string{"transactionId": "order", "state": "OK"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = BindCallback(order, map[string]string{"transactionId": "order", "state": "OK", "amount": "1"}); err == nil {
+		t.Fatal("callback with different amount accepted")
 	}
 }
 

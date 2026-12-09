@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "host": "hamid.localhost",
+  "image": "hamid-api:hamid-6ebc45ee25-20261129-v8",
+  "checks": [
+    "shopping bag icon shared across header, product and dock",
+    "Go tests and build",
+    "243 frontend tests, zero skipped",
+    "28 targeted UI tests",
+    "Escape, close button and backdrop dismissal",
+    "category link navigates and clears background inert state",
+    "focus returns to menu trigger",
+    "separate menu scrolling and fixed footer",
+    "desktop menu remains usable"
+  ],
+  "mobile320": {
+    "width": 320,
+    "scrollWidth": 320,
+    "drawerWidth": 281.59375,
+    "drawerHeight": 568,
+    "menuScroll": 567,
+    "pageScroll": 0,
+    "footerBottom": 568
+  },
+  "mobile390": {
+    "width": 390,
+    "scrollWidth": 390,
+    "drawerWidth": 343.1875,
+    "drawerHeight": 844,
+    "backgroundInertWhileOpen": true
+  },
+  "desktop": {
+    "width": 899,
+    "mobileDrawerDisplay": "none",
+    "backgroundInert": false
+  },
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "screenshots": [
+    "design/hamid/bag-mobile-390.jpg",
+    "design/hamid/sidebar-mobile-390.jpg"
+  ]
+}

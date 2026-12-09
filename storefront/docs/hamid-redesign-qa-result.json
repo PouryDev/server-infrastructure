@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "host": "hamid.localhost",
+  "template": "hamid-diamond",
+  "image": "hamid-api:hamid-6ebc45ee25-20261129-v5",
+  "checks": [
+    "Go formatting, vet, all unit/HTTP tests and build",
+    "real PgBouncer integration tests including three template projections",
+    "240 frontend tests, no skipped tests",
+    "16 targeted frontend tests after final navigation labels",
+    "server-rendered home uses independent hero and product grid",
+    "product data and stock unchanged by release",
+    "size M selection, unavailable XL, guest cart add/remove",
+    "active navigation destination and cart badge"
+  ],
+  "browser": {
+    "mobile320": {
+      "width": 320,
+      "scrollWidth": 305
+    },
+    "mobile390": {
+      "width": 390,
+      "scrollWidth": 375,
+      "logoWidth": 174,
+      "profileStroke": "1.5px",
+      "navLabel": "14px"
+    },
+    "tablet768": {
+      "width": 768,
+      "scrollWidth": 753
+    },
+    "brokenImages": 0
+  },
+  "screenshots": [
+    "design/hamid/diamond-mobile-390.jpg",
+    "design/hamid/diamond-desktop.jpg"
+  ]
+}

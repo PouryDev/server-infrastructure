@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Opt-in full commerce demo QA. Modifies only the named .localhost demo store.
-Leaves labeled delivery/CMS examples and a completed demo order for inspection.
+Leaves labeled delivery examples and a completed demo order for inspection.
 Never accepts a live storefront or a real payment gateway.
 """
 import http.cookiejar
@@ -42,32 +42,20 @@ class Client:
         self.csrf = session['csrf']
         return session['user']
 
-    def boot(self, path):
-        status, page = self.request(path)
-        assert status == 200, (path, status)
-        return json.loads(re.search(r'<script id="boot" type="application/json">(.*?)</script>', page).group(1))
-
-
 seller = Client()
 assert seller.login('+989120000002')['role'] == 'seller'
-settings = seller.boot('/seller')['settings']
+status, settings = seller.request('/api/seller/settings')
+assert status == 200, (status, settings)
 settings['deliveryMethods'] = [
     dict(id='post', name='پست پیشتاز — تعرفه نمونه', kind='shipping', carrier='پست', fee=850000, freeAbove=15000000, minDays=2, maxDays=5, enabled=True),
     dict(id='courier', name='پیک تهران — تعرفه نمونه', kind='courier', carrier='پیک', fee=1500000, cities=['تهران'], minDays=0, maxDays=1, enabled=True),
     dict(id='pickup', name='تحویل حضوری نمونه', kind='pickup', fee=0, pickupAddress='نشانی آزمایشی؛ با هماهنگی فروشگاه', minDays=1, maxDays=2, enabled=True),
 ]
-settings['pages'] = [dict(slug='buying-guide', title='راهنمای خرید', description='از انتخاب کالا تا تحویل سفارش', body='۱. محصول و رنگ یا سایز دلخواه را انتخاب کنید.\n۲. روش تحویل را بررسی کنید.\n۳. وضعیت سفارش را در حساب خود دنبال کنید.', published=True), dict(slug='draft-example', title='پیش‌نویس نمونه', description='', body='PRIVATE_DRAFT_QA_CONTENT', published=False)]
-settings['navigation'] = [dict(label='راهنمای خرید فروشگاه', url='/pages/buying-guide')]
-settings['sections'] = sorted(settings['sections'], key=lambda section: 0 if section['kind'] == 'hero' else 1)
-settings['sections'] = [s for s in settings['sections'] if s.get('title') not in ('خدمات فروشگاه', 'پرسش‌های رایج خرید')]
-settings['sections'] += [dict(kind='benefits', title='خدمات فروشگاه', enabled=True, items=[dict(title='انتخاب روش تحویل', text='پست، پیک محلی و دریافت حضوری؛ هزینه پیش از پرداخت روشن است.'), dict(title='پیگیری خرید', text='وضعیت آماده‌سازی و کد رهگیری در حساب شما در دسترس است.')]), dict(kind='faq', title='پرسش‌های رایج خرید', enabled=True, items=[dict(title='هزینه ارسال چه زمانی مشخص می‌شود؟', text='پس از تکمیل استان و شهر، روش‌های مناسب و هزینهٔ هرکدام نمایش داده می‌شود.'), dict(title='چطور سفارش را پیگیری کنم؟', text='در حساب کاربری، جزئیات سفارش را باز کنید.')])]
 status, out = seller.request('/api/seller/settings', settings)
 assert status == 200, (status, out)
 guest = Client()
-public = guest.boot('/')
-assert 'PRIVATE_DRAFT_QA_CONTENT' not in json.dumps(public)
-assert guest.request('/pages/buying-guide')[0] == 200
-assert guest.request('/pages/draft-example')[0] == 404
+assert guest.request('/')[0] == 404
+assert seller.request('/seller')[0] == 404
 assert guest.request('/torob_api/v3/products', {'page': 1, 'sort': 'date_added_desc'})[0] == 401
 
 customer = Client()
@@ -99,13 +87,9 @@ assert customer.request('/api/customer/returns', dict(orderId=order['id'], reaso
 for state in ('approved', 'received', 'closed'):
     status, out = seller.request('/api/seller/returns/' + order['id'], dict(status=state, note='رسیدگی آزمایشی؛ هیچ بازپرداخت بانکی یا جابه‌جایی واقعی کالا انجام نشده است.'))
     assert status == 200, (status, out)
-assert customer.request('/account/orders/' + order['id'])[0] == 200
-for theme in ('catalog', 'orbit', 'pulse', 'mono', 'bazaar', 'street', 'atelier', 'play', 'journal', 'terminal', 'mode', 'bloom', 'volt', 'fresh', 'little', 'craft'):
-    status, page = guest.request('/?preview=' + theme)
-    assert status == 200 and 'data-style="' + theme + '"' in page and 'ZgotmplZ' not in page, (theme, status)
-    assert 'class="desktop-showcase showcase-' + theme + '"' in page
-status, page = guest.request('/products/' + product['slug'] + '?variant=' + variant['id'])
-assert status == 200 and 'ProductGroup' in page and 'name="product_id" content="' + variant['id'] + '"' in page
-assert 'class="color-swatch"' in page and 'نظر آزمایشی خریدار تأییدشده' in page
+assert customer.request('/api/orders/' + order['id'])[0] == 200
+status, details = guest.request('/api/products/' + product['slug'])
+assert status == 200 and details['id'] == product['id']
+assert any(item['id'] == variant['id'] for item in details['variants'])
 assert seller.request('/api/seller/torob')[0] == 200
-print(json.dumps(dict(status='passed', host=HOST, order=order['id'], checks=['16 SSR themes', 'CMS publication and draft privacy', 'delivery tariffs and city restriction', 'delivery snapshot', 'checkout replay', 'demo payment', 'shipment tracking', 'verified review moderation', 'return lifecycle', 'variant metadata and ProductGroup', 'Torob authentication boundary']), ensure_ascii=False))
+print(json.dumps(dict(status='passed', host=HOST, order=order['id'], checks=['API-only routes', 'delivery tariffs and city restriction', 'delivery snapshot', 'checkout replay', 'demo payment', 'shipment tracking', 'verified review moderation', 'return lifecycle', 'catalog product details', 'Torob authentication boundary']), ensure_ascii=False))

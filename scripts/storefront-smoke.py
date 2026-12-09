@@ -27,7 +27,7 @@ status,products=client.request('/api/products');assert status==200
 p=next(p for p in products if p['id']=='mug');variant=p['variants'][0];stock=variant['stock']
 line={'productId':p['id'],'variantId':variant['id'],'quantity':1,'attachments':[]}
 status,r=client.request('/api/quote',{'lines':[line],'code':''});assert status==400,(status,r)
-photo=(pathlib.Path(__file__).resolve().parents[1]/'storefront/internal/adapter/web/assets/mug.jpg').read_bytes()
+photo=(pathlib.Path(__file__).resolve().parents[1]/'storefront/internal/adapter/web/productmedia/mug.jpg').read_bytes()
 boundary='storefront-'+uuid.uuid4().hex;parts=[]
 for key,value in {'productId':p['id'],'variantId':variant['id'],'ruleId':'design'}.items():parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode())
 parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="design.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()+photo+b'\r\n');parts.append(f'--{boundary}--\r\n'.encode())
@@ -44,10 +44,11 @@ status,orders=client.request('/api/orders');assert next(o for o in orders if o['
 status,data=client.request('/api/uploads/'+upload['id']);assert status==200 and data==photo
 other=Client();other.login('+989'+str(100000000+int(uuid.uuid4().int%899999999)))
 status,_=other.request('/api/uploads/'+upload['id']);assert status==403
-# An OTP-created customer cannot access either management panel.
-status,_=other.request('/seller');assert status==403
+# An OTP-created customer cannot read seller settings.
+status,_=other.request('/api/seller/settings');assert status==403
 admin=Client();a=admin.login('+989120000001');assert a['role']=='admin'
-status,html=admin.request('/admin');assert status==200 and html.count(b'class="theme-choice"')==16
+status,settings=admin.request('/api/seller/settings');assert status==200 and settings.get('name')
 seller=Client();u=seller.login('+989120000002');assert u['role']=='seller'
-status,html=seller.request('/seller');assert status==200 and b'id="launcher-form"' not in html and b'class="theme-choice"' not in html
-print(json.dumps({'status':'passed','checks':['OTP login','CSRF','role isolation','required per-item upload','discount','checkout','idempotency','payment verification replay','exact stock movement','private attachment ownership','16 admin styles','seller theme isolation'],'order':order['id']},ensure_ascii=False))
+status,settings=seller.request('/api/seller/settings');assert status==200
+assert all(not gateway.get('credential') for gateway in (settings.get('gateways') or []))
+print(json.dumps({'status':'passed','checks':['OTP login','CSRF','role isolation','required per-item upload','discount','checkout','idempotency','payment verification replay','exact stock movement','private attachment ownership','masked seller settings'],'order':order['id']},ensure_ascii=False))

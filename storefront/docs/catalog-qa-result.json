@@ -1,0 +1,126 @@
+{
+  "host": "bmidemo.localhost",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "demo authentication, seller authorization and preview CSRF",
+      "status": "passed"
+    },
+    {
+      "name": "product tags persist and Persian keyboard normalization reaches seller facets",
+      "status": "passed"
+    },
+    {
+      "name": "automatic all/any, category-only, tag-only and empty-rule rejection",
+      "status": "passed",
+      "fixtureProducts": 3
+    },
+    {
+      "name": "saved public collection metadata, facets, server filters and nonrepeating cursor pages",
+      "status": "passed"
+    },
+    {
+      "name": "warmed page, summary and available catalog remove every-variant-zero immediately; delta restore succeeds",
+      "status": "passed"
+    },
+    {
+      "name": "tag changes and product activation update automatic membership",
+      "status": "passed"
+    },
+    {
+      "name": "collections disabled: metadata hidden, seller mutation forbidden, core pages/catalog remain available",
+      "status": "passed"
+    },
+    {
+      "name": "useful smart-selection automatic demo seeded without changing existing product stock",
+      "status": "passed"
+    },
+    {
+      "name": "all temporary collections removed, temporary products hidden and module configuration restored",
+      "status": "passed"
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "temporary collection 7ad58422-c6dc-473b-8c35-9e0ac13680b4",
+      "status": "restored"
+    },
+    {
+      "name": "temporary product deactivation eba91622-85a7-4c6a-b8f7-f021e51cfcf2",
+      "status": "restored"
+    },
+    {
+      "name": "temporary product deactivation 4e3f11ef-c0be-4a83-a4f3-9074eeb82d0d",
+      "status": "restored"
+    },
+    {
+      "name": "temporary product deactivation 09e3c89f-571f-4e50-b59c-e25a3078e39f",
+      "status": "restored"
+    }
+  ],
+  "scope": "real HTTP through shared nginx; seeded demo only",
+  "notCovered": [
+    "Redis hit-rate and idle database traffic: separate cache/worker tests",
+    "More than 500 products: PostgreSQL projection integration test"
+  ],
+  "startedAt": "2026-11-23T10:48:29.341266+00:00",
+  "httpRequests": 102,
+  "demoFixture": {
+    "url": "http://bmidemo.localhost/collections/smart-selection",
+    "slug": "smart-selection",
+    "tag": "منتخب دمو",
+    "category": "لباس مردانه",
+    "productIds": [
+      "bm-588103",
+      "bm-508889"
+    ],
+    "total": 2,
+    "originalProductStockChanged": false
+  },
+  "finishedAt": "2026-11-23T10:48:35.573541+00:00",
+  "deployment": {
+    "image": "bmidemo-api:banimode-collections-1795431103",
+    "assetVersion": "62e0eadfc4cc5bd8",
+    "migrations": [
+      "20261123000002_catalog_read_model.sql",
+      "20261123000003_catalog_color_names.sql"
+    ]
+  },
+  "browser": {
+    "status": "passed",
+    "desktopViewport": [
+      1280,
+      900
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "checks": [
+      "Saved category+tag all rule previews exactly two current products",
+      "Mobile modal fits viewport and primary Save button uses configured brand color",
+      "Public collection renders two products on desktop and mobile",
+      "Mobile M-size filter changes URL and returns the matching product; clearing restores both products",
+      "Temporary viewport overrides reset; review tabs retained"
+    ],
+    "screenshots": [
+      "collection-rules-desktop.jpg",
+      "collection-rules-mobile.jpg",
+      "collection-public-desktop.jpg",
+      "collection-public-mobile.jpg"
+    ]
+  },
+  "validation": {
+    "make storefront-check": "passed; formatting, vet, lint (0 issues), tests, build",
+    "make storefront-integration": "passed; real PostgreSQL/PgBouncer, concurrent reservations, rollback, outbox, color-name migration",
+    "sharedRedisIntegration": "passed after final worker changes; 40 misses across two clients, one source load; outage/recovery, TTL, bounded chunks",
+    "frontendNodeTests": "8 passed",
+    "existingCommerceSmoke": "11 groups passed; demo payment/checkout, seller flows, module restoration, protected integrations"
+  },
+  "scopeNotes": [
+    "Browser checks validate the collection workflow and responsive layout, not pixel identity of every page on the external reference site.",
+    "Automatic/availability reads perform one batched PostgreSQL revision check. Checkout always uses PostgreSQL.",
+    "The final release adds a CSS-only modal color inheritance fix after the complete HTTP run; that fix was verified in the deployed browser."
+  ],
+  "finalVerifiedAt": "2026-11-23T10:54:09.923987+00:00"
+}

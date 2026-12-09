@@ -1,0 +1,430 @@
+{
+  "top-banner.gif": {
+    "url": "https://www.banimode.com/img/cms/050826/1794947370.gif",
+    "alt": "بنر کمپین"
+  },
+  "logo.svg": {
+    "url": "https://www.banimode.com/_assets/icons/shared/banimode-logo.svg",
+    "alt": "بانی‌مد"
+  },
+  "winning-product.jpg": {
+    "url": "https://www.banimode.com/3308071-large_default/447070.jpg",
+    "alt": "برگ برنده"
+  },
+  "hero-1.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795421209.jpg",
+    "alt": "تارا"
+  },
+  "hero-2.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379946.jpg",
+    "alt": "دیجی پی"
+  },
+  "hero-3.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379931.jpg",
+    "alt": "ترب پی"
+  },
+  "hero-4.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379484.jpg",
+    "alt": "تولین"
+  },
+  "hero-5.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379508.jpg",
+    "alt": "چرم مشهد"
+  },
+  "hero-6.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379564.jpg",
+    "alt": "بالون"
+  },
+  "hero-7.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379588.jpg",
+    "alt": "ایران طب"
+  },
+  "hero-8.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379608.jpg",
+    "alt": "للونانسی"
+  },
+  "hero-9.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379626.jpg",
+    "alt": "نیل کوک"
+  },
+  "hero-10.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379640.jpg",
+    "alt": "پیرکاردین"
+  },
+  "hero-11.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795379657.jpg",
+    "alt": "جین وست"
+  },
+  "amazing.png": {
+    "url": "https://www.banimode.com/img/cms/050809/1793455032.png",
+    "alt": "شگفت‌انگـــــیز‌ها"
+  },
+  "category-1.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794948979.png",
+    "alt": "لباس مردانه"
+  },
+  "category-2.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794948986.png",
+    "alt": "لباس زنانه"
+  },
+  "category-3.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794948995.png",
+    "alt": "محصولات بچه گانه"
+  },
+  "category-4.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794949004.png",
+    "alt": "کیف و کفش"
+  },
+  "category-5.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794949013.png",
+    "alt": "ورزش و سفر"
+  },
+  "category-6.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794949022.png",
+    "alt": "لوازم خانه"
+  },
+  "category-7.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794949028.png",
+    "alt": "آرایشی و بهداشتی"
+  },
+  "category-8.png": {
+    "url": "https://www.banimode.com/img/cms/050827/1794949040.png",
+    "alt": "ساعت مردانه و زنانه"
+  },
+  "section-bestsellers.jpg": {
+    "url": "https://www.banimode.com/img/cms/040630/1758468224.jpg",
+    "alt": "پرفروش‌های بانی مد"
+  },
+  "section-new.jpg": {
+    "url": "https://www.banimode.com/img/cms/040705/1758968496.jpg",
+    "alt": "جدید ترین محصولات"
+  },
+  "section-perfume.jpg": {
+    "url": "https://www.banimode.com/img/cms/050729/1792588908.jpg",
+    "alt": "عطر و ادکلن"
+  },
+  "section-beauty.jpg": {
+    "url": "https://www.banimode.com/img/cms/050729/1792589884.jpg",
+    "alt": "آرایشی"
+  },
+  "section-kids.jpg": {
+    "url": "https://www.banimode.com/img/cms/050729/1792589900.jpg",
+    "alt": "کودک و سرگرمی"
+  },
+  "section-mag.jpg": {
+    "url": "https://www.banimode.com/img/cms/040630/1758468497.jpg",
+    "alt": "جدیدترین بانی مگ"
+  },
+  "mag-1.jpg": {
+    "url": "https://www.banimode.com/blog/wp-content/uploads/2026/11/bani-mag-4-300x200.jpg",
+    "alt": "لوازم خانگی مقرون‌به‌صرفه برای زندگی روزمره ایرانی‌ها"
+  },
+  "mag-2.jpg": {
+    "url": "https://www.banimode.com/blog/wp-content/uploads/2026/11/banimode_horizontal_1080x720-1-300x200.jpg",
+    "alt": "۱۵ ترکیب جذاب برای پوشش مردانه در فصل پاییز"
+  },
+  "mag-3.png": {
+    "url": "https://www.banimode.com/blog/wp-content/uploads/2026/11/bani-mag-3-1-300x200.png",
+    "alt": "۳۰ مدل لباس گرم مردانه برای استایل زمستانی ۱۴۰۵"
+  },
+  "mag-4.png": {
+    "url": "https://www.banimode.com/blog/wp-content/uploads/2026/11/bani-mag-2-1-300x200.png",
+    "alt": "آشنایی با برند ام کی و تاریخچه آن"
+  },
+  "product-457858-1.jpg": {
+    "url": "https://www.banimode.com/3441170-large_default/457858.jpg",
+    "alt": "بلوز و لگ دخترانه پیانو کد 10053"
+  },
+  "product-457858-2.jpg": {
+    "url": "https://www.banimode.com/3441173-large_default/457858.jpg",
+    "alt": "بلوز و لگ دخترانه پیانو کد 10053"
+  },
+  "product-510065-1.jpg": {
+    "url": "https://www.banimode.com/3599873-large_default/510065.jpg",
+    "alt": "بامبر جكت زنانه توليكا مدل 41675"
+  },
+  "product-510065-2.jpg": {
+    "url": "https://www.banimode.com/3599876-large_default/510065.jpg",
+    "alt": "بامبر جكت زنانه توليكا مدل 41675"
+  },
+  "product-508889-1.jpg": {
+    "url": "https://www.banimode.com/3580865-large_default/508889.jpg",
+    "alt": "پولوشرت بافت مردانه سوپردراي مدل 7630008"
+  },
+  "product-508889-2.jpg": {
+    "url": "https://www.banimode.com/3580868-large_default/508889.jpg",
+    "alt": "پولوشرت بافت مردانه سوپردراي مدل 7630008"
+  },
+  "product-593197-1.jpg": {
+    "url": "https://www.banimode.com/4687835-large_default/593197.jpg",
+    "alt": "گوشت کوب برقی سیلور کراست مدل SC8008S"
+  },
+  "product-593197-2.jpg": {
+    "url": "https://www.banimode.com/4687820-large_default/593197.jpg",
+    "alt": "گوشت کوب برقی سیلور کراست مدل SC8008S"
+  },
+  "product-565367-1.jpg": {
+    "url": "https://www.banimode.com/4332482-large_default/565367.jpg",
+    "alt": "پليور مردانه سوپردراي مدل 7626025"
+  },
+  "product-565367-2.jpg": {
+    "url": "https://www.banimode.com/4332488-large_default/565367.jpg",
+    "alt": "پليور مردانه سوپردراي مدل 7626025"
+  },
+  "product-536552-1.jpg": {
+    "url": "https://www.banimode.com/3881831-large_default/536552.jpg",
+    "alt": "كت لينن زنانه فلاويا مدل W1314912CO"
+  },
+  "product-536552-2.jpg": {
+    "url": "https://www.banimode.com/3881888-large_default/536552.jpg",
+    "alt": "كت لينن زنانه فلاويا مدل W1314912CO"
+  },
+  "product-525374-1.jpg": {
+    "url": "https://www.banimode.com/3728219-large_default/525374.jpg",
+    "alt": "تيشرت مردانه آر ان اس مدل 12022760"
+  },
+  "product-525374-2.jpg": {
+    "url": "https://www.banimode.com/3728213-large_default/525374.jpg",
+    "alt": "تيشرت مردانه آر ان اس مدل 12022760"
+  },
+  "product-561455-1.jpg": {
+    "url": "https://www.banimode.com/4275320-large_default/561455.jpg",
+    "alt": "بلوز نوجوان مندوست مدل 102040"
+  },
+  "product-561455-2.jpg": {
+    "url": "https://www.banimode.com/4275350-large_default/561455.jpg",
+    "alt": "بلوز نوجوان مندوست مدل 102040"
+  },
+  "product-520961-1.jpg": {
+    "url": "https://www.banimode.com/3674246-large_default/520961.jpg",
+    "alt": "پیراهن زنانه سرژه مدل 205520"
+  },
+  "product-520961-2.jpg": {
+    "url": "https://www.banimode.com/3674252-large_default/520961.jpg",
+    "alt": "پیراهن زنانه سرژه مدل 205520"
+  },
+  "product-487285-1.jpg": {
+    "url": "https://www.banimode.com/3412067-large_default/487285.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس MGS جرمني E"
+  },
+  "product-487285-2.jpg": {
+    "url": "https://www.banimode.com/3412079-large_default/487285.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس MGS جرمني E"
+  },
+  "product-533093-1.jpg": {
+    "url": "https://www.banimode.com/3812672-large_default/533093.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس مدل ايتاليا C"
+  },
+  "product-533093-2.jpg": {
+    "url": "https://www.banimode.com/3812717-large_default/533093.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس مدل ايتاليا C"
+  },
+  "product-533099-1.jpg": {
+    "url": "https://www.banimode.com/3812813-large_default/533099.jpg",
+    "alt": "سرويس قابلمه 7 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-533099-2.jpg": {
+    "url": "https://www.banimode.com/3812822-large_default/533099.jpg",
+    "alt": "سرويس قابلمه 7 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-588103-1.jpg": {
+    "url": "https://www.banimode.com/4574314-large_default/588103.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab99168-A"
+  },
+  "product-588103-2.jpg": {
+    "url": "https://www.banimode.com/4574329-large_default/588103.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab99168-A"
+  },
+  "product-588133-1.jpg": {
+    "url": "https://www.banimode.com/4574377-large_default/588133.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab9917159"
+  },
+  "product-588133-2.jpg": {
+    "url": "https://www.banimode.com/4574386-large_default/588133.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab9917159"
+  },
+  "product-533102-1.jpg": {
+    "url": "https://www.banimode.com/3812861-large_default/533102.jpg",
+    "alt": "سرويس قابلمه 8 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-533102-2.jpg": {
+    "url": "https://www.banimode.com/3812864-large_default/533102.jpg",
+    "alt": "سرويس قابلمه 8 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-334900-1.jpg": {
+    "url": "https://www.banimode.com/2414545-large_default/334900.jpg",
+    "alt": "تیشرت آستین کوتاه مردانه برند پی لس مدل 99168"
+  },
+  "product-334900-2.jpg": {
+    "url": "https://www.banimode.com/2414548-large_default/334900.jpg",
+    "alt": "تیشرت آستین کوتاه مردانه برند پی لس مدل 99168"
+  },
+  "product-533090-1.jpg": {
+    "url": "https://www.banimode.com/3810755-large_default/533090.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-533090-2.jpg": {
+    "url": "https://www.banimode.com/3810758-large_default/533090.jpg",
+    "alt": "سرويس قابلمه 10 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-487282-1.jpg": {
+    "url": "https://www.banimode.com/3412025-large_default/487282.jpg",
+    "alt": "سرويس قابلمه 8 پارچه جرمني ام جي اس MGS كد E"
+  },
+  "product-487282-2.jpg": {
+    "url": "https://www.banimode.com/3412034-large_default/487282.jpg",
+    "alt": "سرويس قابلمه 8 پارچه جرمني ام جي اس MGS كد E"
+  },
+  "product-533096-1.jpg": {
+    "url": "https://www.banimode.com/3812765-large_default/533096.jpg",
+    "alt": "سرويس قابلمه 6 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-533096-2.jpg": {
+    "url": "https://www.banimode.com/3812768-large_default/533096.jpg",
+    "alt": "سرويس قابلمه 6 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-588109-1.jpg": {
+    "url": "https://www.banimode.com/4574347-large_default/588109.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab9917201"
+  },
+  "product-588109-2.jpg": {
+    "url": "https://www.banimode.com/4574368-large_default/588109.jpg",
+    "alt": "تیشرت مردانه برند پی لس مدل sab9917201"
+  },
+  "product-533105-1.jpg": {
+    "url": "https://www.banimode.com/3812918-large_default/533105.jpg",
+    "alt": "سرويس قابلمه 8 پارچه ام جي اس مدل ايتاليا C"
+  },
+  "product-533087-1.jpg": {
+    "url": "https://www.banimode.com/3812957-large_default/533087.jpg",
+    "alt": "سرويس قابلمه 9 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-533087-2.jpg": {
+    "url": "https://www.banimode.com/3812960-large_default/533087.jpg",
+    "alt": "سرويس قابلمه 9 پارچه ام جي اس مدل ايتاليا B"
+  },
+  "product-553049-1.jpg": {
+    "url": "https://www.banimode.com/4161023-large_default/553049.jpg",
+    "alt": "شلوار زنانه تولين مدل 60259"
+  },
+  "product-553049-2.jpg": {
+    "url": "https://www.banimode.com/4160015-large_default/553049.jpg",
+    "alt": "شلوار زنانه تولين مدل 60259"
+  },
+  "product-495563-1.jpg": {
+    "url": "https://www.banimode.com/3473321-large_default/495563.jpg",
+    "alt": "شلوار كتان زنانه توليكا مدل 81139"
+  },
+  "product-495563-2.jpg": {
+    "url": "https://www.banimode.com/3473324-large_default/495563.jpg",
+    "alt": "شلوار كتان زنانه توليكا مدل 81139"
+  },
+  "yekanbakh-regular.woff2": {
+    "url": "https://assets.banimode.com/1795360284/_next/static/media/a52ed9519e94f900-s.p.woff2",
+    "alt": "YekanBakh 400"
+  },
+  "yekanbakh-semibold.woff2": {
+    "url": "https://assets.banimode.com/1795360284/_next/static/media/54f096a7afa8448a-s.p.woff2",
+    "alt": "فونت مرجع"
+  },
+  "yekanbakh-bold.woff2": {
+    "url": "https://assets.banimode.com/1795360284/_next/static/media/9c90097f74db5e7f-s.p.woff2",
+    "alt": "فونت مرجع"
+  },
+  "mobile-hero-1.jpg": {
+    "url": "https://www.banimode.com/img/cms/050902/1795421256.jpg",
+    "alt": "تارا"
+  },
+  "mobile-hero-2.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795295162.jpg",
+    "alt": "دیجی پی"
+  },
+  "mobile-hero-3.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795327634.jpg",
+    "alt": "ترب پی"
+  },
+  "mobile-hero-4.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795376326.jpg",
+    "alt": "تولین"
+  },
+  "mobile-hero-5.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795364929.jpg",
+    "alt": "چرم مشهد"
+  },
+  "mobile-hero-6.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795364918.jpg",
+    "alt": "بالون"
+  },
+  "mobile-hero-7.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795363415.jpg",
+    "alt": "ایران طب"
+  },
+  "mobile-hero-8.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795365015.jpg",
+    "alt": "للونانسی"
+  },
+  "mobile-hero-9.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795364883.jpg",
+    "alt": "نیل کوک"
+  },
+  "mobile-hero-10.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795364947.jpg",
+    "alt": "پیرکاردین"
+  },
+  "mobile-hero-11.jpg": {
+    "url": "https://www.banimode.com/img/cms/050901/1795364964.jpg",
+    "alt": "جین وست"
+  },
+  "mobile-hero-12.jpg": {
+    "url": "https://www.banimode.com/img/cms/050827/1795014543.jpg",
+    "alt": "کوتون"
+  },
+  "mobile-top-banner.gif": {
+    "url": "https://www.banimode.com/img/cms/050827/1795005099.gif",
+    "alt": "بنر کمپین موبایل"
+  },
+  "brand-2008.jpg": {
+    "url": "https://www.banimode.com/img/m/2008.jpg",
+    "alt": "ام جی اس"
+  },
+  "brand-305.jpg": {
+    "url": "https://www.banimode.com/img/m/305.jpg",
+    "alt": "سرژه"
+  },
+  "brand-321.jpg": {
+    "url": "https://www.banimode.com/img/m/321.jpg",
+    "alt": "پیانو"
+  },
+  "brand-3796.jpg": {
+    "url": "https://www.banimode.com/img/m/3796.jpg",
+    "alt": "مندوست"
+  },
+  "brand-3914.jpg": {
+    "url": "https://www.banimode.com/img/m/3914.jpg",
+    "alt": "تولین"
+  },
+  "brand-4324.jpg": {
+    "url": "https://www.banimode.com/img/m/4324.jpg",
+    "alt": "سیلور کراست"
+  },
+  "brand-447.jpg": {
+    "url": "https://www.banimode.com/img/m/447.jpg",
+    "alt": "تولیکا"
+  },
+  "brand-473.jpg": {
+    "url": "https://www.banimode.com/img/m/473.jpg",
+    "alt": "برند پی لس"
+  },
+  "brand-488.jpg": {
+    "url": "https://www.banimode.com/img/m/488.jpg",
+    "alt": "سوپردرای"
+  },
+  "brand-738.jpg": {
+    "url": "https://www.banimode.com/img/m/738.jpg",
+    "alt": "فلاویا"
+  },
+  "brand-82.jpg": {
+    "url": "https://www.banimode.com/img/m/82.jpg",
+    "alt": "آر ان اس"
+  }
+}

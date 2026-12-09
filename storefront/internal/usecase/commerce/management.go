@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/google/uuid"
-	"regexp"
 	"slices"
 	"time"
 )
@@ -14,43 +12,30 @@ func (s *Service) Campaigns(ctx context.Context, u shop.User) ([]shop.Discount, 
 	if !u.CanManage() {
 		return nil, shop.ErrForbidden
 	}
+	settings, err := s.Settings(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if !settings.Modules["discounts"] {
+		return nil, shop.ErrForbidden
+	}
 	return s.repo.Campaigns(ctx, false)
 }
 func (s *Service) Analytics(ctx context.Context, u shop.User, since time.Time) (shop.Analytics, error) {
 	if !u.CanManage() {
 		return shop.Analytics{}, shop.ErrForbidden
 	}
+	settings, err := s.Settings(ctx)
+	if err != nil {
+		return shop.Analytics{}, err
+	}
+	if !settings.Modules["analytics"] {
+		return shop.Analytics{}, shop.ErrForbidden
+	}
 	return s.repo.Analytics(ctx, since)
 }
 func (s *Service) PaymentOrder(ctx context.Context, id string) (shop.Order, error) {
 	return s.repo.Order(ctx, id, false)
-}
-func (s *Service) SaveArticle(ctx context.Context, u shop.User, a shop.Article) error {
-	if !u.CanManage() {
-		return shop.ErrForbidden
-	}
-	settings, e := s.Settings(ctx)
-	if e != nil {
-		return e
-	}
-	if !settings.Modules["blog"] {
-		return shop.ErrForbidden
-	}
-	if a.ID == "" {
-		a.ID = uuid.NewString()
-	}
-	if a.Title == "" || len(a.Title) > 300 || !regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,99}$`).MatchString(a.Slug) || len(a.Body) > 100000 {
-		return shop.ErrInvalid
-	}
-	if a.PublishedAt.IsZero() {
-		a.PublishedAt = time.Now()
-	}
-	return s.repo.Atomic(ctx, func(ctx context.Context) error {
-		if e := s.repo.SaveArticle(ctx, a); e != nil {
-			return e
-		}
-		return s.repo.Audit(ctx, u.ID, "article.save", a.ID)
-	})
 }
 func (s *Service) Track(ctx context.Context, e shop.Event) error {
 	settings, err := s.Settings(ctx)

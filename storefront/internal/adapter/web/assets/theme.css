@@ -1,0 +1,86 @@
+/* Public storefront color system; component CSS retains its light-mode fallbacks. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --sf-page:#0d111b;--sf-surface:#171d2a;--sf-surface-soft:#202838;
+  --sf-surface-glass:#171d2af2;--sf-input:#131a27;--sf-border:#344056;
+  --sf-ink:#f1f4fb;--sf-muted:#b2bdd0;--sf-accent:#c4b5fd;
+  --sf-focus:#c4b5fd;--sf-focus-soft:#a78bfa40;
+  --sf-success:#7de1b0;--sf-warning:#f5d17b;--sf-danger:#ffb7c2;--sf-info:#a5ccff;
+  --ink:var(--sf-ink);--muted:var(--sf-muted);--line:var(--sf-border);--surface:var(--sf-surface-soft);
+}
+html[data-theme="dark"] body:not(.panel-mode){background:var(--sf-page);color:var(--sf-ink)}
+html[data-theme="dark"] body:not(.panel-mode) :is(input,textarea,select){color-scheme:dark}
+html[data-theme="dark"] body:not(.panel-mode) :is(input,textarea)::placeholder{color:#9daac1;opacity:1}
+html[data-theme="dark"] body:not(.panel-mode) :is(a,button,input,textarea,summary):focus-visible{outline-color:var(--sf-focus)}
+
+/* Search is a single field, with its submit action inside the field boundary. */
+body:not(.panel-mode) :is(.search-form,.mobile-search){position:relative;min-width:0;border:1px solid var(--sf-border,#e3e5eb);border-radius:12px;background:var(--sf-input,#f5f5f7);padding:0}
+body:not(.panel-mode) :is(.search-form,.mobile-search) input{display:block;box-sizing:border-box;width:100%;min-width:0;height:46px;margin:0;border:0;border-radius:inherit;padding:10px 48px 10px 14px;background:transparent;color:var(--sf-ink,#252525);line-height:1.6;box-shadow:none;outline:none}
+body:not(.panel-mode) :is(.search-form,.mobile-search)>button{position:absolute;inset-inline-start:3px;inset-inline-end:auto;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--sf-muted,#626b78);line-height:1}
+body:not(.panel-mode) :is(.search-form,.mobile-search)>button .icon{display:block;width:22px;height:22px}
+body:not(.panel-mode) :is(.search-form,.mobile-search):focus-within{border-color:var(--sf-focus,var(--primary));box-shadow:0 0 0 3px var(--sf-focus-soft,#6d28d91a)}
+body:not(.panel-mode) .search-suggestions{inset-inline:0;top:calc(100% + 8px);width:auto;max-height:min(420px,65dvh);overflow:auto;overscroll-behavior:contain;border:1px solid var(--sf-border,#e1e5eb);background:var(--sf-surface,#fff);color:var(--sf-ink,#252525);border-radius:12px;box-shadow:0 14px 36px #0003;z-index:125}
+body:not(.panel-mode) .search-suggestions a{min-height:48px;border-radius:8px}
+body:not(.panel-mode) .search-suggestions a:is(:hover,:focus-visible){background:var(--sf-surface-soft,#f3f4f7)}
+
+/* Category chips remain individual controls rather than mismatched rectangles. */
+body:not(.panel-mode) .section-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow:visible;border:0;padding:0 0 14px;margin:0}
+body:not(.panel-mode) .section-tabs>button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:40px;margin:0;padding:8px 14px;border:1px solid var(--sf-border,#e1e3e8);border-radius:999px;background:var(--sf-surface,#fff);color:var(--sf-muted,#626b78);font-size:14px;line-height:1.6;white-space:nowrap}
+body:not(.panel-mode) .section-tabs>button::after{display:none}
+body:not(.panel-mode) .section-tabs>button:is(.active,[aria-pressed=true]){background:var(--sf-selected-bg,#f1eaff);color:var(--sf-accent,#6425b6);border-color:var(--sf-selected-border,#bda3ed);font-weight:700}
+html[data-theme="dark"]{--sf-selected-bg:#33234e;--sf-selected-border:#a78bfa}
+body:not(.panel-mode) .view-all{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 13px;border:1px solid var(--sf-border,#e1e3e8);border-radius:10px;background:var(--sf-surface,#fff);color:var(--sf-accent,var(--primary));white-space:nowrap}
+
+/* Equal dimensions avoid the oval caused by generic button padding. */
+.wishlist-button{display:grid;place-items:center;box-sizing:border-box;width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;padding:0;aspect-ratio:1;line-height:1;border-radius:50%;overflow:hidden;flex:0 0 40px}
+.wishlist-button:focus-visible,.product-card:focus-within .wishlist-button{opacity:1}
+.wishlist-button svg{display:block;width:21px;height:21px;flex:none}
+html[data-theme="dark"] .wishlist-button{background:#171d2af2;color:#f3efff;border:1px solid #a5b0c44d;box-shadow:0 2px 10px #0005}
+html[data-theme="dark"] .wishlist-button.saved{color:#f0bfff;background:#482354}
+
+/* The active destination uses a soft icon background, without outlining the whole item. */
+body:not(.panel-mode) .bottom-nav{background:var(--sf-surface,#fff);color:var(--sf-muted,#6b7280);border-color:var(--sf-border,#e4e6ea);box-shadow:0 -4px 24px #00000014;padding-top:3px;padding-bottom:max(3px,env(safe-area-inset-bottom))}
+body:not(.panel-mode) .bottom-nav>a{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-width:64px;min-height:52px;padding:5px 8px;background:transparent;color:var(--sf-muted,#647080);font-size:11px;font-weight:400;line-height:1.4;border:0;border-radius:0;isolation:isolate;transition:color .15s}
+body:not(.panel-mode) .bottom-nav>a::before{content:'';position:absolute;top:1px;bottom:auto;left:50%;right:auto;width:46px;height:31px;transform:translateX(-50%);border-radius:12px;background:transparent;border:0;z-index:-1;transition:background .15s}
+body:not(.panel-mode) .bottom-nav>a:is(.active,[aria-current=page]){color:var(--sf-accent,#6425b6);font-weight:600}
+body:not(.panel-mode) .bottom-nav>a:is(.active,[aria-current=page])::before{background:color-mix(in srgb,var(--sf-accent,#6425b6) 13%,transparent);border:0}
+body:not(.panel-mode) .bottom-nav>a:is(.active,[aria-current=page]) .icon{stroke-width:2.1}
+
+html[data-theme="dark"] body:not(.panel-mode) :is(.customer-nav-links a.active,.account-nav a.active,.customer-quick-icon,.customer-avatar,.category-directory-root.active,.category-directory-shop,.ui-select-options>button[aria-selected=true],.auth-methods>button[aria-pressed=true],.variant-sizes button.selected){background:var(--sf-selected-bg);border-color:var(--sf-selected-border);color:var(--sf-accent)}
+html[data-theme="dark"] body:not(.panel-mode) .customer-nav-links a.active{box-shadow:inset -3px 0 0 var(--sf-selected-border);font-weight:700}
+html[data-theme="dark"] body:not(.panel-mode) :is(.customer-status-success,.customer-form-success,.customer-verified){background:#16382b;color:var(--sf-success);border-color:#35674c}
+html[data-theme="dark"] body:not(.panel-mode) :is(.customer-status-warning,.customer-status-warn){background:#3a301b;color:var(--sf-warning);border-color:#756238}
+html[data-theme="dark"] body:not(.panel-mode) .customer-status-info{background:#1c304a;color:var(--sf-info);border-color:#365b85}
+html[data-theme="dark"] body:not(.panel-mode) .customer-status-muted{background:var(--sf-surface-soft);color:var(--sf-muted);border-color:var(--sf-border)}
+html[data-theme="dark"] body:not(.panel-mode) :is(.customer-error,.cart-line-needs-review){background:#3a202a;color:var(--sf-danger);border-color:#79505a}
+html[data-theme="dark"] body:not(.panel-mode) .customer-timeline li.done{color:var(--sf-success)}
+html[data-theme="dark"] body:not(.panel-mode) .customer-skeleton{background:linear-gradient(100deg,#202838 20%,#303b50 50%,#202838 80%);background-size:200% 100%}
+html[data-theme="dark"] body:not(.panel-mode) .modal-backdrop{background:#02040bc9}
+html[data-theme="dark"] body:not(.panel-mode) .winner{background:linear-gradient(120deg,#422260,#1a1725 75%);border:1px solid #65417f}
+html[data-theme="dark"] body:not(.panel-mode) .winner-pricebox{background:linear-gradient(120deg,#7431d1,#a62cb6)}
+html[data-theme="dark"] body:not(.panel-mode) .winner>a{background:#262033;color:#fff;border:1px solid #65527d}
+html[data-theme="dark"] body:not(.panel-mode) .winner-ace{color:#e8b3fc}
+html[data-theme="dark"] body:not(.panel-mode) .discount-badge{background:#c026d3;color:#fff}
+
+html[data-theme="dark"] body:not(.panel-mode) :is(.btn-primary,.customer-actions a.btn-primary){color:#fff}
+html[data-theme="dark"] body:not(.panel-mode) .product-attachment input::file-selector-button{background:var(--sf-surface-soft);color:var(--sf-ink);border-color:var(--sf-border)}
+@media(max-width:767px){body:not(.panel-mode) .header-main>.search-form input{height:44px;font-size:14px}body:not(.panel-mode) .section-tabs{gap:7px}body:not(.panel-mode) .section-tabs>button{font-size:13px;min-height:40px;padding:8px 12px}}
+
+/* Keep the mobile action bars above the device safe area. */
+@media(max-width:767px){
+ body:not(.panel-mode){--sf-nav-height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:var(--sf-nav-height)}
+ body:not(.panel-mode) .bottom-nav{height:var(--sf-nav-height);padding-bottom:calc(3px + env(safe-area-inset-bottom,0px))}
+ body.flow-page{padding-bottom:calc(var(--sf-nav-height) + 80px)}
+ body.flow-page .summary .btn-primary{bottom:calc(var(--sf-nav-height) + 11px);box-shadow:0 0 0 12px var(--sf-page,#fff)}
+ body.flow-page .checkout-pay-bar{bottom:var(--sf-nav-height)}
+ body.flow-page .checkout-summary .checkout-pay-bar #pay-button{bottom:auto;box-shadow:none}
+ body.product-page{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ body.product-page .buy-row{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+}
+
+/* The visual dot belongs to the pseudo-element, not its larger touch target. */
+html[data-theme="dark"] .hero-slider[data-carousel] .hero-controls button{background:transparent;box-shadow:none}
+html[data-theme="dark"] .hero-slider[data-carousel] .hero-controls button::before{background:#f1f4fb88}
+html[data-theme="dark"] .hero-slider[data-carousel] .hero-controls button.active::before{background:var(--sf-accent)}
+html[data-theme="dark"] .gallery-dots button{background:#f1f4fb88;box-shadow:0 0 0 1px #0006}
+html[data-theme="dark"] .gallery-dots button.active{background:var(--sf-accent);box-shadow:0 0 0 1px #171d2a}

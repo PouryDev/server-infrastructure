@@ -70,7 +70,7 @@ func TestFeedMappingAndWebhook(t *testing.T) {
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || len(body.Items) != 1 || body.Items[0].ID != "blue-xl" {
 			t.Error(body, err)
 		}
-		w.WriteHeader(200)
+		_, _ = w.Write([]byte(`{"message":"success"}`))
 	}))
 	defer server.Close()
 	c := NewClient("https://shop.example")

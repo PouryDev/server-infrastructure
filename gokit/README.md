@@ -351,3 +351,28 @@ kit is published anywhere. To switch to a published version: push this repo, tag
 * New code needs tests; `make gokit-check` must stay at `0 issues`.
 * Not included (by design): rate limiting (nginx does it at the edge), partial / expression indexes and data
   backfills in generated migrations.
+
+
+## Shared outbound VPN (`vpn`)
+
+`vpn.Dialer(proxyURL, timeout)` provides context-aware HTTP(S) CONNECT and SOCKS5 dialers for the
+shared infrastructure Xray. The default Docker-network endpoint is `vpn.DefaultURL`
+(`http://xray:10809`); read overrides and opt-in flags from deployment environment variables.
+An empty URL explicitly selects direct connections. `vpn.Transport(base, dial)` clones an HTTP
+transport, uses that dialer and disables implicit process proxy settings. VPN failures never fall
+back to direct connections. The package does not start, configure or replace the shared Xray service.
+
+```go
+proxyURL := loader.String("SHARED_VPN_PROXY_URL", vpn.DefaultURL)
+if !loader.Bool("PROVIDER_USE_VPN", true) {
+    proxyURL = ""
+}
+dial, err := vpn.Dialer(proxyURL, 10*time.Second)
+if err != nil { return err }
+client := &http.Client{Transport: vpn.Transport(nil, dial), Timeout: 20*time.Second}
+```
+
+For guarded/custom URLs, validate and pin the destination before passing the IP address to the VPN
+dialer. The tunnel must not bypass the application's SSRF checks. Provider credentials and original
+URLs remain unchanged; the only configuration in the project UI should be an opt-in boolean.
+Xray is managed separately in Manager's **اتصال VPN** page.

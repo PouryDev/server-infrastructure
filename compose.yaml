@@ -96,10 +96,11 @@ services:
       - "127.0.0.1:${XRAY_SOCKS_PORT:-10808}:10808"
       - "127.0.0.1:${XRAY_HTTP_PORT:-10809}:10809"
     read_only: true
-    tmpfs: [/tmp]
+    # The unprivileged broker must be able to create core configs after restarts.
+    tmpfs: ["/tmp:mode=1777"]
     cap_drop: [ALL]
-    mem_limit: 256m
-    cpus: 1.0
+    mem_limit: 512m
+    cpus: 1.00
     healthcheck:
       test: ["CMD", "/manager", "healthcheck"]
       interval: 10s

@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-11-23T13:48:29.918509+00:00",
+  "host": "http://bmidemo.localhost",
+  "deployment": {
+    "image": "bmidemo-api:banimode-spa-final-1795441529",
+    "state": "running",
+    "health": "healthy"
+  },
+  "automated": {
+    "go": {
+      "status": "passed",
+      "checks": [
+        "make storefront-check: formatting, vet, lint, all Go tests",
+        "final shipping-normalization domain regression tests",
+        "final immutable Docker image build"
+      ]
+    },
+    "database": {
+      "status": "passed",
+      "command": "make storefront-integration",
+      "coverage": "PostgreSQL/PgBouncer store and bootstrap integration, including idempotent seeded category/brand artwork"
+    },
+    "ui": {
+      "command": "node --test storefront/internal/adapter/web/tests/*.test.cjs",
+      "passed": 129,
+      "failed": 0,
+      "skipped": 0
+    },
+    "http": [
+      {
+        "path": "/healthz",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/readyz",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/categories",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/seller/campaigns",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/admin/trust",
+        "status": 200,
+        "nonempty": true
+      },
+      {
+        "path": "/api/auth/options",
+        "status": 200,
+        "nonempty": true
+      }
+    ]
+  },
+  "browser": {
+    "status": "passed",
+    "engine": "Codex in-app browser",
+    "viewports": [
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 1280,
+        "height": 900
+      }
+    ],
+    "checks": [
+      "SSR plus same-document navigation across public, seller and admin paths; original bootstrap DOM remained while URL and content changed",
+      "Category selection, aria-current, images and narrow mobile layout without horizontal page overflow",
+      "Search empty state with reset and category actions",
+      "Mobile partial left and right carousel drags, desktop arrows, no play/pause control",
+      "All twelve public brand logos loaded",
+      "Real seller/admin route paths without fragment routing",
+      "Analytics statistic cards had equal width and height",
+      "Branding identity, colors and all eleven banner editors initially collapsed",
+      "Campaign category/tag selectors and mobile Jalali calendar; selected date source value was UTC ending Z",
+      "Unsaved dialog dismissal and page-change protection; cancelling browser Back restored delivery URL and content",
+      "Shipping draft exposes province/city includes and exclusions, ordered regional fees and free-shipping thresholds; draft discarded",
+      "Admin Enamad invalid HTML rejected with useful inline server validation; invalid draft discarded",
+      "Password login tab and mock OTP autofill UI with no printed demo-code hint",
+      "No JavaScript console errors observed"
+    ],
+    "screenshots": [
+      "brands-desktop.jpg",
+      "analytics-desktop.jpg",
+      "branding-desktop.jpg",
+      "categories-mobile.jpg"
+    ],
+    "screenshotDirectory": "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/spa-upgrade"
+  },
+  "verificationLimits": [
+    "Password registration without OTP and valid Enamad sanitization/rendering covered by automated tests rather than creating/changing browser credentials or publishing a fake badge",
+    "No live external provider transactions or real SMS sent",
+    "Existing user tabs, catalog edits, uploaded artwork, settings and account session preserved"
+  ]
+}

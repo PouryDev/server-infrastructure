@@ -1,0 +1,1526 @@
+[
+  {
+    "id": "hamid-lilac-shirt",
+    "slug": "lilac-shirt",
+    "name": "شومیز زنانه بهبود مدل 701713",
+    "category": "شومیز و بلوز زنانه",
+    "brand": "بهبود",
+    "description": "شومیز زنانه بهبود مدل 701713\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-562148-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-562148-1.jpg",
+      "/assets/images/hamid-product-562148-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "بهبود",
+      "دسته‌بندی": "شومیز و بلوز زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "یاسی",
+            "color": "#c6b7cf"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-lilac-shirt-s",
+        "name": "یاسی / S",
+        "sku": "HD-01-S",
+        "price": 9864000,
+        "oldPrice": 32880000,
+        "stock": 12,
+        "size": "S",
+        "color": "#c6b7cf",
+        "colorName": "یاسی",
+        "image": "/assets/images/hamid-product-562148-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-lilac-shirt-m",
+        "name": "یاسی / M",
+        "sku": "HD-01-M",
+        "price": 9864000,
+        "oldPrice": 32880000,
+        "stock": 15,
+        "size": "M",
+        "color": "#c6b7cf",
+        "colorName": "یاسی",
+        "image": "/assets/images/hamid-product-562148-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-lilac-shirt-l",
+        "name": "یاسی / L",
+        "sku": "HD-01-L",
+        "price": 9864000,
+        "oldPrice": 32880000,
+        "stock": 18,
+        "size": "L",
+        "color": "#c6b7cf",
+        "colorName": "یاسی",
+        "image": "/assets/images/hamid-product-562148-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-lilac-shirt-xl",
+        "name": "یاسی / XL",
+        "sku": "HD-01-XL",
+        "price": 9864000,
+        "oldPrice": 32880000,
+        "stock": 0,
+        "size": "XL",
+        "color": "#c6b7cf",
+        "colorName": "یاسی",
+        "image": "/assets/images/hamid-product-562148-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-black-blouse",
+    "slug": "black-blouse",
+    "name": "شومیز زنانه زیلان مدل 00120410368",
+    "category": "شومیز و بلوز زنانه",
+    "brand": "زیلان",
+    "description": "شومیز زنانه زیلان مدل 00120410368\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-525842-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-525842-1.jpg",
+      "/assets/images/hamid-product-525842-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "زیلان",
+      "دسته‌بندی": "شومیز و بلوز زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#252525"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-black-blouse-s",
+        "name": "مشکی / S",
+        "sku": "HD-02-S",
+        "price": 4200000,
+        "oldPrice": 14000000,
+        "stock": 12,
+        "size": "S",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-525842-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-blouse-m",
+        "name": "مشکی / M",
+        "sku": "HD-02-M",
+        "price": 4200000,
+        "oldPrice": 14000000,
+        "stock": 15,
+        "size": "M",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-525842-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-blouse-l",
+        "name": "مشکی / L",
+        "sku": "HD-02-L",
+        "price": 4200000,
+        "oldPrice": 14000000,
+        "stock": 18,
+        "size": "L",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-525842-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-blouse-xl",
+        "name": "مشکی / XL",
+        "sku": "HD-02-XL",
+        "price": 4200000,
+        "oldPrice": 14000000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-525842-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-essential-tee",
+    "slug": "essential-tee",
+    "name": "تیشرت زنانه آروما مدل 1205038",
+    "category": "تیشرت و تاپ زنانه",
+    "brand": "آروما",
+    "description": "تیشرت زنانه آروما مدل 1205038\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-454702-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-454702-1.jpg",
+      "/assets/images/hamid-product-454702-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "آروما",
+      "دسته‌بندی": "تیشرت و تاپ زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "بژ",
+            "color": "#c5b697"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-essential-tee-s",
+        "name": "بژ / S",
+        "sku": "HD-03-S",
+        "price": 21420000,
+        "oldPrice": 76500000,
+        "stock": 12,
+        "size": "S",
+        "color": "#c5b697",
+        "colorName": "بژ",
+        "image": "/assets/images/hamid-product-454702-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-essential-tee-m",
+        "name": "بژ / M",
+        "sku": "HD-03-M",
+        "price": 21420000,
+        "oldPrice": 76500000,
+        "stock": 15,
+        "size": "M",
+        "color": "#c5b697",
+        "colorName": "بژ",
+        "image": "/assets/images/hamid-product-454702-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-essential-tee-l",
+        "name": "بژ / L",
+        "sku": "HD-03-L",
+        "price": 21420000,
+        "oldPrice": 76500000,
+        "stock": 18,
+        "size": "L",
+        "color": "#c5b697",
+        "colorName": "بژ",
+        "image": "/assets/images/hamid-product-454702-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-essential-tee-xl",
+        "name": "بژ / XL",
+        "sku": "HD-03-XL",
+        "price": 21420000,
+        "oldPrice": 76500000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#c5b697",
+        "colorName": "بژ",
+        "image": "/assets/images/hamid-product-454702-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-linen-blazer",
+    "slug": "linen-blazer",
+    "name": "کت لینن زنانه فلاویا مدل W1314912CO",
+    "category": "کت و بلیزر زنانه",
+    "brand": "فلاویا",
+    "description": "کت لینن زنانه فلاویا مدل W1314912CO\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/product-536552-1.jpg",
+    "images": [
+      "/assets/images/product-536552-1.jpg",
+      "/assets/images/product-536552-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "فلاویا",
+      "دسته‌بندی": "کت و بلیزر زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "36",
+            "value": "36"
+          },
+          {
+            "id": "38",
+            "value": "38"
+          },
+          {
+            "id": "40",
+            "value": "40"
+          },
+          {
+            "id": "42",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "نخودی",
+            "color": "#d8cda6"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-linen-blazer-36",
+        "name": "نخودی / 36",
+        "sku": "HD-04-36",
+        "price": 31716000,
+        "oldPrice": 79290000,
+        "stock": 12,
+        "size": "36",
+        "color": "#d8cda6",
+        "colorName": "نخودی",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "36",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-blazer-38",
+        "name": "نخودی / 38",
+        "sku": "HD-04-38",
+        "price": 31716000,
+        "oldPrice": 79290000,
+        "stock": 15,
+        "size": "38",
+        "color": "#d8cda6",
+        "colorName": "نخودی",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "38",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-blazer-40",
+        "name": "نخودی / 40",
+        "sku": "HD-04-40",
+        "price": 31716000,
+        "oldPrice": 79290000,
+        "stock": 18,
+        "size": "40",
+        "color": "#d8cda6",
+        "colorName": "نخودی",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "40",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-blazer-42",
+        "name": "نخودی / 42",
+        "sku": "HD-04-42",
+        "price": 31716000,
+        "oldPrice": 79290000,
+        "stock": 21,
+        "size": "42",
+        "color": "#d8cda6",
+        "colorName": "نخودی",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "42",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-bomber-jacket",
+    "slug": "bomber-jacket",
+    "name": "بامبر جکت زنانه تولیکا مدل 41675",
+    "category": "کاپشن و بامبر زنانه",
+    "brand": "تولیکا",
+    "description": "بامبر جکت زنانه تولیکا مدل 41675\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/product-510065-1.jpg",
+    "images": [
+      "/assets/images/product-510065-1.jpg",
+      "/assets/images/product-510065-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "تولیکا",
+      "دسته‌بندی": "کاپشن و بامبر زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "سفید آبی",
+            "color": "#e0f0ff"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-bomber-jacket-s",
+        "name": "سفید آبی / S",
+        "sku": "HD-05-S",
+        "price": 27988000,
+        "oldPrice": 69970000,
+        "stock": 12,
+        "size": "S",
+        "color": "#e0f0ff",
+        "colorName": "سفید آبی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-bomber-jacket-m",
+        "name": "سفید آبی / M",
+        "sku": "HD-05-M",
+        "price": 27988000,
+        "oldPrice": 69970000,
+        "stock": 15,
+        "size": "M",
+        "color": "#e0f0ff",
+        "colorName": "سفید آبی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-bomber-jacket-l",
+        "name": "سفید آبی / L",
+        "sku": "HD-05-L",
+        "price": 27988000,
+        "oldPrice": 69970000,
+        "stock": 18,
+        "size": "L",
+        "color": "#e0f0ff",
+        "colorName": "سفید آبی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-bomber-jacket-xl",
+        "name": "سفید آبی / XL",
+        "sku": "HD-05-XL",
+        "price": 27988000,
+        "oldPrice": 69970000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#e0f0ff",
+        "colorName": "سفید آبی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-blue-dress",
+    "slug": "blue-dress",
+    "name": "پیراهن زنانه سرژه مدل 205520",
+    "category": "پیراهن زنانه",
+    "brand": "سرژه",
+    "description": "پیراهن زنانه سرژه مدل 205520\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/product-520961-1.jpg",
+    "images": [
+      "/assets/images/product-520961-1.jpg",
+      "/assets/images/product-520961-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "سرژه",
+      "دسته‌بندی": "پیراهن زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "آبی",
+            "color": "#b7d8eb"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-blue-dress-s",
+        "name": "آبی / S",
+        "sku": "HD-06-S",
+        "price": 34945000,
+        "oldPrice": 69890000,
+        "stock": 12,
+        "size": "S",
+        "color": "#b7d8eb",
+        "colorName": "آبی",
+        "image": "/assets/images/product-520961-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-blue-dress-m",
+        "name": "آبی / M",
+        "sku": "HD-06-M",
+        "price": 34945000,
+        "oldPrice": 69890000,
+        "stock": 15,
+        "size": "M",
+        "color": "#b7d8eb",
+        "colorName": "آبی",
+        "image": "/assets/images/product-520961-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-blue-dress-l",
+        "name": "آبی / L",
+        "sku": "HD-06-L",
+        "price": 34945000,
+        "oldPrice": 69890000,
+        "stock": 18,
+        "size": "L",
+        "color": "#b7d8eb",
+        "colorName": "آبی",
+        "image": "/assets/images/product-520961-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-blue-dress-xl",
+        "name": "آبی / XL",
+        "sku": "HD-06-XL",
+        "price": 34945000,
+        "oldPrice": 69890000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#b7d8eb",
+        "colorName": "آبی",
+        "image": "/assets/images/product-520961-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-linen-skirt",
+    "slug": "linen-skirt",
+    "name": "دامن لینن زنانه بهبود کد 402135",
+    "category": "دامن زنانه",
+    "brand": "بهبود",
+    "description": "دامن لینن زنانه بهبود کد 402135\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-530171-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-530171-1.jpg",
+      "/assets/images/hamid-product-530171-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "بهبود",
+      "دسته‌بندی": "دامن زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "36",
+            "value": "36"
+          },
+          {
+            "id": "38",
+            "value": "38"
+          },
+          {
+            "id": "40",
+            "value": "40"
+          },
+          {
+            "id": "42",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "طوسی روشن",
+            "color": "#d3ced0"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-linen-skirt-36",
+        "name": "طوسی روشن / 36",
+        "sku": "HD-07-36",
+        "price": 8064000,
+        "oldPrice": 26880000,
+        "stock": 12,
+        "size": "36",
+        "color": "#d3ced0",
+        "colorName": "طوسی روشن",
+        "image": "/assets/images/hamid-product-530171-1.jpg",
+        "attributes": {
+          "size": "36",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-skirt-38",
+        "name": "طوسی روشن / 38",
+        "sku": "HD-07-38",
+        "price": 8064000,
+        "oldPrice": 26880000,
+        "stock": 15,
+        "size": "38",
+        "color": "#d3ced0",
+        "colorName": "طوسی روشن",
+        "image": "/assets/images/hamid-product-530171-1.jpg",
+        "attributes": {
+          "size": "38",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-skirt-40",
+        "name": "طوسی روشن / 40",
+        "sku": "HD-07-40",
+        "price": 8064000,
+        "oldPrice": 26880000,
+        "stock": 18,
+        "size": "40",
+        "color": "#d3ced0",
+        "colorName": "طوسی روشن",
+        "image": "/assets/images/hamid-product-530171-1.jpg",
+        "attributes": {
+          "size": "40",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-linen-skirt-42",
+        "name": "طوسی روشن / 42",
+        "sku": "HD-07-42",
+        "price": 8064000,
+        "oldPrice": 26880000,
+        "stock": 21,
+        "size": "42",
+        "color": "#d3ced0",
+        "colorName": "طوسی روشن",
+        "image": "/assets/images/hamid-product-530171-1.jpg",
+        "attributes": {
+          "size": "42",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-classic-trousers",
+    "slug": "classic-trousers",
+    "name": "شلوار زنانه تولین مدل 60259",
+    "category": "شلوار زنانه",
+    "brand": "تولین",
+    "description": "شلوار زنانه تولین مدل 60259\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/product-553049-1.jpg",
+    "images": [
+      "/assets/images/product-553049-1.jpg",
+      "/assets/images/product-553049-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "انتخاب دیاموند",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "تولین",
+      "دسته‌بندی": "شلوار زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "36",
+            "value": "36"
+          },
+          {
+            "id": "38",
+            "value": "38"
+          },
+          {
+            "id": "40",
+            "value": "40"
+          },
+          {
+            "id": "42",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#252525"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-classic-trousers-36",
+        "name": "مشکی / 36",
+        "sku": "HD-08-36",
+        "price": 16730000,
+        "oldPrice": 23900000,
+        "stock": 12,
+        "size": "36",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "36",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-classic-trousers-38",
+        "name": "مشکی / 38",
+        "sku": "HD-08-38",
+        "price": 16730000,
+        "oldPrice": 23900000,
+        "stock": 15,
+        "size": "38",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "38",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-classic-trousers-40",
+        "name": "مشکی / 40",
+        "sku": "HD-08-40",
+        "price": 16730000,
+        "oldPrice": 23900000,
+        "stock": 18,
+        "size": "40",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "40",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-classic-trousers-42",
+        "name": "مشکی / 42",
+        "sku": "HD-08-42",
+        "price": 16730000,
+        "oldPrice": 23900000,
+        "stock": 21,
+        "size": "42",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "42",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-cotton-trousers",
+    "slug": "cotton-trousers",
+    "name": "شلوار کتان زنانه تولیکا مدل 81139",
+    "category": "شلوار زنانه",
+    "brand": "تولیکا",
+    "description": "شلوار کتان زنانه تولیکا مدل 81139\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/product-495563-1.jpg",
+    "images": [
+      "/assets/images/product-495563-1.jpg",
+      "/assets/images/product-495563-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "تولیکا",
+      "دسته‌بندی": "شلوار زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "36",
+            "value": "36"
+          },
+          {
+            "id": "38",
+            "value": "38"
+          },
+          {
+            "id": "40",
+            "value": "40"
+          },
+          {
+            "id": "42",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#252525"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-cotton-trousers-36",
+        "name": "مشکی / 36",
+        "sku": "HD-09-36",
+        "price": 39992000,
+        "oldPrice": 99980000,
+        "stock": 12,
+        "size": "36",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "36",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-cotton-trousers-38",
+        "name": "مشکی / 38",
+        "sku": "HD-09-38",
+        "price": 39992000,
+        "oldPrice": 99980000,
+        "stock": 15,
+        "size": "38",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "38",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-cotton-trousers-40",
+        "name": "مشکی / 40",
+        "sku": "HD-09-40",
+        "price": 39992000,
+        "oldPrice": 99980000,
+        "stock": 18,
+        "size": "40",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "40",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-cotton-trousers-42",
+        "name": "مشکی / 42",
+        "sku": "HD-09-42",
+        "price": 39992000,
+        "oldPrice": 99980000,
+        "stock": 21,
+        "size": "42",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "42",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-relaxed-trousers",
+    "slug": "relaxed-trousers",
+    "name": "شلوار زنانه بهبود مدل 310085",
+    "category": "شلوار زنانه",
+    "brand": "بهبود",
+    "description": "شلوار زنانه بهبود مدل 310085\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-513584-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-513584-1.jpg",
+      "/assets/images/hamid-product-513584-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "بهبود",
+      "دسته‌بندی": "شلوار زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "36",
+            "value": "36"
+          },
+          {
+            "id": "38",
+            "value": "38"
+          },
+          {
+            "id": "40",
+            "value": "40"
+          },
+          {
+            "id": "42",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "قهوه‌ای",
+            "color": "#82634e"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-relaxed-trousers-36",
+        "name": "قهوه‌ای / 36",
+        "sku": "HD-10-36",
+        "price": 9676800,
+        "oldPrice": 32256000,
+        "stock": 12,
+        "size": "36",
+        "color": "#82634e",
+        "colorName": "قهوه‌ای",
+        "image": "/assets/images/hamid-product-513584-1.jpg",
+        "attributes": {
+          "size": "36",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-relaxed-trousers-38",
+        "name": "قهوه‌ای / 38",
+        "sku": "HD-10-38",
+        "price": 9676800,
+        "oldPrice": 32256000,
+        "stock": 15,
+        "size": "38",
+        "color": "#82634e",
+        "colorName": "قهوه‌ای",
+        "image": "/assets/images/hamid-product-513584-1.jpg",
+        "attributes": {
+          "size": "38",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-relaxed-trousers-40",
+        "name": "قهوه‌ای / 40",
+        "sku": "HD-10-40",
+        "price": 9676800,
+        "oldPrice": 32256000,
+        "stock": 18,
+        "size": "40",
+        "color": "#82634e",
+        "colorName": "قهوه‌ای",
+        "image": "/assets/images/hamid-product-513584-1.jpg",
+        "attributes": {
+          "size": "40",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-relaxed-trousers-42",
+        "name": "قهوه‌ای / 42",
+        "sku": "HD-10-42",
+        "price": 9676800,
+        "oldPrice": 32256000,
+        "stock": 21,
+        "size": "42",
+        "color": "#82634e",
+        "colorName": "قهوه‌ای",
+        "image": "/assets/images/hamid-product-513584-1.jpg",
+        "attributes": {
+          "size": "42",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-black-hoodie",
+    "slug": "black-hoodie",
+    "name": "هودی زنانه تولیکا مدل 41699",
+    "category": "هودی زنانه",
+    "brand": "تولیکا",
+    "description": "هودی زنانه تولیکا مدل 41699\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-587935-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-587935-1.jpg",
+      "/assets/images/hamid-product-587935-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "تولیکا",
+      "دسته‌بندی": "هودی زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#24242c"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-black-hoodie-s",
+        "name": "مشکی / S",
+        "sku": "HD-11-S",
+        "price": 51190000,
+        "oldPrice": 127970000,
+        "stock": 12,
+        "size": "S",
+        "color": "#24242c",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-587935-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-hoodie-m",
+        "name": "مشکی / M",
+        "sku": "HD-11-M",
+        "price": 51190000,
+        "oldPrice": 127970000,
+        "stock": 15,
+        "size": "M",
+        "color": "#24242c",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-587935-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-hoodie-l",
+        "name": "مشکی / L",
+        "sku": "HD-11-L",
+        "price": 51190000,
+        "oldPrice": 127970000,
+        "stock": 18,
+        "size": "L",
+        "color": "#24242c",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-587935-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-black-hoodie-xl",
+        "name": "مشکی / XL",
+        "sku": "HD-11-XL",
+        "price": 51190000,
+        "oldPrice": 127970000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#24242c",
+        "colorName": "مشکی",
+        "image": "/assets/images/hamid-product-587935-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hamid-knitted-top",
+    "slug": "knitted-top",
+    "name": "تاپ بافت زنانه هدیش مدل HD9275",
+    "category": "تیشرت و تاپ زنانه",
+    "brand": "هدیش",
+    "description": "تاپ بافت زنانه هدیش مدل HD9275\nاین محصول برای تست بوتیک حمید دیاموند است. تصاویر و نام کالا از مرجع عمومی بانی‌مد انتخاب شده‌اند. قیمت، سایز و موجودی نمونه هستند؛ اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.\nرنگ و سایز دلخواه را انتخاب کنید و موجودی هر ترکیب را جداگانه ببینید.",
+    "image": "/assets/images/hamid-product-600592-1.jpg",
+    "images": [
+      "/assets/images/hamid-product-600592-1.jpg",
+      "/assets/images/hamid-product-600592-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "پوشاک زنانه"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "weightGrams": 350,
+    "specs": {
+      "برند": "هدیش",
+      "دسته‌بندی": "تیشرت و تاپ زنانه",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ اندازه‌های واقعی توسط فروشنده تکمیل می‌شوند."
+    },
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          },
+          {
+            "id": "xl",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "شتری",
+            "color": "#bf9c6e"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "hamid-knitted-top-s",
+        "name": "شتری / S",
+        "sku": "HD-12-S",
+        "price": 29000000,
+        "oldPrice": 54000000,
+        "stock": 12,
+        "size": "S",
+        "color": "#bf9c6e",
+        "colorName": "شتری",
+        "image": "/assets/images/hamid-product-600592-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-knitted-top-m",
+        "name": "شتری / M",
+        "sku": "HD-12-M",
+        "price": 29000000,
+        "oldPrice": 54000000,
+        "stock": 15,
+        "size": "M",
+        "color": "#bf9c6e",
+        "colorName": "شتری",
+        "image": "/assets/images/hamid-product-600592-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-knitted-top-l",
+        "name": "شتری / L",
+        "sku": "HD-12-L",
+        "price": 29000000,
+        "oldPrice": 54000000,
+        "stock": 18,
+        "size": "L",
+        "color": "#bf9c6e",
+        "colorName": "شتری",
+        "image": "/assets/images/hamid-product-600592-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      },
+      {
+        "id": "hamid-knitted-top-xl",
+        "name": "شتری / XL",
+        "sku": "HD-12-XL",
+        "price": 29000000,
+        "oldPrice": 54000000,
+        "stock": 21,
+        "size": "XL",
+        "color": "#bf9c6e",
+        "colorName": "شتری",
+        "image": "/assets/images/hamid-product-600592-1.jpg",
+        "attributes": {
+          "size": "xl",
+          "color": "main"
+        }
+      }
+    ]
+  }
+]

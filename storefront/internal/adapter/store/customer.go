@@ -72,10 +72,10 @@ func (s *Store) UpdateCustomerName(ctx context.Context, user, name string) error
 }
 
 func (s *Store) CustomerOrderPage(ctx context.Context, user string, offset, limit int) ([]shop.Order, error) {
-	return list[shop.Order](ctx, s, "SELECT data FROM shop_orders WHERE user_id=$1 ORDER BY created_at DESC,id LIMIT $2 OFFSET $3", user, limit, offset)
+	return list[shop.Order](ctx, s, "SELECT data FROM shop_orders WHERE user_id=$1 AND payment_status IN ('paid','refunded') ORDER BY created_at DESC,id LIMIT $2 OFFSET $3", user, limit, offset)
 }
 func (s *Store) CustomerSummary(ctx context.Context, user string) (shop.CustomerSummary, error) {
 	var out shop.CustomerSummary
-	err := s.DB.Querier(ctx).QueryRow(ctx, `SELECT count(*),count(*) FILTER(WHERE status='awaiting_payment'),count(*) FILTER(WHERE status IN ('processing','shipped','ready_for_pickup')),count(*) FILTER(WHERE status='completed'),count(*) FILTER(WHERE payment_status='paid'),COALESCE(sum((data#>>'{quote,total}')::bigint) FILTER(WHERE payment_status='paid'),0) FROM shop_orders WHERE user_id=$1`, user).Scan(&out.Total, &out.Pending, &out.Processing, &out.Delivered, &out.Paid, &out.Spent)
+	err := s.DB.Querier(ctx).QueryRow(ctx, `SELECT count(*) FILTER(WHERE payment_status IN ('paid','refunded')),count(*) FILTER(WHERE status='awaiting_payment' AND payment_status='pending' AND expires_at>now()),count(*) FILTER(WHERE payment_status='paid' AND status IN ('processing','shipped','ready_for_pickup')),count(*) FILTER(WHERE payment_status='paid' AND status='completed'),count(*) FILTER(WHERE payment_status='paid' AND status NOT IN ('canceled','cancel_pending')),COALESCE(sum((data#>>'{quote,total}')::bigint) FILTER(WHERE payment_status='paid' AND status NOT IN ('canceled','cancel_pending')),0) FROM shop_orders WHERE user_id=$1`, user).Scan(&out.Total, &out.Pending, &out.Processing, &out.Delivered, &out.Paid, &out.Spent)
 	return out, err
 }

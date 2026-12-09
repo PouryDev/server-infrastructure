@@ -1,86 +1,105 @@
 package web
 
 import (
+	"errors"
+	"net/http"
 	"net/url"
-	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/PouryDev/storefront/internal/domain/shop"
 )
 
-func searchText(s string) string {
-	return strings.ToLower(strings.NewReplacer("ي", "ی", "ك", "ک", "‌", " ").Replace(s))
+func (s *Server) catalogRoutes(m *http.ServeMux) {
+	m.HandleFunc("GET /api/catalog", s.catalogPage)
+	m.HandleFunc("GET /api/products", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Has("ids") {
+			ids := []string{}
+			if raw := r.URL.Query().Get("ids"); raw != "" {
+				ids = strings.Split(raw, ",")
+			}
+			products, err := s.App.ProductsByIDs(r.Context(), ids)
+			if err != nil {
+				failure(w, err)
+				return
+			}
+			w.Header().Set("Cache-Control", "no-store")
+			jsonOut(w, http.StatusOK, products)
+			return
+		}
+		if s.Catalog != nil {
+			page, err := s.Catalog.Products(r.Context(), shop.CatalogQuery{Limit: 100})
+			if err != nil {
+				failure(w, err)
+				return
+			}
+			jsonOut(w, http.StatusOK, page.Products)
+			return
+		}
+		products, err := s.App.Products(r.Context())
+		if err != nil {
+			failure(w, err)
+			return
+		}
+		public := make([]shop.Product, 0, len(products))
+		for _, product := range products {
+			if product.Active {
+				public = append(public, product)
+			}
+		}
+		jsonOut(w, http.StatusOK, public)
+	})
+	m.HandleFunc("GET /api/products/{slug}", s.catalogProduct)
+	// Syndication and payment providers already receive these product URLs.
+	m.HandleFunc("GET /products/{slug}", s.catalogProduct)
+	m.HandleFunc("GET /api/seller/products", s.protected(func(w http.ResponseWriter, r *http.Request, u shop.User) {
+		var products []shop.Product
+		var err error
+		if raw, ok := r.URL.Query()["ids"]; ok {
+			if len(raw) != 1 || raw[0] == "" {
+				failure(w, shop.ErrInvalid)
+				return
+			}
+			products, err = s.App.ManagementProductSelection(r.Context(), u, strings.Split(raw[0], ","))
+		} else {
+			products, err = s.App.Products(r.Context())
+		}
+		if err != nil {
+			failure(w, err)
+			return
+		}
+		jsonOut(w, http.StatusOK, products)
+	}, true))
 }
 
-// Pick the lowest-priced available model for the card and initial detail view.
-func defaultVariant(p shop.Product) shop.Variant {
-	var best shop.Variant
-	found, available := false, false
-	for _, v := range p.Variants {
-		if available && v.Stock <= 0 {
-			continue
-		}
-		if !found || (!available && v.Stock > 0) || v.Price < best.Price {
-			best = v
-			found = true
-		}
-		if v.Stock > 0 {
-			available = true
+func (s *Server) catalogProduct(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	product, err := s.App.ProductBySlug(r.Context(), slug)
+	if errors.Is(err, shop.ErrNotFound) {
+		if target, lookupErr := s.App.Redirect(r.Context(), "product", slug); lookupErr == nil && target != "" && target != slug {
+			base := "/products/"
+			if strings.HasPrefix(r.URL.Path, "/api/") {
+				base = "/api/products/"
+			}
+			location := base + url.PathEscape(target)
+			if r.URL.RawQuery != "" {
+				location += "?" + r.URL.RawQuery
+			}
+			w.Header().Set("Location", location)
+			w.WriteHeader(http.StatusMovedPermanently)
+			return
 		}
 	}
-	return best
-}
-func productPrice(p shop.Product) int64 { return defaultVariant(p).Price }
-func priceFilter(raw string) int64 {
-	n, err := strconv.ParseInt(raw, 10, 64)
-	if err != nil || n < 0 || n > 100_000_000_000_000 {
-		return 0
+	if err != nil {
+		failure(w, err)
+		return
 	}
-	return n
-}
-func (p *page) filterProducts(query url.Values) {
-	p.MinPrice = priceFilter(query.Get("min")) * 10
-	p.MaxPrice = priceFilter(query.Get("max")) * 10
-	p.InStock = query.Get("stock") == "1"
-	p.Sort = query.Get("sort")
-	filtered := []shop.Product{}
-	for _, pr := range p.Products {
-		if !pr.Active || (p.Query != "" && !strings.Contains(searchText(pr.Name+" "+pr.Description+" "+pr.Category), searchText(p.Query))) || (p.Category != "" && pr.Category != p.Category) {
-			continue
-		}
-		price := productPrice(pr)
-		if (p.MinPrice > 0 && price < p.MinPrice) || (p.MaxPrice > 0 && price > p.MaxPrice) {
-			continue
-		}
-		if p.InStock && !slices.ContainsFunc(pr.Variants, func(v shop.Variant) bool { return v.Stock > 0 }) {
-			continue
-		}
-		filtered = append(filtered, pr)
+	if !product.Active {
+		failure(w, shop.ErrNotFound)
+		return
 	}
-	switch p.Sort {
-	case "price-asc":
-		slices.SortStableFunc(filtered, func(a, b shop.Product) int {
-			if productPrice(a) < productPrice(b) {
-				return -1
-			}
-			if productPrice(a) > productPrice(b) {
-				return 1
-			}
-			return 0
-		})
-	case "price-desc":
-		slices.SortStableFunc(filtered, func(a, b shop.Product) int {
-			if productPrice(a) > productPrice(b) {
-				return -1
-			}
-			if productPrice(a) < productPrice(b) {
-				return 1
-			}
-			return 0
-		})
-	case "name":
-		slices.SortStableFunc(filtered, func(a, b shop.Product) int { return strings.Compare(a.Name, b.Name) })
+	if !strings.HasPrefix(r.URL.Path, "/api/") {
+		s.page(w, withSSRProduct(r, product))
+		return
 	}
-	p.Products = filtered
+	jsonOut(w, http.StatusOK, product)
 }

@@ -1,8 +1,9 @@
 package httpapi
 
 import (
-	"github.com/PouryDev/server-infrastructure/manager/internal/domain"
 	"net/http"
+
+	"github.com/PouryDev/server-infrastructure/manager/internal/domain"
 )
 
 func (s *Server) storefrontRoutes(m *http.ServeMux) {

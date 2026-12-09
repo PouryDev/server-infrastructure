@@ -1,0 +1,74 @@
+{
+  "host": "ulduz.localhost",
+  "checks": [
+    "all six modules and Ulduz theme in public projection",
+    "25 public, panel, health and SEO routes",
+    "12 products, 48 variants and product media",
+    "local OTP, seller/admin/customer role separation",
+    "authenticated wishlist save, reload and removal",
+    "private per-item attachment upload, quoting and ownership",
+    "first purchase discount and authoritative quote",
+    "demo checkout, replay protection, payment and exact inventory movement",
+    "fulfillment, tracking, verified review moderation and return lifecycle",
+    "hover alternate replaces base image; isolated cream blending verified in browser"
+  ],
+  "status": "passed",
+  "order": "5b218221-59e0-4848-b92e-a58d78a9a805",
+  "seller": "09120000201",
+  "admin": "09120000202",
+  "image": "ulduz-api:ulduz-20261129-v10",
+  "frontendTests": {
+    "passed": 237,
+    "failed": 0
+  },
+  "go": "all unit and HTTP packages passed; go vet passed",
+  "integration": "PostgreSQL/PgBouncer store and bootstrap passed",
+  "browser": {
+    "widths": [
+      320,
+      390,
+      1037
+    ],
+    "consoleErrors": 0,
+    "checks": [
+      "responsive home",
+      "brand restored after leaving management panel",
+      "product size / stock selection",
+      "add-to-cart and guest cart cleanup"
+    ]
+  },
+  "redesign": {
+    "status": "passed",
+    "checks": [
+      "Products and prices render before the campaign in initial HTML and the hydrated home",
+      "Two mobile columns, three tablet columns, four wide-desktop columns",
+      "No search/header overlap or horizontal page overflow at 320, 390, 768 and 1440px",
+      "Floating navigation active destinations, moving indicator and cart count",
+      "Cart continue button stays above floating navigation; guest QA cart cleared",
+      "Motion respects reduced-motion settings and cleans up observers across routes",
+      "Hover retains isolated photos: primary opacity 0, alternate opacity 1; card lift -4px",
+      "No browser console errors"
+    ],
+    "smallMobile": {
+      "width": 320,
+      "height": 568,
+      "firstProductTop": 242,
+      "firstProductPriceBottom": 480.2,
+      "navigationTop": 488
+    },
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "firstProductTop": 343,
+      "firstProductPriceBottom": 746.7
+    }
+  },
+  "profileIcon": "Slim head/shoulders and 1.65px active stroke; same active rotation and scale as the other navigation icons.",
+  "navigationAlignment": "All active navigation icons use rotate(-7deg) scale(1.08). Profile verified in the browser at matrix(1.07195, -0.131619, 0.131619, 1.07195, 0, 0).",
+  "additionalLocalAdmin": {
+    "created": true,
+    "passwordLogin": "verified",
+    "adminSettingsAccess": "verified",
+    "verificationSession": "logged out"
+  }
+}

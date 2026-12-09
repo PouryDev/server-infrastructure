@@ -1,18 +1,19 @@
 # Payment integration evidence
 
-Researched 2026-11-15. This file describes external contracts, not certification or a completed live payment test. No production credentials were used. Monetary values below are integer IRR; display in toman requires exactly one conversion. Do not collect or send email.
+Contracts reviewed 2026-11-23. Monetary values below are integer IRR; display in toman converts once. Shoptest uses public no-charge test credentials for Zibal and Zarinpal. Provider requests use neither email nor the customer's phone in that demo.
 
 ## Readiness
 
 | Provider | Primary-source evidence | Remaining live prerequisites |
 | --- | --- | --- |
-| Zibal | Official API reference and Go sample | Merchant, registered domain/IP, complete sandbox/live tests |
-| Zarinpal | Official v4 documentation | Merchant UUID, registered callback, sandbox/live tests |
+| Zibal | Official API reference and Go sample. The provider sandbox returned a token, a successful callback, and a verification matching the order and amount. | Live merchant, registered domain/IP, production acceptance |
+| Zarinpal | Official v4 documentation. The provider sandbox returned an `S` authority, a successful callback, and a reference for both first and repeated verification. | Live merchant UUID, registered callback, production acceptance |
 | SnappPay | Official self-CMS v2.1 documentation | Merchant-issued environment origin and four credentials; IP/callback allowlisting; Stage demonstration and production approval |
 | TorobPay | Provider-authored WooCommerce plugin source | Merchant account, environment origin and four credentials; acceptance tests |
 | DigiPay | Official UPG merchant documentation | Merchant OAuth credentials, approved features and acceptance tests |
 | Tara | Provider-authored Tara360 plugin source | Username/password, service identifier, category mapping where required and acceptance tests |
 | Azkivam | Official API 1.0.0 documentation, Postman collection and provider-hosted WooCommerce plugin | Merchant username/password or signing key, merchant ID and acceptance tests |
+| Snapp Shop | [Official seller onboarding](https://snappshop.ir/seller-introduction) and [seller portal](https://seller.snappshop.ir/) | Seller account plus a provider-supplied partner contract and credentials for automated listings, stock and orders |
 
 Provider credentials being absent prevents live acceptance verification; it does not prevent implementing adapters and mock-server contract tests. All seven providers now have primary-source contracts identified. A tested adapter must still not be described as production-certified without the provider's required acceptance procedure.
 
@@ -35,6 +36,8 @@ POST /v1/verify
 ```
 
 Verify response: `result`, `status`, `amount`, `refNumber`, `orderId`, `paidAt`. For `result=100`, compare saved amount/order and require successful state before fulfillment. For `201` (already verified), POST `/v1/inquiry` with the same body and recheck amount/order/status. `202` means unpaid/failed; `203` invalid track ID. HTTP 200 is not business success. Never mix standard endpoints with lazy `/verify`.
+
+The official sandbox returned `refNumber: null` on both Verify and Inquiry. After validating status, amount and order ID, Shoptest stores `TEST-ZIBAL-<trackId>` as a local sandbox receipt. The production adapter requires a bank reference.
 
 ## Zarinpal
 
@@ -80,7 +83,7 @@ Default base `https://cpg.torobpay.com/`. OAuth is POST `api/online/v1/oauth/tok
 
 Eligibility GET `api/online/offer/v1/eligible` with IRR amount. Token POST `api/online/payment/v1/token` includes `amount`, `paymentMethodTypeDto=INSTALLMENT`, `returnURL`, unique `transactionId`, customer mobile/address and `cartList` with real line items, shipping/tax, `discountAmount`. Token response uses `successful` and nested `response`; retain payment token and returned payment URL.
 
-POST `api/online/payment/v1/verify`, `settle`, `cancel` use `{"paymentToken":"..."}`. GET `status` takes `paymentToken`. Update sends revised amount/cart/discount and paymentToken. Official checkout explicitly calls Settle and can recover already-settled status; do not assume automatic settlement based on third-party SDK descriptions. Recheck ambiguous state before minting another token. The provider's current plugin also checks returned amount before redirecting.
+POST `api/online/payment/v1/verify`, `settle`, `cancel` use `{"paymentToken":"..."}`. GET `status` takes `paymentToken`. Update sends revised amount/cart/discount and paymentToken. Official checkout puts the merchant transaction ID in the return URL and receives `state` as a POST field. TorobPay may omit the callback amount. It supplies the amount with the token response, which the adapter checks before redirect. Verify and Settle bind to the stored token and check transaction/amount fields when supplied. Already-settled status can be recovered through Status.
 
 ## DigiPay
 

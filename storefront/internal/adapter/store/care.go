@@ -8,7 +8,7 @@ import (
 
 func (s *Store) Purchased(ctx context.Context, user, product string) (bool, error) {
 	var exists bool
-	e := s.DB.Querier(ctx).QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM shop_orders WHERE user_id=$1 AND payment_status='paid' AND status='completed' AND data->'quote'->'lines' @> jsonb_build_array(jsonb_build_object('productId',$2::text)))`, user, product).Scan(&exists)
+	e := s.DB.Querier(ctx).QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM shop_orders WHERE user_id=$1 AND payment_status='paid' AND status IN ('processing','shipped','completed') AND data->'quote'->'lines' @> jsonb_build_array(jsonb_build_object('productId',$2::text)))`, user, product).Scan(&exists)
 	return exists, e
 }
 func (s *Store) Reviews(ctx context.Context, product string, manage bool) ([]shop.Review, error) {

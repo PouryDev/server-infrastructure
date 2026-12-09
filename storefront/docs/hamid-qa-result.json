@@ -1,0 +1,45 @@
+{
+  "host": "hamid.localhost",
+  "status": "passed",
+  "products": 12,
+  "variants": 48,
+  "checks": [
+    "women-only catalog and local media",
+    "branding and desktop/mobile banners",
+    "27 public/panel/health/SEO routes",
+    "mock OTP and seller/admin/customer isolation",
+    "wishlist save/reload/remove",
+    "welcome coupon and authoritative quote",
+    "demo checkout with idempotent retry",
+    "demo payment and exact inventory movement",
+    "catalog, post-purchase stock and settings survive image upgrade/restart"
+  ],
+  "testOrder": "c9768f0a-1eda-4dba-bc42-5d0e778c1160",
+  "testCustomer": "09120000303",
+  "unitChecks": [
+    "gofmt",
+    "go vet ./...",
+    "go test -count=1 ./...",
+    "go build ./..."
+  ],
+  "image": "hamid-api:hamid-6ebc45ee25-20261129-v3",
+  "browser": {
+    "viewports": [
+      "default desktop",
+      "390x844",
+      "320x568"
+    ],
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "brokenImages": 0,
+    "mobile320": {
+      "viewport": 320,
+      "scrollWidth": 305
+    },
+    "guestCart": "added size M, then removed test item",
+    "screenshots": [
+      "design/hamid/desktop.jpg",
+      "design/hamid/mobile-320.jpg"
+    ]
+  }
+}

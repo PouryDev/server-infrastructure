@@ -12,6 +12,7 @@ import (
 	"github.com/PouryDev/storefront/internal/adapter/sms"
 	"github.com/PouryDev/storefront/internal/adapter/store"
 	"github.com/PouryDev/storefront/internal/adapter/torob"
+	"github.com/PouryDev/storefront/internal/adapter/tryon"
 	"github.com/PouryDev/storefront/internal/adapter/web"
 	"github.com/PouryDev/storefront/internal/config"
 	"github.com/PouryDev/storefront/internal/usecase/care"
@@ -50,7 +51,7 @@ func Run(parent context.Context, c config.Config) error {
 	if e = seed(ctx, repo, c.Demo); e != nil {
 		return e
 	}
-	auth, e := identity.New(repo, sms.Kavenegar{Key: c.SMSKey, Template: c.SMSTemplate}, c.Secret, c.Demo)
+	auth, e := identity.New(repo, sms.Kavenegar{Key: c.SMSKey, Template: c.SMSTemplate}, c.Secret, c.OTPMock)
 	if e != nil {
 		return e
 	}
@@ -68,13 +69,30 @@ func Run(parent context.Context, c config.Config) error {
 		return e
 	}
 	app := commerce.New(repo, payments.New(c.Demo, c.Origin), c.Origin)
+	catalog, stopCatalog := StartCatalog(ctx, c, repo, log)
+	defer stopCatalog()
+	stopNotifications, err := StartOrderNotifications(ctx, c, repo, app, log)
+	if err != nil {
+		return err
+	}
+	defer stopNotifications()
 	originURL, _ := url.Parse(c.Origin)
 	verifier, e := torob.NewVerifier(torob.PublicKey, originURL.Host)
 	if e != nil {
 		return e
 	}
 	feed := syndication.New(repo, repo, torob.NewClient(c.Origin), c.Origin)
-	delivery := web.New(web.Server{Care: care.New(repo), Feed: feed, TorobVerify: verifier.Verify, Ready: db.Ping, App: app, Auth: auth, Origin: c.Origin, Uploads: c.Uploads, GapchiSecret: c.GapchiSecret, Demo: c.Demo})
+	if c.RedisURL != "" {
+		mirror, err := store.NewTryOnRedis(c.RedisURL, c.RedisPrefix)
+		if err != nil {
+			log.Warn("try-on Redis unavailable; credentials will be read from PostgreSQL")
+		} else {
+			repo.TryOnCache = mirror
+			defer mirror.Close()
+		}
+	}
+	tryOn := &web.TryOn{Repo: repo, Editor: tryon.New()}
+	delivery := web.New(web.Server{TryOn: tryOn, Care: care.New(repo), Catalog: catalog, Feed: feed, TorobVerify: verifier.Verify, Ready: db.Ping, App: app, Auth: auth, Origin: c.Origin, Favicon: c.Favicon, Uploads: c.Uploads, GapchiSecret: c.GapchiSecret, GapchiCommerceToken: c.GapchiCommerceToken, Demo: c.Demo})
 	handler := httpx.Chain(delivery.Handler(), httpx.DefaultStack(log, httpx.StackConfig{MaxBodyBytes: 21 << 20})...)
 	server := &http.Server{Addr: ":8080", Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 45 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 << 10}
 	done := make(chan error, 1)
@@ -94,6 +112,13 @@ func Run(parent context.Context, c config.Config) error {
 				expiryTick++
 				if err := feed.Tick(work); err != nil {
 					slog.Warn("torob sync deferred", "error", err)
+				}
+				if expiryTick == 1 || expiryTick%6 == 0 {
+					mirrorCtx, finishMirror := context.WithTimeout(ctx, 4*time.Second)
+					if err := repo.SyncTryOnCredential(mirrorCtx); err != nil && !errors.Is(err, context.Canceled) {
+						log.Warn("try-on Redis mirror reconciliation deferred")
+					}
+					finishMirror()
 				}
 				if expiryTick%12 == 0 {
 					if err := app.Expire(work); err != nil {

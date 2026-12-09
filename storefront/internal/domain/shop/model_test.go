@@ -51,34 +51,46 @@ func TestCampaignBounds(t *testing.T) {
 		t.Fatal("scope")
 	}
 }
-func TestSixteenDistinctStyles(t *testing.T) {
-	seen := map[string]bool{}
-	ts := Themes()
-	if len(ts) != 16 {
-		t.Fatal(len(ts))
-	}
-	for _, v := range ts {
-		if seen[v.ID] {
-			t.Fatal(v.ID)
-		}
-		seen[v.ID] = true
-	}
-}
-
-func TestThemeDesignsAreDistinct(t *testing.T) {
-	seen := map[Design]bool{}
-	for _, theme := range Themes() {
-		d := ThemeDesign(theme.ID)
-		if seen[d] {
-			t.Fatalf("duplicate composition %s", theme.ID)
-		}
-		seen[d] = true
-	}
-}
 func TestBuyTwoGetOneUsesCheapestEligibleUnit(t *testing.T) {
 	d := Discount{Active: true, Kind: "buy_x_get_y", BuyQuantity: 2, FreeQuantity: 1}
 	q := Quote{Subtotal: 800000, Lines: []OrderLine{{ProductID: "a", Price: 300000, Quantity: 2}, {ProductID: "b", Price: 200000, Quantity: 1}}}
 	if n := d.Amount(q, "", time.Now(), 0, 0, 0); n != 200000 {
 		t.Fatal(n)
+	}
+}
+
+func TestLocalAndInternationalPhoneLoginIdentifiers(t *testing.T) {
+	for _, raw := range []string{"09350539376", "+989350539376", "00989350539376", "989350539376", "۰۹۳۵۰۵۳۹۳۷۶", "+۹۸۹۳۵۰۵۳۹۳۷۶", "\u2066+98\u00a0935\u200e0539376\u2069", "(0935) 053-93-76"} {
+		got, err := Phone(raw)
+		if err != nil || got != "+989350539376" {
+			t.Fatalf("phone normalization: %q => %q, %v", raw, got, err)
+		}
+	}
+}
+
+func TestDraftPricesRemainExactWithoutAllowingUnpricedPublication(t *testing.T) {
+	p := Product{ID: "draft", Slug: "draft", Name: "پیش‌نویس", Active: false, Variants: []Variant{{ID: "empty", Price: 0, Stock: 0}}}
+	if err := p.Validate(); err != nil {
+		t.Fatal("source draft should remain representable", err)
+	}
+	p.Active = true
+	if p.Validate() == nil {
+		t.Fatal("an unpriced draft must never be published")
+	}
+	p.Active = false
+	p.Variants[0].Stock = 1
+	p.Variants[0].Price = 4900
+	if err := p.Validate(); err != nil {
+		t.Fatal("historical draft price changed", err)
+	}
+	p.Active = true
+	if p.Validate() == nil {
+		t.Fatal("draft price below selling minimum was published")
+	}
+	p.Active = false
+	p.Variants[0].Stock = 0
+	p.Variants[0].Price = -1
+	if p.Validate() == nil {
+		t.Fatal("negative price accepted")
 	}
 }

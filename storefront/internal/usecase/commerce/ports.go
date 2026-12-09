@@ -15,6 +15,7 @@ type SettingsStore interface {
 	SaveSettings(context.Context, shop.Settings) error
 }
 type CatalogStore interface {
+	ActiveProductIDs(context.Context, []string) ([]string, error)
 	Products(context.Context) ([]shop.Product, error)
 	Product(context.Context, string) (shop.Product, error)
 	ProductBySlug(context.Context, string) (shop.Product, error)
@@ -44,10 +45,6 @@ type OrderStore interface {
 	SaveOrder(context.Context, shop.Order) error
 	Expired(context.Context, time.Time) ([]string, error)
 }
-type ContentStore interface {
-	Articles(context.Context) ([]shop.Article, error)
-	SaveArticle(context.Context, shop.Article) error
-}
 type AnalyticsStore interface {
 	Event(context.Context, shop.Event) error
 	Analytics(context.Context, time.Time) (shop.Analytics, error)
@@ -56,6 +53,8 @@ type AuditStore interface {
 	Audit(context.Context, string, string, string) error
 }
 type CustomerStore interface {
+	Wishlist(context.Context, string) ([]string, error)
+	SaveWishlist(context.Context, string, []string) error
 	CustomerOrderPage(context.Context, string, int, int) ([]shop.Order, error)
 	CustomerSummary(context.Context, string) (shop.CustomerSummary, error)
 	LockCustomer(context.Context, string) error
@@ -72,7 +71,6 @@ type Repository interface {
 	CampaignStore
 	FileStore
 	OrderStore
-	ContentStore
 	AnalyticsStore
 	AuditStore
 }
@@ -85,6 +83,7 @@ type PaymentRequest struct {
 	Amount          int64
 	Phone, Callback string
 	Lines           []shop.OrderLine
+	Address         shop.Address
 }
 type PaymentResult struct{ Authority, URL string }
 type PaymentProvider interface {

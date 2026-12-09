@@ -47,7 +47,7 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 		if _, e := db.Querier(ctx).Exec(ctx, "SET LOCAL search_path TO "+pgx.Identifier{schema}.Sanitize()); e != nil {
 			return e
 		}
-		for _, file := range []string{"20261115000000_storefront.sql", "20261115000001_payment_context.sql", "20261115000002_media.sql", "20261115000003_redirects.sql", "20261115000004_customer_merchandising.sql", "20261119000000_commerce_delivery_sync.sql", "20261119000001_customer_care.sql"} {
+		for _, file := range []string{"20261115000000_storefront.sql", "20261115000001_payment_context.sql", "20261115000002_media.sql", "20261115000003_redirects.sql", "20261115000004_customer_merchandising.sql", "20261119000000_commerce_delivery_sync.sql", "20261119000001_customer_care.sql", "20261123000001_wishlist.sql", "20261123000002_catalog_read_model.sql", "20261123000003_catalog_color_names.sql", "20261123000004_taxonomy.sql", "20261123000005_dashboard_indexes.sql", "20261123000006_campaign_taxonomy.sql", "20261123000007_order_notifications.sql", "20261123000008_paid_order_notifications.sql"} {
 			b, e := migrations.FS.ReadFile(file)
 			if e != nil {
 				return e
@@ -58,9 +58,47 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 			}
 		}
 		r := &store.Store{DB: db, Secret: []byte(strings.Repeat("s", 32))}
-		settings := shop.Settings{Revision: 1, Name: "test", Theme: "atelier", Accent: "#123456", Modules: map[string]bool{"discounts": true, "attachments": true}, Gateways: []shop.Gateway{{ID: "demo", Name: "demo", Enabled: true, Credential: "demo", Policy: shop.BNPLPolicy{Mode: "all"}}}}
+		settings := shop.Settings{Revision: 1, Name: "test", Modules: map[string]bool{"discounts": true, "attachments": true}, Gateways: []shop.Gateway{{ID: "demo", Name: "demo", Enabled: true, Credential: "demo", Policy: shop.BNPLPolicy{Mode: "all"}}}}
+		settings.GapchiIdentitySecret = "private-gapchi-identity-key"
+		settings.SnappShop.Token = "private-marketplace-export-key"
 		if e := r.SaveSettings(ctx, settings); e != nil {
 			return e
+		}
+		var privateData string
+		if e := db.Querier(ctx).QueryRow(ctx, "SELECT data::text FROM shop_settings WHERE id=true").Scan(&privateData); e != nil {
+			return e
+		}
+		if strings.Contains(privateData, settings.GapchiIdentitySecret) || strings.Contains(privateData, settings.SnappShop.Token) {
+			return errors.New("integration secret stored plaintext")
+		}
+		legacySettings := `{"theme":"atelier","accent":"#123456","tagline":"legacy","announcement":"legacy","sections":[],"collections":[],"navigation":[],"pages":[],"content":{"heroTitle":"legacy"}}`
+		if _, e := db.Querier(ctx).Exec(ctx, `UPDATE shop_settings SET data = jsonb_set(data || $1::jsonb, '{modules,blog}', 'true') WHERE id=true`, legacySettings); e != nil {
+			return e
+		}
+		restored, e := r.Settings(ctx, false)
+		if e != nil {
+			return e
+		}
+		if restored.Revision != settings.Revision || restored.Name != settings.Name || !restored.Modules["discounts"] || !restored.Modules["attachments"] || restored.Modules["blog"] || len(restored.Gateways) != 1 || restored.Gateways[0].Credential != "demo" {
+			return errors.New("legacy settings did not preserve operational values")
+		}
+		if restored.GapchiIdentitySecret != settings.GapchiIdentitySecret || restored.SnappShop.Token != settings.SnappShop.Token || restored.Public().GapchiIdentitySecret != "" || !restored.Public().GapchiIdentityConfigured {
+			return errors.New("integration secret roundtrip or masking failed")
+		}
+		restored.Banners = []shop.PromoBanner{}
+		if e = r.SaveSettings(ctx, restored); e != nil {
+			return e
+		}
+		var emptyBanners bool
+		if e = db.Querier(ctx).QueryRow(ctx, `SELECT data->'banners'='[]'::jsonb FROM shop_settings WHERE id=true`).Scan(&emptyBanners); e != nil || !emptyBanners {
+			return errors.New("intentional banner removal was not persisted as an empty array")
+		}
+		var legacyDataPreserved bool
+		if e = db.Querier(ctx).QueryRow(ctx, `SELECT data ?& ARRAY['theme', 'content', 'collections'] AND data#>'{modules,blog}' IS NULL FROM shop_settings WHERE id=true`).Scan(&legacyDataPreserved); e != nil {
+			return e
+		}
+		if !legacyDataPreserved {
+			return errors.New("operational settings write discarded legacy content or enabled a retired module")
 		}
 		p := shop.Product{ID: "p", Slug: "test-product", Name: "test", Active: true, Variants: []shop.Variant{{ID: "v", Name: "one", Price: 100000, Stock: 2}}}
 		if e = r.SaveProduct(ctx, p); e != nil {
@@ -196,43 +234,24 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 		if err != nil || afterProfile.Name != "نام مشتری" || afterProfile.PasswordHash != beforeProfile.PasswordHash || afterProfile.Phone != u.Phone || afterProfile.Role != "customer" {
 			return errors.New("profile overwrote protected fields")
 		}
-		beforeCollections, err := app.Settings(ctx)
-		if err != nil {
-			return err
-		}
-		collection := shop.Collection{ID: "test-picks", Name: "کالای ویژه", Mode: "manual", ProductIDs: []string{"p"}, Sort: "catalog", Limit: 4, Enabled: true}
-		revision, err := app.SaveCollection(ctx, shop.User{ID: u.ID, Role: "seller"}, collection, beforeCollections.Revision, 0)
-		if err != nil {
-			return err
-		}
-		rail, err := app.HomeRail(ctx, "collection", collection.ID)
-		if err != nil || len(rail.Products) != 1 || rail.Products[0].ID != "p" {
-			return errors.New("published collection does not contain its products")
-		}
-		if _, err = app.SaveCollection(ctx, u, collection, revision, 0); err == nil {
-			return errors.New("customer edited seller collection")
-		}
-		if _, err = app.SaveCollection(ctx, shop.User{ID: u.ID, Role: "seller"}, collection, beforeCollections.Revision, 0); err != shop.ErrConflict {
-			return errors.New("stale collection revision accepted")
-		}
-		if _, err = app.DeleteCollection(ctx, shop.User{ID: u.ID, Role: "seller"}, collection.ID, revision); err != nil {
-			return err
-		}
-
 		seller := shop.User{ID: u.ID, Role: "seller"}
 		if err = app.ShipOrder(ctx, foreign, o.ID, shop.Shipment{Carrier: "post", TrackingCode: "ABC123"}); err != shop.ErrForbidden {
 			return errors.New("customer dispatched order")
 		}
-		if err = app.ShipOrder(ctx, seller, o.ID, shop.Shipment{Carrier: "post", TrackingCode: "ABC123"}); err != nil {
+		if err = app.ShipOrder(ctx, seller, o.ID, shop.Shipment{}); err != nil {
 			return err
+		}
+		dispatched, err := r.Order(ctx, o.ID, false)
+		if err != nil || dispatched.Status != "shipped" || dispatched.Shipment.ShippedAt.IsZero() || dispatched.Shipment.Carrier != "" || dispatched.Shipment.TrackingCode != "" || dispatched.Shipment.Note != "" {
+			return errors.New("dispatch without optional details was not persisted")
 		}
 		if err = app.UpdateOrder(ctx, seller, o.ID, "completed"); err != nil {
 			return err
 		}
 		careApp := care.New(r)
 		review := shop.Review{ProductID: "p", Title: "خرید خوب", Body: "تجربه خرید واقعی", Rating: 5}
-		if err = careApp.Review(ctx, foreign, review); err != shop.ErrForbidden {
-			return errors.New("unverified review accepted")
+		if err = careApp.Review(ctx, foreign, review); err != nil {
+			return errors.New("signed-in non-buyer review rejected")
 		}
 		if err = careApp.Review(ctx, u, review); err != nil {
 			return err
@@ -242,15 +261,36 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 			return errors.New("unmoderated review published")
 		}
 		reviews, err = careApp.Reviews(ctx, "p", seller)
-		if err != nil || len(reviews) != 1 {
+		if err != nil || len(reviews) != 2 {
 			return errors.New("review not visible to seller")
 		}
-		if err = careApp.ModerateReview(ctx, seller, reviews[0].ID, "published"); err != nil {
+		var buyerReview shop.Review
+		for _, item := range reviews {
+			if item.VerifiedPurchase {
+				buyerReview = item
+			}
+		}
+		if buyerReview.ID == "" {
+			return errors.New("paid buyer badge missing")
+		}
+		if err = careApp.ModerateReview(ctx, seller, buyerReview.ID, "published"); err != nil {
 			return err
 		}
 		reviews, err = careApp.Reviews(ctx, "p", shop.User{})
 		if err != nil || len(reviews) != 1 {
 			return errors.New("published review missing")
+		}
+		if !reviews[0].VerifiedPurchase {
+			return errors.New("buyer badge lost on publication")
+		}
+		if err = careApp.Review(ctx, u, review); err != nil {
+			return err
+		}
+		if reviews, err = careApp.Reviews(ctx, "p", shop.User{}); err != nil || len(reviews) != 0 {
+			return errors.New("edited review bypassed moderation")
+		}
+		if reviews, err = careApp.Reviews(ctx, "p", seller); err != nil || len(reviews) != 2 {
+			return errors.New("review edit duplicated an existing review")
 		}
 		if err = careApp.RequestReturn(ctx, foreign, o.ID, "علت بازگشت آزمایشی"); err != shop.ErrForbidden {
 			return errors.New("foreign return request accepted")
@@ -280,7 +320,7 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 		}
 		nextSettings.DeliveryMethods = []shop.DeliveryMethod{{ID: "post", Name: "پست", Kind: "shipping", Fee: 50000, MinDays: 2, MaxDays: 4, Enabled: true}, {ID: "courier", Name: "پیک", Kind: "courier", Fee: 90000, Cities: []string{"تهران"}, MaxDays: 1, Enabled: true}}
 		nextSettings.Torob = shop.TorobSettings{Enabled: true, WebhookToken: "private-test-token"}
-		if err = app.SaveSettings(ctx, seller, nextSettings); err != nil {
+		if err = app.SaveSettings(ctx, shop.User{ID: seller.ID, Role: "admin"}, nextSettings); err != nil {
 			return err
 		}
 		var stored string
@@ -379,11 +419,11 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 			return err
 		}
 		f, err = feed.Read(ctx, syndication.Request{Sort: "product_id_desc"})
-		if err != nil || f.Total != 507 || len(f.Products) != 100 {
+		if err != nil || f.Total != 507 || len(f.Products) != 100 || f.NextCursor == nil {
 			return fmt.Errorf("full feed paging total=%d rows=%d %v", f.Total, len(f.Products), err)
 		}
-		cursor := f.Products[99].Variants[0].ID
-		f, err = feed.Read(ctx, syndication.Request{Sort: "product_id_desc", Cursor: &cursor})
+		cursor := *f.NextCursor
+		f, err = feed.Read(ctx, syndication.Request{Sort: "product_id_desc", Cursor: f.NextCursor})
 		if err != nil || len(f.Products) != 100 || f.Products[0].Variants[0].ID >= cursor {
 			return errors.New("cursor page overlaps")
 		}
@@ -391,6 +431,20 @@ func TestRealPostgresCommerceAndIdentity(t *testing.T) {
 		f, err = feed.Read(ctx, syndication.Request{Sort: "date_added_desc", Page: &page})
 		if err != nil || len(f.Products) != 7 {
 			return fmt.Errorf("last feed page %d %v", len(f.Products), err)
+		}
+		if _, err = db.Querier(ctx).Exec(ctx, `UPDATE shop_products SET data=jsonb_set(data,'{active}','false') WHERE id IN (SELECT 'bulk-'||i FROM generate_series(1,7) i)`); err != nil {
+			return err
+		}
+		var nextCursor *string
+		for range 5 {
+			f, err = feed.Read(ctx, syndication.Request{Sort: "product_id_desc", Cursor: nextCursor})
+			if err != nil || f.Total != 500 || len(f.Products) != 100 {
+				return fmt.Errorf("fixed cursor page total=%d rows=%d %v", f.Total, len(f.Products), err)
+			}
+			nextCursor = f.NextCursor
+		}
+		if nextCursor != nil {
+			return errors.New("full final cursor page advertised an empty page")
 		}
 		return rollback
 	})

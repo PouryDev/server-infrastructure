@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "instance": "hamid.localhost",
+  "image": "hamid-api:hamid-personal-6ebc45ee25-20261129-v2",
+  "frontendTests": {"fullPassed": 253, "finalTargetedPassed": 25, "skipped": 0},
+  "browser": {
+    "widths": [320, 390, 768, 1280],
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "account": {
+      "guestLoginEntry": true,
+      "existingTestAccountLoginAndLogout": true,
+      "signedInOverview": true,
+      "existingOrderVisible": true,
+      "verifiedPhoneReadOnly": true,
+      "addressDialogOpenedAndDismissed": true,
+      "emptyWishlist": true,
+      "taskHeaderClearedOnLeaving": true
+    },
+    "cart": {
+      "emptyState": true,
+      "filledState": true,
+      "quantityOneTotalToman": 420000,
+      "quantityTwoTotalToman": 840000,
+      "checkoutAddressStepReached": true,
+      "mobileCheckoutButtonPosition": "static",
+      "desktopSummaryPosition": "sticky",
+      "lastItemRemovalFocusesEmptyHeading": true,
+      "emptyCartPersistedAfterReload": true
+    },
+    "cleanup": {"testCartEmpty": true, "sessionGuest": true, "viewportReset": true}
+  },
+  "screenshots": [
+    "design/hamid/cart-empty-mobile-390.jpg",
+    "design/hamid/cart-mobile-390.jpg",
+    "design/hamid/cart-desktop.jpg",
+    "design/hamid/account-guest-mobile-390.jpg",
+    "design/hamid/account-mobile-390.jpg",
+    "design/hamid/account-desktop.jpg"
+  ]
+}

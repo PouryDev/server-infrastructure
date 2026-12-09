@@ -5,14 +5,15 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/PouryDev/storefront/internal/usecase/commerce"
 	"io"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/PouryDev/storefront/internal/usecase/commerce"
 )
 
 type Credentials struct {
@@ -27,11 +28,33 @@ type Credentials struct {
 type BNPL struct {
 	Kind     string
 	Client   *http.Client
+	Origin   string
 	TestBase string
+}
+
+func localPhone(phone string) string {
+	if local, found := strings.CutPrefix(phone, "+98"); found {
+		return "0" + local
+	}
+	return phone
 }
 
 func (b *BNPL) ID() string      { return b.Kind }
 func (b *BNPL) Available() bool { return true }
+
+func paymentOrigin(raw string, domains ...string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || (u.EscapedPath() != "" && u.EscapedPath() != "/") || u.Port() != "" {
+		return false
+	}
+	for _, domain := range domains {
+		if strings.HasSuffix(strings.ToLower(u.Hostname()), "."+domain) {
+			return true
+		}
+	}
+	return false
+}
+
 func (b *BNPL) config(g shop.Gateway) (Credentials, error) {
 	var c Credentials
 	if json.Unmarshal([]byte(g.Credential), &c) != nil || c.Username == "" || c.Password == "" {
@@ -39,12 +62,16 @@ func (b *BNPL) config(g shop.Gateway) (Credentials, error) {
 	}
 	switch b.Kind {
 	case "snappay":
-		u, e := url.Parse(c.Base)
-		if e != nil || u.Scheme != "https" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || !(strings.HasSuffix(u.Hostname(), ".snapppay.ir") || strings.HasSuffix(u.Hostname(), ".snappay.ir")) {
+		if !paymentOrigin(c.Base, "snapppay.ir", "snappay.ir") {
 			return c, fmt.Errorf("آدرس پذیرندگی اسنپ‌پی معتبر نیست")
 		}
 	case "torobpay":
-		c.Base = "https://cpg.torobpay.com"
+		if c.Base == "" {
+			c.Base = "https://cpg.torobpay.com"
+		}
+		if !paymentOrigin(c.Base, "torobpay.com") {
+			return c, fmt.Errorf("آدرس پذیرندگی ترب‌پی معتبر نیست")
+		}
 	case "digipay":
 		c.Base = "https://api.mydigipay.com/digipay/api"
 	case "azkivam":
@@ -57,6 +84,9 @@ func (b *BNPL) config(g shop.Gateway) (Credentials, error) {
 	}
 	if b.Kind == "tara" && c.ServiceID == "" {
 		return c, fmt.Errorf("شناسه سرویس تارا لازم است")
+	}
+	if b.Kind == "azkivam" && c.MerchantID == "" {
+		return c, fmt.Errorf("شناسه پذیرنده ازکی‌وام لازم است")
 	}
 	if b.TestBase != "" {
 		c.Base = b.TestBase
@@ -116,7 +146,7 @@ func (b *BNPL) auth(ctx context.Context, c Credentials) (string, error) {
 			return "", e
 		}
 		if out.AccessToken == "" {
-			return "", fmt.Errorf("احراز پذیرندگی تارا انجام نشد")
+			return "", fmt.Errorf("احراز پذیرندگی انجام نشد")
 		}
 		return out.AccessToken, nil
 	}
@@ -150,12 +180,14 @@ func (b *BNPL) auth(ctx context.Context, c Credentials) (string, error) {
 type onlineEnvelope struct {
 	Successful bool `json:"successful"`
 	Response   struct {
-		Eligible    bool   `json:"eligible"`
-		Title       string `json:"title_message"`
-		Description string `json:"description"`
-		Token       string `json:"paymentToken"`
-		Page        string `json:"paymentPageUrl"`
-		Status      string `json:"status"`
+		Eligible    bool        `json:"eligible"`
+		Title       string      `json:"title_message"`
+		Description string      `json:"description"`
+		Token       string      `json:"paymentToken"`
+		Page        string      `json:"paymentPageUrl"`
+		Status      string      `json:"status"`
+		Amount      json.Number `json:"amount"`
+		Transaction string      `json:"transactionId"`
 	} `json:"response"`
 }
 
@@ -167,6 +199,8 @@ func (b *BNPL) Eligibility(ctx context.Context, g shop.Gateway, amount int64) (b
 	if e != nil {
 		return false, "", "", e
 	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
 	t, e := b.auth(ctx, c)
 	if e != nil {
 		return false, "", "", e
@@ -183,26 +217,64 @@ func cartPayload(in commerce.PaymentRequest, kind string) map[string]any {
 	sum := int64(0)
 	for i, l := range in.Lines {
 		sum += l.Price * int64(l.Quantity)
-		item := map[string]any{"id": i + 1, "name": l.Name + " / " + l.Variant, "count": l.Quantity, "amount": l.Price, "category": "storefront", "commissionType": 100}
+		name := l.Name
+		if l.Variant != "" {
+			name += " / " + l.Variant
+		}
+		item := map[string]any{"id": i + 1, "name": name, "count": l.Quantity, "amount": l.Price, "category": l.Category}
 		if kind == "torobpay" {
+			item["id"] = l.VariantID
 			item["product_id"] = l.ProductID
 			item["page_url"] = in.Origin + "/products/" + l.Slug
+		} else {
+			item["commissionType"] = 100
 		}
 		items = append(items, item)
 	}
 	total := in.Amount
-	shipmentIncluded := true
+	shipmentIncluded := in.Shipping > 0
 	if kind == "snappay" {
 		total = sum + in.Shipping
 		shipmentIncluded = false
 	}
-	cart := map[string]any{"cartId": 1, "totalAmount": total, "cartItems": items, "isShipmentIncluded": shipmentIncluded, "isTaxIncluded": true, "shippingAmount": in.Shipping, "taxAmount": 0}
-	p := map[string]any{"amount": in.Amount, "discountAmount": in.Discount, "externalSourceAmount": 0, "mobile": "0" + strings.TrimPrefix(in.Phone, "+98"), "returnURL": in.Callback, "transactionId": in.OrderID, "cartList": []any{cart}}
+	cartID := int(azkiProviderID(in.OrderID)%2_000_000_000) + 1
+	cart := map[string]any{"cartId": cartID, "totalAmount": total, "cartItems": items, "isShipmentIncluded": shipmentIncluded, "isTaxIncluded": kind == "snappay", "shippingAmount": in.Shipping, "taxAmount": 0}
+	p := map[string]any{"amount": in.Amount, "discountAmount": in.Discount, "cartList": []any{cart}}
 	if kind == "torobpay" {
 		p["paymentMethodTypeDto"] = "INSTALLMENT"
+	} else {
+		p["externalSourceAmount"] = 0
 	}
 	return p
 }
+
+func onlineRequestPayload(in commerce.PaymentRequest, kind string) (map[string]any, error) {
+	p := cartPayload(in, kind)
+	p["mobile"] = localPhone(in.Phone)
+	p["returnURL"] = in.Callback
+	p["transactionId"] = in.OrderID
+	if kind == "torobpay" {
+		callback, err := url.Parse(in.Callback)
+		if err != nil {
+			return nil, shop.ErrInvalid
+		}
+		query := callback.Query()
+		query.Set("transactionId", in.OrderID)
+		callback.RawQuery = query.Encode()
+		p["returnURL"] = callback.String()
+		p["registration_phone_number"] = localPhone(in.Phone)
+		if in.Address.Phone != "" {
+			p["mobile"] = localPhone(in.Address.Phone)
+		}
+		p["customer_full_name"] = in.Address.Name
+		p["province"] = in.Address.Province
+		p["city"] = in.Address.City
+		p["address"] = in.Address.Street
+		p["postalCode"] = in.Address.Postal
+	}
+	return p, nil
+}
+
 func (b *BNPL) Request(ctx context.Context, g shop.Gateway, in commerce.PaymentRequest) (commerce.PaymentResult, error) {
 	c, e := b.config(g)
 	if e != nil {
@@ -212,24 +284,38 @@ func (b *BNPL) Request(ctx context.Context, g shop.Gateway, in commerce.PaymentR
 	if e != nil {
 		return commerce.PaymentResult{}, e
 	}
-	phone := "0" + strings.TrimPrefix(in.Phone, "+98")
+	phone := localPhone(in.Phone)
 	switch b.Kind {
 	case "azkivam":
 		return b.azkiRequest(ctx, c, t, in)
 	case "snappay", "torobpay":
+		payload, err := onlineRequestPayload(in, b.Kind)
+		if err != nil {
+			return commerce.PaymentResult{}, err
+		}
 		var out onlineEnvelope
-		e = b.call(ctx, c, t, "POST", "/api/online/payment/v1/token", cartPayload(in, b.Kind), &out)
+		e = b.call(ctx, c, t, "POST", "/api/online/payment/v1/token", payload, &out)
 		if e != nil {
 			return commerce.PaymentResult{}, e
 		}
 		if !out.Successful || out.Response.Token == "" || !safeRedirect(out.Response.Page) {
 			return commerce.PaymentResult{}, fmt.Errorf("درگاه اعتباری توکن معتبری صادر نکرد")
 		}
+		if b.Kind == "torobpay" || out.Response.Amount != "" {
+			amount, err := out.Response.Amount.Int64()
+			if err != nil || amount != in.Amount {
+				return commerce.PaymentResult{}, fmt.Errorf("مبلغ اعلام‌شده توسط درگاه با سفارش همخوانی ندارد")
+			}
+		}
 		return commerce.PaymentResult{Authority: out.Response.Token, URL: out.Response.Page}, nil
 	case "digipay":
 		items := []map[string]any{}
 		for _, l := range in.Lines {
-			items = append(items, map[string]any{"productCode": l.VariantID, "brand": "storefront", "productType": 1, "count": l.Quantity})
+			brand := l.Brand
+			if brand == "" {
+				brand = "storefront"
+			}
+			items = append(items, map[string]any{"productCode": l.VariantID, "brand": brand, "productType": 1, "count": l.Quantity})
 		}
 		var out struct {
 			Result *struct {
@@ -238,7 +324,9 @@ func (b *BNPL) Request(ctx context.Context, g shop.Gateway, in commerce.PaymentR
 			Ticket   string `json:"ticket"`
 			Redirect string `json:"redirectUrl"`
 		}
-		e = b.call(ctx, c, t, "POST", "/tickets/business?type=11", map[string]any{"cellNumber": phone, "amount": in.Amount, "providerId": in.OrderID, "callbackUrl": in.Callback, "basketDetailsDto": map[string]any{"basketId": strings.ReplaceAll(in.OrderID, "-", "")[:30], "items": items}}, &out)
+		basketID := strings.ReplaceAll(in.OrderID, "-", "")
+		basketID = basketID[:min(len(basketID), 30)]
+		e = b.call(ctx, c, t, "POST", "/tickets/business?type=11", map[string]any{"cellNumber": phone, "amount": in.Amount, "providerId": in.OrderID, "callbackUrl": in.Callback, "basketDetailsDto": map[string]any{"basketId": basketID, "items": items}}, &out)
 		if e != nil {
 			return commerce.PaymentResult{}, e
 		}
@@ -250,6 +338,9 @@ func (b *BNPL) Request(ctx context.Context, g shop.Gateway, in commerce.PaymentR
 		items := []map[string]any{}
 		for i, item := range azkiItems(in) {
 			items = append(items, map[string]any{"name": item["name"], "code": fmt.Sprintf("item-%d", i), "count": item["count"], "unit": 5, "fee": item["amount"], "data": item["name"]})
+		}
+		if len(items) == 0 {
+			return commerce.PaymentResult{}, shop.ErrInvalid
 		}
 		var out struct {
 			Token string `json:"token"`
@@ -269,17 +360,65 @@ func safeRedirect(raw string) bool {
 	u, e := url.Parse(raw)
 	return e == nil && u.Scheme == "https" && u.Host != "" && u.User == nil
 }
-func (b *BNPL) onlineStatus(ctx context.Context, c Credentials, t, authority string) (string, error) {
+func (b *BNPL) onlineStatus(ctx context.Context, c Credentials, t string, o shop.Order) (string, error) {
 	var out onlineEnvelope
-	e := b.call(ctx, c, t, "GET", "/api/online/payment/v1/status?paymentToken="+url.QueryEscape(authority), nil, &out)
+	e := b.call(ctx, c, t, "GET", "/api/online/payment/v1/status?paymentToken="+url.QueryEscape(o.Authority), nil, &out)
 	if e != nil {
 		return "", e
 	}
-	if !out.Successful {
+	if !out.Successful || !matchesOnlineOrder(out, o) {
 		return "", fmt.Errorf("وضعیت پرداخت اعتباری نامشخص است")
 	}
 	return out.Response.Status, nil
 }
+
+func matchesOnlineOrder(out onlineEnvelope, o shop.Order) bool {
+	if transaction := out.Response.Transaction; transaction != "" && transaction != o.ID {
+		return false
+	}
+	if out.Response.Amount == "" {
+		return true
+	}
+	amount, err := out.Response.Amount.Int64()
+	return err == nil && amount == o.Quote.Total
+}
+
+func (b *BNPL) onlineOperation(ctx context.Context, c Credentials, t string, o shop.Order, operation, expected string) (string, error) {
+	var out onlineEnvelope
+	body := map[string]string{"paymentToken": o.Authority}
+	err := b.call(ctx, c, t, http.MethodPost, "/api/online/payment/v1/"+operation, body, &out)
+	if err == nil && out.Successful {
+		if !matchesOnlineOrder(out, o) {
+			return "", fmt.Errorf("پاسخ درگاه اعتباری با سفارش همخوانی ندارد")
+		}
+		return expected, nil
+	}
+	return b.onlineStatus(ctx, c, t, o)
+}
+
+func (b *BNPL) verifyOnline(ctx context.Context, c Credentials, t string, o shop.Order) (string, error) {
+	state, err := b.onlineStatus(ctx, c, t, o)
+	if err != nil {
+		return "", err
+	}
+	for attempt := 0; attempt < 2 && state == "PENDING"; attempt++ {
+		state, err = b.onlineOperation(ctx, c, t, o, "verify", "VERIFY")
+		if err != nil {
+			return "", err
+		}
+	}
+	for attempt := 0; attempt < 2 && state == "VERIFY"; attempt++ {
+		state, err = b.onlineOperation(ctx, c, t, o, "settle", "SETTLE")
+		if err != nil {
+			return "", err
+		}
+	}
+	if state != "SETTLE" {
+		return "", fmt.Errorf("تسویه پرداخت اعتباری کامل نشد؛ وضعیت نیازمند پیگیری است")
+	}
+	return o.Authority, nil
+}
+
 func (b *BNPL) Verify(ctx context.Context, g shop.Gateway, o shop.Order) (string, error) {
 	c, e := b.config(g)
 	if e != nil {
@@ -293,37 +432,7 @@ func (b *BNPL) Verify(ctx context.Context, g shop.Gateway, o shop.Order) (string
 	case "azkivam":
 		return b.azkiVerify(ctx, c, t, o)
 	case "snappay", "torobpay":
-		state, e := b.onlineStatus(ctx, c, t, o.Authority)
-		if e != nil {
-			return "", e
-		}
-		if state == "SETTLE" {
-			return o.Authority, nil
-		}
-		if state == "PENDING" {
-			var out onlineEnvelope
-			e = b.call(ctx, c, t, "POST", "/api/online/payment/v1/verify", map[string]string{"paymentToken": o.Authority}, &out)
-			if e != nil || !out.Successful {
-				state, e = b.onlineStatus(ctx, c, t, o.Authority)
-				if e != nil || state != "VERIFY" {
-					return "", fmt.Errorf("تأیید پرداخت اعتباری کامل نشد")
-				}
-			} else {
-				state = "VERIFY"
-			}
-		}
-		if state != "VERIFY" {
-			return "", fmt.Errorf("پرداخت اعتباری تأیید نشده است")
-		}
-		var out onlineEnvelope
-		e = b.call(ctx, c, t, "POST", "/api/online/payment/v1/settle", map[string]string{"paymentToken": o.Authority}, &out)
-		if e != nil || !out.Successful {
-			state, e = b.onlineStatus(ctx, c, t, o.Authority)
-			if e != nil || state != "SETTLE" {
-				return "", fmt.Errorf("تسویه پرداخت اعتباری کامل نشد؛ نیازمند پیگیری است")
-			}
-		}
-		return o.Authority, nil
+		return b.verifyOnline(ctx, c, t, o)
 	case "digipay":
 		tracking := o.Callback["trackingCode"]
 		kind := o.Callback["type"]
@@ -342,7 +451,7 @@ func (b *BNPL) Verify(ctx context.Context, g shop.Gateway, o shop.Order) (string
 		if e != nil {
 			return "", e
 		}
-		if out.Result == nil || out.Result.Status != 0 || out.Amount != o.Quote.Total || out.ProviderID != o.ID {
+		if out.Result == nil || out.Result.Status != 0 || out.Amount != o.Quote.Total || out.ProviderID != o.ID || (out.Tracking != "" && out.Tracking.String() != tracking) {
 			return "", fmt.Errorf("تأیید دیجی‌پی با سفارش همخوانی ندارد")
 		}
 		return tracking, nil
@@ -407,7 +516,7 @@ func (b *BNPL) Update(ctx context.Context, g shop.Gateway, o shop.Order) error {
 	if e != nil {
 		return e
 	}
-	in := cartPayload(commerce.PaymentRequest{OrderID: o.ID, Amount: o.Quote.Total, Shipping: o.Quote.Shipping, Discount: o.Quote.Discount, Phone: o.Phone, Lines: o.Quote.Lines}, b.Kind)
+	in := cartPayload(commerce.PaymentRequest{OrderID: o.ID, Amount: o.Quote.Total, Shipping: o.Quote.Shipping, Discount: o.Quote.Discount, Origin: b.Origin, Lines: o.Quote.Lines}, b.Kind)
 	in["paymentToken"] = o.Authority
 	var out onlineEnvelope
 	e = b.call(ctx, c, t, "POST", "/api/online/payment/v1/update", in, &out)

@@ -354,7 +354,7 @@ tunnel: ## SSH tunnel to the admin UIs on the server (Grafana, Prometheus, Alert
 
 ##@ Storefront builder
 .PHONY: storefront-check storefront-build storefront-image storefront-create
-storefront-check: ## Storefront: architecture, domain, security, Go and browser-script checks
+storefront-check: ## Storefront: architecture, domain, security and HTTP API checks
 	@scripts/storefront.sh check
 storefront-build: ## Build the storefront Go application
 	@$(MAKE) -C storefront build
@@ -380,5 +380,5 @@ manager-package: ## Package a project for upload in Manager (PROJECT_DIR, TAG, O
 	@python3 scripts/manager-package.py "$(PROJECT_DIR)" --tag "$(TAG)" --output "$(OUTPUT)"
 
 .PHONY: storefront-commerce-smoke
-storefront-commerce-smoke: ## Full opt-in local demo QA; creates labeled CMS/delivery examples and a demo order
+storefront-commerce-smoke: ## Full opt-in API QA; creates demo delivery examples and a demo order
 	@python3 scripts/storefront-commerce-smoke.py

@@ -232,11 +232,11 @@ edits and applies env files with backups, and verifies the env/tag rollback of a
 deployment and of a failed apply. Cleanup removes
 only fixture containers/files. It never reads a configured real SSH destination.
 
-## Storefront studio
+## Storefront API provisioning
 
-The **فروشگاه‌ساز** view launches independent Go SSR stores on the manager's current infrastructure host. The four-step launcher selects identity/domain/image, one of ten distinct design styles and an independent brand color, Iranian owner/developer phone numbers, optional modules and (for live stores) Kavenegar OTP configuration. It records audit intent and submits a typed request to `manager-storefront`; web/API receives neither a Docker socket nor infrastructure credentials.
+Authenticated Manager clients can list available storefront API images, commerce modules, and jobs with `GET /api/storefront/catalog`. `POST /api/storefront/create` needs a CSRF token and accepts the instance name, domain, title, owner and administrator phone numbers, an immutable image tag, and optional commerce modules. Live stores also require Kavenegar OTP credentials. Manager records each creation request in its audit log.
 
-The separate capped provisioner reuses `make storefront-create`, stores durable jobs and serializes shared nginx changes. Its bearer protocol has only catalog/create endpoints. Existing project sources, databases and containers are not arbitrary browser inputs. Read [../storefront/README.md](../storefront/README.md) for creation/release commands, demo access, credentials, crash recovery and live payment prerequisites. The initial visible sample is `http://shoptest.localhost`.
+The separate provisioner reuses `make storefront-create`, stores durable jobs, and serializes shared nginx changes. Read [the storefront README](../storefront/README.md) for the direct CLI, release, and live payment prerequisites.
 
 ## Editing CPU and memory limits
 

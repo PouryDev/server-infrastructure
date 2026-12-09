@@ -5,23 +5,43 @@ connectors:
     table:
       - statement: route() where attributes["service.namespace"] == "-no-project-"
         pipelines: [traces/tenant-default]
+      - statement: route() where attributes["service.namespace"] == "bmidemo"
+        pipelines: [traces/tenant-bmidemo]
       - statement: route() where attributes["service.namespace"] == "bodyai"
         pipelines: [traces/tenant-bodyai]
       - statement: route() where attributes["service.namespace"] == "didchi-platform"
         pipelines: [traces/tenant-didchi-platform]
       - statement: route() where attributes["service.namespace"] == "gapchi"
         pipelines: [traces/tenant-gapchi]
+      - statement: route() where attributes["service.namespace"] == "hamid"
+        pipelines: [traces/tenant-hamid]
+      - statement: route() where attributes["service.namespace"] == "iliywstore"
+        pipelines: [traces/tenant-iliywstore]
+      - statement: route() where attributes["service.namespace"] == "jemehshop"
+        pipelines: [traces/tenant-jemehshop]
       - statement: route() where attributes["service.namespace"] == "kasbnava"
         pipelines: [traces/tenant-kasbnava]
+      - statement: route() where attributes["service.namespace"] == "lenz"
+        pipelines: [traces/tenant-lenz]
       - statement: route() where attributes["service.namespace"] == "mizan-host"
         pipelines: [traces/tenant-mizan-host]
       - statement: route() where attributes["service.namespace"] == "reels-chi"
         pipelines: [traces/tenant-reels-chi]
+      - statement: route() where attributes["service.namespace"] == "shopdemo"
+        pipelines: [traces/tenant-shopdemo]
       - statement: route() where attributes["service.namespace"] == "shoptest"
         pipelines: [traces/tenant-shoptest]
+      - statement: route() where attributes["service.namespace"] == "shoptestqa"
+        pipelines: [traces/tenant-shoptestqa]
+      - statement: route() where attributes["service.namespace"] == "ulduz"
+        pipelines: [traces/tenant-ulduz]
       - statement: route() where attributes["service.namespace"] == "vetrix"
         pipelines: [traces/tenant-vetrix]
 exporters:
+  otlp/tempo-bmidemo:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: bmidemo }
   otlp/tempo-bodyai:
     endpoint: tempo:4317
     tls: { insecure: true }
@@ -34,10 +54,26 @@ exporters:
     endpoint: tempo:4317
     tls: { insecure: true }
     headers: { X-Scope-OrgID: gapchi }
+  otlp/tempo-hamid:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: hamid }
+  otlp/tempo-iliywstore:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: iliywstore }
+  otlp/tempo-jemehshop:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: jemehshop }
   otlp/tempo-kasbnava:
     endpoint: tempo:4317
     tls: { insecure: true }
     headers: { X-Scope-OrgID: kasbnava }
+  otlp/tempo-lenz:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: lenz }
   otlp/tempo-mizan-host:
     endpoint: tempo:4317
     tls: { insecure: true }
@@ -46,16 +82,31 @@ exporters:
     endpoint: tempo:4317
     tls: { insecure: true }
     headers: { X-Scope-OrgID: reels-chi }
+  otlp/tempo-shopdemo:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: shopdemo }
   otlp/tempo-shoptest:
     endpoint: tempo:4317
     tls: { insecure: true }
     headers: { X-Scope-OrgID: shoptest }
+  otlp/tempo-shoptestqa:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: shoptestqa }
+  otlp/tempo-ulduz:
+    endpoint: tempo:4317
+    tls: { insecure: true }
+    headers: { X-Scope-OrgID: ulduz }
   otlp/tempo-vetrix:
     endpoint: tempo:4317
     tls: { insecure: true }
     headers: { X-Scope-OrgID: vetrix }
 service:
   pipelines:
+    traces/tenant-bmidemo:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-bmidemo]
     traces/tenant-bodyai:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-bodyai]
@@ -65,18 +116,39 @@ service:
     traces/tenant-gapchi:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-gapchi]
+    traces/tenant-hamid:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-hamid]
+    traces/tenant-iliywstore:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-iliywstore]
+    traces/tenant-jemehshop:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-jemehshop]
     traces/tenant-kasbnava:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-kasbnava]
+    traces/tenant-lenz:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-lenz]
     traces/tenant-mizan-host:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-mizan-host]
     traces/tenant-reels-chi:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-reels-chi]
+    traces/tenant-shopdemo:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-shopdemo]
     traces/tenant-shoptest:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-shoptest]
+    traces/tenant-shoptestqa:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-shoptestqa]
+    traces/tenant-ulduz:
+      receivers: [routing/tenant]
+      exporters: [otlp/tempo-ulduz]
     traces/tenant-vetrix:
       receivers: [routing/tenant]
       exporters: [otlp/tempo-vetrix]

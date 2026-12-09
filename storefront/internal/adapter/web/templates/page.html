@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="{{.ThemeMode}}" data-storefront-template="{{.StoreTemplate}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{.ThemeColor}}"><meta name="description" content="{{.SEO.Description}}">
+<meta name="robots" content="{{.SEO.Robots}}"><link rel="canonical" href="{{.SEO.Canonical}}">
+<meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="{{.Name}}"><meta property="og:type" content="{{.SEO.Type}}"><meta property="og:title" content="{{.SEO.Title}}"><meta property="og:description" content="{{.SEO.Description}}"><meta property="og:url" content="{{.SEO.Canonical}}">{{if .SEO.Image}}<meta property="og:image" content="{{.SEO.Image}}">{{end}}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{.SEO.Title}}"><meta name="twitter:description" content="{{.SEO.Description}}">
+<script type="application/ld+json" id="storefront-structured-data">{{.SEO.JSONLD}}</script>
+<title>{{.SEO.Title}}</title>
+<link rel="icon" href="{{.Favicon}}?v={{.Version}}">
+{{if .TouchIcon}}<link rel="apple-touch-icon" href="{{.TouchIcon}}?v={{.Version}}">{{end}}
+<link rel="stylesheet" href="/assets/storefront-bundle.css?v={{.Version}}">
+<script src="/assets/storefront-bundle.js?v={{.Version}}" defer></script>
+</head>
+<body>
+<a class="skip" href="#app">رفتن به محتوای اصلی</a>
+<div id="site-header"></div>
+<main id="app" tabindex="-1">{{if .Content}}{{.Content}}{{else}}<div class="route-initial-skeleton" role="status"><span class="route-skeleton-title"></span><span class="route-skeleton-block"></span><p>در حال آماده‌سازی صفحه…</p></div>{{end}}</main>
+<script id="storefront-bootstrap" type="application/json">{{if .BootstrapJSON}}{{.BootstrapJSON}}{{else}}{}{{end}}</script>
+<footer id="site-footer"></footer>
+<div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div>
+<noscript>برای خرید آنلاین، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+</body></html>

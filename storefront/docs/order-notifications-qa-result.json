@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-11-23T18:16:46.633485+00:00",
+  "host": "bmidemo.localhost",
+  "image": "bmidemo-api:banimode-paid-notify-1795457673",
+  "health": "healthy",
+  "migration": "20261123000008_paid_order_notifications.sql",
+  "automated": {
+    "go": "make storefront-check passed: formatting, vet, lint 0 issues, all Go tests and build",
+    "database": "make storefront-integration passed: store 5.092s, bootstrap 0.329s",
+    "ui": {
+      "passed": 139,
+      "failed": 0,
+      "skipped": 0
+    },
+    "callbackConcurrency": "Two real PgBouncer transactions concurrently verify the same payment: both paid, exactly one payment.verified audit and one verified outbox row. Third callback skips provider verification.",
+    "checks": [
+      "Order registration and requesting payment do not enqueue notifications",
+      "A successful gateway Verify with nonempty authority/reference commits paid order, audit and one durable notification atomically",
+      "Failed, pending, canceled, refunded, missing-reference, unaudited and rolled-back payments do not enqueue eligible events",
+      "Sequential and concurrent duplicate callbacks cannot enqueue another notification",
+      "Legacy pending/failed creation events suppressed by migration; first future verified payment can promote an unsent legacy event once; sent tombstones retained",
+      "Claims, worker and HTTP sender reject ineligible/unpaid/free/zero-total orders before messenger network calls",
+      "Current refunded or stale unpaid orders suppressed; real paid payments awaiting fulfillment review can still notify",
+      "Telegram shared VPN and Bale direct routing preserved; no token-bearing provider errors or telemetry",
+      "Existing retry, lease, stale acknowledgement, secret encryption, target change and credential correction tests pass"
+    ],
+    "http": [
+      {
+        "path": "/readyz",
+        "status": 200,
+        "cache": "no-cache"
+      },
+      {
+        "path": "/healthz",
+        "status": 200,
+        "cache": "no-cache"
+      },
+      {
+        "path": "/api/storefront",
+        "status": 200,
+        "cache": "private, no-store"
+      },
+      {
+        "path": "/api/admin/order-notifications/status",
+        "status": 401,
+        "cache": "private, no-store"
+      },
+      {
+        "path": "/admin/integrations",
+        "status": 200,
+        "cache": "private, no-store"
+      }
+    ]
+  },
+  "browser": {
+    "paidOnlyHeading": true,
+    "paidOnlyDescription": true,
+    "paidOnlyEnableLabel": true,
+    "consoleErrors": [],
+    "proof": "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/paid-order-notifications/paid-settings.jpg",
+    "configurationEdited": false
+  },
+  "realMessagesSent": false,
+  "notificationsEnabled": false,
+  "deliverySemantics": "Only committed successful server-side gateway verification creates a notification. Payment callback deduplication guarantees one durable event per order; ambiguous messenger acknowledgement retries remain at-least-once delivery."
+}

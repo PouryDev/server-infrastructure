@@ -2,16 +2,40 @@ package bootstrap
 
 import (
 	"context"
-	"github.com/PouryDev/storefront/internal/adapter/store"
-	"github.com/PouryDev/storefront/internal/domain/shop"
 	"os"
 	"strings"
 	"time"
+
+	"github.com/PouryDev/storefront/internal/adapter/payments"
+	"github.com/PouryDev/storefront/internal/adapter/store"
+	"github.com/PouryDev/storefront/internal/domain/shop"
 )
 
 func seed(ctx context.Context, r *store.Store, demo bool) error {
 	_, e := r.Settings(ctx, false)
 	if e == nil {
+		if demo {
+			if e = enableSandboxGateways(ctx, r); e != nil {
+				return e
+			}
+			if os.Getenv("STORE_DEMO_CATALOG") == "lenz" {
+				return r.Atomic(ctx, func(ctx context.Context) error { return seedLenzCatalog(ctx, r) })
+			}
+			if os.Getenv("STORE_DEMO_CATALOG") == "hamid" {
+				return r.Atomic(ctx, func(ctx context.Context) error { return seedHamidCatalog(ctx, r) })
+			}
+			if os.Getenv("STORE_DEMO_CATALOG") == "ulduz" {
+				return r.Atomic(ctx, func(ctx context.Context) error { return seedUlduzCatalog(ctx, r) })
+			}
+			if os.Getenv("STORE_DEMO_CATALOG") == "banimode" {
+				return r.Atomic(ctx, func(ctx context.Context) error {
+					if err := seedDemoBanners(ctx, r); err != nil {
+						return err
+					}
+					return seedBanimodeCatalog(ctx, r)
+				})
+			}
+		}
 		return nil
 	}
 	if e != shop.ErrNotFound {
@@ -23,24 +47,40 @@ func seed(ctx context.Context, r *store.Store, demo bool) error {
 			id, name string
 			bnpl     bool
 		}{{"zibal", "زیبال", false}, {"zarinpal", "زرین‌پال", false}, {"snappay", "اسنپ‌پی", true}, {"digipay", "دیجی‌پی", true}, {"azkivam", "ازکی‌وام", true}, {"torobpay", "ترب‌پی", true}, {"tara", "تارا", true}} {
-			gs = append(gs, shop.Gateway{ID: g.id, Name: g.name, BNPL: g.bnpl, Policy: shop.BNPLPolicy{Mode: "all"}})
+			gateway := shop.Gateway{ID: g.id, Name: g.name, BNPL: g.bnpl, Policy: shop.BNPLPolicy{Mode: "all"}}
+			if demo {
+				payments.ConfigureSandbox(&gateway)
+			}
+			gs = append(gs, gateway)
 		}
 		if demo {
 			gs = append(gs, shop.Gateway{ID: "demo", Name: "پرداخت آزمایشی — بدون برداشت وجه", Enabled: true, Credential: "local-demo", Policy: shop.BNPLPolicy{Mode: "all"}})
 		}
-		settings := shop.Settings{Revision: 1, Name: "هِرا", Tagline: "برای زندگی، با سلیقه انتخاب کن.", Accent: "#17655d", Theme: "catalog", Modules: map[string]bool{"blog": true, "attachments": true, "discounts": true, "wishlist": true, "support": false, "analytics": true}, Sections: []shop.Section{{Kind: "hero", Title: "چیزهای ساده، حالِ خوب زندگی.", Enabled: true}, {Kind: "categories", Title: "برای هر گوشه از زندگی", Enabled: true}, {Kind: "products", Title: "انتخاب‌های این روزها", Enabled: true}, {Kind: "story", Title: "خانه، جایی برای خودت بودن.", Enabled: true}, {Kind: "blog", Title: "یادداشت‌های هِرا", Enabled: true}}, Gateways: gs, Shipping: 850000, FreeShipping: 15000000, Announcement: "ارسال رایگان برای خریدهای بالای ۱٬۵۰۰٬۰۰۰ تومان"}
-		settings.Collections = []shop.Collection{{ID: "store-picks", Name: "پیشنهادهای فروشگاه", Description: "منتخب کالاهای موجود؛ آمادهٔ انتخاب و سفارش", Mode: "automatic", Sort: "catalog", Limit: 8, InStock: true, WithBadge: true, Enabled: true}}
-		settings.Sections = append(settings.Sections[:1], append([]shop.Section{{Kind: "collection", CollectionID: "store-picks", Title: "پیشنهادهای فروشگاه", Enabled: true}}, settings.Sections[1:]...)...)
-		settings.Sections = append(settings.Sections, shop.Section{Kind: "category-products", Title: "خرید بر اساس دسته", Enabled: true})
-		if t, ok := shop.FindTheme(os.Getenv("STORE_INITIAL_THEME")); ok {
-			settings.Theme = t.ID
-			settings.Accent = t.Accent
+		settings := shop.Settings{
+			Revision:     1,
+			Name:         "هِرا",
+			Modules:      map[string]bool{"attachments": true, "discounts": true, "wishlist": true, "support": false, "analytics": true, "collections": true, "try-it-on": false},
+			Gateways:     gs,
+			Shipping:     850000,
+			FreeShipping: 15000000,
+			Theme:        shop.Theme{}.Defaults(),
 		}
-		if accent := os.Getenv("STORE_INITIAL_ACCENT"); len(accent) == 7 && strings.HasPrefix(accent, "#") {
-			settings.Accent = accent
+		if demo && os.Getenv("STORE_DEMO_CATALOG") == "banimode" {
+			settings.Name = "بانی‌مد"
+			settings.Logo = "/assets/images/logo.svg"
+			settings.Banners = banimodeBanners()
 		}
 		if title := os.Getenv("STORE_INITIAL_TITLE"); title != "" {
 			settings.Name = title
+		}
+		if demo && os.Getenv("STORE_DEMO_CATALOG") == "ulduz" {
+			initializeUlduzSettings(&settings)
+		}
+		if demo && os.Getenv("STORE_DEMO_CATALOG") == "hamid" {
+			initializeHamidSettings(&settings)
+		}
+		if demo && os.Getenv("STORE_DEMO_CATALOG") == "lenz" {
+			initializeLenzSettings(&settings)
 		}
 		if modules, ok := os.LookupEnv("STORE_INITIAL_MODULES"); ok {
 			for key := range settings.Modules {
@@ -57,6 +97,18 @@ func seed(ctx context.Context, r *store.Store, demo bool) error {
 		}
 		if !demo {
 			return nil
+		}
+		if os.Getenv("STORE_DEMO_CATALOG") == "lenz" {
+			return seedLenzCatalog(ctx, r)
+		}
+		if os.Getenv("STORE_DEMO_CATALOG") == "hamid" {
+			return seedHamidCatalog(ctx, r)
+		}
+		if os.Getenv("STORE_DEMO_CATALOG") == "ulduz" {
+			return seedUlduzCatalog(ctx, r)
+		}
+		if os.Getenv("STORE_DEMO_CATALOG") == "banimode" {
+			return seedBanimodeCatalog(ctx, r)
 		}
 		products := []shop.Product{
 			{ID: "ceramic", Slug: "ceramic-vase", Name: "گلدان سرامیکی آوا", Category: "دکور و اکسسوری", Description: "یک فرم آرام، برای گوشه‌ای از خانه. گلدان سرامیکی دست‌ساز با لعاب مات و بافت طبیعی؛ هر قطعه کمی متفاوت و منحصربه‌فرد است. مناسب شاخه‌های خشک و گل‌های تازه. ارتفاع ۲۴ سانتی‌متر، ساخت ایران.", Image: "/assets/vase.jpg", Badge: "دست‌ساز", Active: true, Variants: []shop.Variant{{ID: "ceramic-sand", Name: "ماسه‌ای", SKU: "HRA-V01", Price: 12800000, Stock: 18}, {ID: "ceramic-cream", Name: "شیری", SKU: "HRA-V02", Price: 12800000, Stock: 12}}},
@@ -87,11 +139,26 @@ func seed(ctx context.Context, r *store.Store, demo bool) error {
 				return e
 			}
 		}
-		for _, a := range []shop.Article{{ID: "01", Slug: "a-calm-corner", Title: "چطور یک گوشه آرام برای خودمان بسازیم؟", Excerpt: "با چند انتخاب کوچک، فضایی برای مکث و نفس کشیدن بسازید.", Body: "گاهی برای تغییر حال خانه، یک تغییر کوچک کافی است. یک صندلی راحت کنار پنجره، نور گرم و یک گلدان ساده می‌تواند گوشه‌ای آرام بسازد.\n\nاز رنگ‌های طبیعی شروع کنید. کرم، خاکی و سبز زیتونی با بافت چوب و لینن هماهنگ‌اند. فضای خالی را هم بخشی از طراحی بدانید.\n\nدر نهایت خانه باید شبیه شما باشد؛ با چیزهایی که دوستشان دارید و هر روز از دیدنشان حال خوبی می‌گیرید.", Image: "/assets/room.jpg", Published: true, PublishedAt: now}, {ID: "02", Slug: "care-for-ceramics", Title: "سرامیک دست‌ساز؛ زیبایی در تفاوت‌ها", Excerpt: "قصه اشیایی که رد دست سازنده را با خود دارند.", Body: "هر قطعه سرامیک دست‌ساز مسیر خودش را از خاک تا کوره طی می‌کند. تفاوت‌های کوچک رنگ و فرم، بخشی از هویت آن است.\n\nبرای نگهداری بهتر از شوینده ملایم و اسفنج نرم استفاده کنید و از تغییر دمای ناگهانی بپرهیزید.", Image: "/assets/mug.jpg", Published: true, PublishedAt: now}} {
-			if e = r.SaveArticle(ctx, a); e != nil {
-				return e
+		return nil
+	})
+}
+
+func enableSandboxGateways(ctx context.Context, r *store.Store) error {
+	return r.Atomic(ctx, func(ctx context.Context) error {
+		settings, err := r.Settings(ctx, true)
+		if err != nil {
+			return err
+		}
+		changed := false
+		for i := range settings.Gateways {
+			if payments.ConfigureSandbox(&settings.Gateways[i]) {
+				changed = true
 			}
 		}
-		return nil
+		if !changed {
+			return nil
+		}
+		settings.Revision++
+		return r.SaveSettings(ctx, settings)
 	})
 }

@@ -6,14 +6,46 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/PouryDev/storefront/internal/usecase/commerce"
 	"io"
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/PouryDev/storefront/internal/usecase/commerce"
 )
+
+const (
+	sandboxCredential = "provider-sandbox"
+	zibalOrigin       = "https://gateway.zibal.ir"
+	zibalTestMerchant = "zibal"
+	zarinpalOrigin    = "https://payment.zarinpal.com"
+	zarinpalSandbox   = "https://sandbox.zarinpal.com"
+	zarinpalTestID    = "00000000-0000-4000-8000-000000000001"
+)
+
+// ConfigureSandbox marks newly provisioned or existing demo gateway descriptors.
+// An already marked descriptor retains the owner's enabled/disabled preference.
+func ConfigureSandbox(g *shop.Gateway) bool {
+	if g.Sandbox {
+		return false
+	}
+	switch g.ID {
+	case "zibal":
+		g.Name = "زیبال آزمایشی"
+	case "zarinpal":
+		g.Name = "زرین‌پال آزمایشی"
+	default:
+		return false
+	}
+	g.Sandbox = true
+	g.Enabled = true
+	g.Credential = sandboxCredential
+	g.Description = "محیط آزمایشی رسمی ارائه‌دهنده؛ بدون برداشت وجه"
+	return true
+}
 
 type Registry struct {
 	Providers map[string]commerce.PaymentProvider
@@ -25,16 +57,23 @@ func (r Registry) Provider(id string) (commerce.PaymentProvider, bool) {
 }
 func New(demo bool, origin string) Registry {
 	r := Registry{Providers: map[string]commerce.PaymentProvider{}}
+	client := &http.Client{
+		Timeout: 15 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
 	for _, id := range []string{"zibal", "zarinpal"} {
-		r.Providers[id] = &Gateway{Kind: id, Client: &http.Client{Timeout: 15 * time.Second}}
+		r.Providers[id] = &Gateway{Kind: id, Client: client, sandbox: demo}
 	}
 	for _, id := range []string{"snappay", "digipay", "azkivam", "torobpay", "tara"} {
-		r.Providers[id] = &BNPL{Kind: id, Client: &http.Client{Timeout: 15 * time.Second, CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}}
+		if demo {
+			r.Providers[id] = Unavailable{Kind: id}
+		} else {
+			r.Providers[id] = &BNPL{Kind: id, Client: client, Origin: origin}
+		}
 	}
 	if demo {
-		for id := range r.Providers {
-			r.Providers[id] = Unavailable{Kind: id}
-		}
 		r.Providers["demo"] = &Demo{Origin: origin}
 	}
 	return r
@@ -43,10 +82,50 @@ func New(demo bool, origin string) Registry {
 type Gateway struct {
 	Kind, Base string
 	Client     *http.Client
+	sandbox    bool
 }
 
 func (g *Gateway) ID() string      { return g.Kind }
 func (g *Gateway) Available() bool { return true }
+func (g *Gateway) ValidateConfiguration(c shop.Gateway) error {
+	if g.sandbox {
+		if !c.Sandbox || c.Credential != sandboxCredential {
+			return fmt.Errorf("%w: پیکربندی درگاه آزمایشی معتبر نیست", shop.ErrInvalid)
+		}
+		return nil
+	}
+	if c.Sandbox || c.Credential == sandboxCredential ||
+		(g.Kind == "zibal" && c.Credential == zibalTestMerchant) ||
+		(g.Kind == "zarinpal" && c.Credential == zarinpalTestID) ||
+		strings.TrimSpace(c.Credential) == "" {
+		return fmt.Errorf("%w: شناسه پذیرنده درگاه معتبر نیست", shop.ErrInvalid)
+	}
+	return nil
+}
+
+func (g *Gateway) merchant(c shop.Gateway) (string, error) {
+	if err := g.ValidateConfiguration(c); err != nil {
+		return "", err
+	}
+	if !g.sandbox {
+		return c.Credential, nil
+	}
+	if g.Kind == "zibal" {
+		return zibalTestMerchant, nil
+	}
+	return zarinpalTestID, nil
+}
+
+func (g *Gateway) origin() string {
+	if g.Kind == "zibal" {
+		return zibalOrigin
+	}
+	if g.sandbox {
+		return zarinpalSandbox
+	}
+	return zarinpalOrigin
+}
+
 func (g *Gateway) post(ctx context.Context, path string, in, out any) error {
 	b, e := json.Marshal(in)
 	if e != nil {
@@ -55,9 +134,9 @@ func (g *Gateway) post(ctx context.Context, path string, in, out any) error {
 	base := g.Base
 	if base == "" {
 		if g.Kind == "zibal" {
-			base = "https://gateway.zibal.ir/v1"
+			base = g.origin() + "/v1"
 		} else {
-			base = "https://payment.zarinpal.com/pg/v4/payment"
+			base = g.origin() + "/pg/v4/payment"
 		}
 	}
 	req, e := http.NewRequestWithContext(ctx, "POST", base+path, bytes.NewReader(b))
@@ -79,15 +158,20 @@ func (g *Gateway) post(ctx context.Context, path string, in, out any) error {
 	return nil
 }
 func (g *Gateway) Request(ctx context.Context, c shop.Gateway, in commerce.PaymentRequest) (commerce.PaymentResult, error) {
-	if c.Credential == "" {
-		return commerce.PaymentResult{}, shop.ErrInvalid
+	merchant, err := g.merchant(c)
+	if err != nil {
+		return commerce.PaymentResult{}, err
 	}
 	if g.Kind == "zibal" {
 		var out struct {
 			Result  int   `json:"result"`
 			TrackID int64 `json:"trackId"`
 		}
-		e := g.post(ctx, "/request", map[string]any{"merchant": c.Credential, "amount": in.Amount, "callbackUrl": in.Callback, "description": "سفارش " + in.OrderID, "orderId": in.OrderID, "mobile": in.Phone}, &out)
+		body := map[string]any{"merchant": merchant, "amount": in.Amount, "callbackUrl": in.Callback, "description": "سفارش " + in.OrderID, "orderId": in.OrderID}
+		if !g.sandbox && in.Phone != "" {
+			body["mobile"] = localPhone(in.Phone)
+		}
+		e := g.post(ctx, "/request", body, &out)
 		if e != nil {
 			return commerce.PaymentResult{}, e
 		}
@@ -95,7 +179,7 @@ func (g *Gateway) Request(ctx context.Context, c shop.Gateway, in commerce.Payme
 			return commerce.PaymentResult{}, fmt.Errorf("زیبال درخواست پرداخت را نپذیرفت")
 		}
 		id := strconv.FormatInt(out.TrackID, 10)
-		return commerce.PaymentResult{Authority: id, URL: "https://gateway.zibal.ir/start/" + id}, nil
+		return commerce.PaymentResult{Authority: id, URL: g.origin() + "/start/" + id}, nil
 	}
 	var out struct {
 		Data struct {
@@ -103,60 +187,83 @@ func (g *Gateway) Request(ctx context.Context, c shop.Gateway, in commerce.Payme
 			Authority string `json:"authority"`
 		} `json:"data"`
 	}
-	e := g.post(ctx, "/request.json", map[string]any{"merchant_id": c.Credential, "amount": in.Amount, "currency": "IRR", "callback_url": in.Callback, "description": "سفارش " + in.OrderID, "metadata": map[string]string{"mobile": in.Phone}}, &out)
+	metadata := map[string]string{"order_id": in.OrderID}
+	if !g.sandbox && in.Phone != "" {
+		metadata["mobile"] = localPhone(in.Phone)
+	}
+	e := g.post(ctx, "/request.json", map[string]any{"merchant_id": merchant, "amount": in.Amount, "currency": "IRR", "callback_url": in.Callback, "description": "سفارش " + in.OrderID, "metadata": metadata}, &out)
 	if e != nil {
 		return commerce.PaymentResult{}, e
 	}
-	if out.Data.Code != 100 || out.Data.Authority == "" {
+	if out.Data.Code != 100 || !g.acceptsZarinpalAuthority(out.Data.Authority) {
 		return commerce.PaymentResult{}, fmt.Errorf("زرین‌پال درخواست پرداخت را نپذیرفت")
 	}
-	return commerce.PaymentResult{Authority: out.Data.Authority, URL: "https://payment.zarinpal.com/pg/StartPay/" + url.PathEscape(out.Data.Authority)}, nil
+	return commerce.PaymentResult{Authority: out.Data.Authority, URL: g.origin() + "/pg/StartPay/" + url.PathEscape(out.Data.Authority)}, nil
 }
+
+func (g *Gateway) acceptsZarinpalAuthority(authority string) bool {
+	return authority != "" && strings.HasPrefix(authority, "S") == g.sandbox
+}
+
 func (g *Gateway) Verify(ctx context.Context, c shop.Gateway, o shop.Order) (string, error) {
-	if c.Credential == "" {
-		return "", shop.ErrInvalid
+	merchant, err := g.merchant(c)
+	if err != nil {
+		return "", err
 	}
 	if g.Kind == "zibal" {
 		id, e := strconv.ParseInt(o.Authority, 10, 64)
 		if e != nil {
 			return "", e
 		}
-		var out struct {
+		type zibalVerification struct {
 			Result    int         `json:"result"`
 			Status    int         `json:"status"`
 			Amount    int64       `json:"amount"`
 			RefNumber json.Number `json:"refNumber"`
 			OrderID   string      `json:"orderId"`
 		}
-		e = g.post(ctx, "/verify", map[string]any{"merchant": c.Credential, "trackId": id}, &out)
+		var out zibalVerification
+		body := map[string]any{"merchant": merchant, "trackId": id}
+		e = g.post(ctx, "/verify", body, &out)
 		if e != nil {
 			return "", e
 		}
 		if out.Result == 201 {
-			out.Result = 0
-			if e = g.post(ctx, "/inquiry", map[string]any{"merchant": c.Credential, "trackId": id}, &out); e != nil {
+			out = zibalVerification{}
+			if e = g.post(ctx, "/inquiry", body, &out); e != nil {
 				return "", e
 			}
 		}
 		if out.Result != 100 || out.Status != 1 {
 			return "", fmt.Errorf("تأیید زیبال تکمیل نشد؛ وضعیت تراکنش باید بررسی شود")
 		}
-		if out.Amount != o.Quote.Total || out.OrderID != o.ID || out.RefNumber == "" {
+		if out.Amount != o.Quote.Total || out.OrderID != o.ID {
 			return "", fmt.Errorf("اطلاعات تأیید زیبال با سفارش همخوانی ندارد")
 		}
+		if out.RefNumber == "" {
+			// Zibal returns a null bank reference for its no-charge test merchant.
+			if g.sandbox {
+				return "TEST-ZIBAL-" + o.Authority, nil
+			}
+			return "", fmt.Errorf("زیبال شماره مرجع پرداخت را برنگرداند")
+		}
 		return out.RefNumber.String(), nil
+	}
+	if !g.acceptsZarinpalAuthority(o.Authority) {
+		return "", shop.ErrInvalid
 	}
 	var out struct {
 		Data struct {
 			Code  int         `json:"code"`
 			RefID json.Number `json:"ref_id"`
+			Order string      `json:"order_id"`
 		} `json:"data"`
 	}
-	e := g.post(ctx, "/verify.json", map[string]any{"merchant_id": c.Credential, "amount": o.Quote.Total, "authority": o.Authority}, &out)
+	e := g.post(ctx, "/verify.json", map[string]any{"merchant_id": merchant, "amount": o.Quote.Total, "authority": o.Authority}, &out)
 	if e != nil {
 		return "", e
 	}
-	if (out.Data.Code != 100 && out.Data.Code != 101) || out.Data.RefID == "" {
+	if (out.Data.Code != 100 && out.Data.Code != 101) || out.Data.RefID == "" || (out.Data.Order != "" && out.Data.Order != o.ID) {
 		return "", fmt.Errorf("پرداخت تأیید نشده است")
 	}
 	return out.Data.RefID.String(), nil

@@ -1,4 +1,4 @@
-// Package care owns verified purchase feedback and the return-request workflow.
+// Package care owns moderated customer feedback and the return-request workflow.
 package care
 
 import (
@@ -7,11 +7,13 @@ import (
 	"github.com/google/uuid"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 type Repository interface {
 	Atomic(context.Context, func(context.Context) error) error
 	Order(context.Context, string, bool) (shop.Order, error)
+	Product(context.Context, string) (shop.Product, error)
 	Purchased(context.Context, string, string) (bool, error)
 	Reviews(context.Context, string, bool) ([]shop.Review, error)
 	SaveReview(context.Context, shop.Review) error
@@ -31,22 +33,28 @@ func (s *Service) Review(ctx context.Context, u shop.User, in shop.Review) error
 	if u.ID == "" {
 		return shop.ErrForbidden
 	}
-	if in.ProductID == "" || len(in.ProductID) > 100 || in.Rating < 1 || in.Rating > 5 || strings.TrimSpace(in.Title) == "" || len(in.Title) > 200 || len(in.Body) > 5000 {
+	in.Title, in.Body = strings.TrimSpace(in.Title), strings.TrimSpace(in.Body)
+	if in.ProductID == "" || len(in.ProductID) > 100 || in.Rating < 1 || in.Rating > 5 || in.Title == "" || utf8.RuneCountInString(in.Title) > 200 || in.Body == "" || utf8.RuneCountInString(in.Body) > 4000 {
 		return shop.ErrInvalid
 	}
 	return s.repo.Atomic(ctx, func(ctx context.Context) error {
+		product, e := s.repo.Product(ctx, in.ProductID)
+		if e != nil {
+			return e
+		}
+		if !product.Active {
+			return shop.ErrNotFound
+		}
 		ok, e := s.repo.Purchased(ctx, u.ID, in.ProductID)
 		if e != nil {
 			return e
 		}
-		if !ok {
-			return shop.ErrForbidden
-		}
+		in.VerifiedPurchase = ok
 		in.ID = uuid.NewString()
 		in.UserID = u.ID
 		in.Author = strings.TrimSpace(u.Name)
 		if in.Author == "" {
-			in.Author = "خریدار فروشگاه"
+			in.Author = "کاربر فروشگاه"
 		}
 		in.Status = "pending"
 		in.CreatedAt = time.Now().UTC()

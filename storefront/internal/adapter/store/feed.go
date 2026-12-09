@@ -24,15 +24,22 @@ func (s *Store) FeedProducts(ctx context.Context, q shop.FeedQuery) (shop.FeedPa
 	if q.Sort == "date_updated_desc" {
 		order = "p.updated_at DESC,v.id DESC"
 	}
+	limit := 100
 	if q.Sort == "product_id_desc" {
 		order = "v.id DESC"
+		limit++ // Detect another page even when the last page contains exactly 100 variants.
 	}
-	rows, err := s.DB.Querier(ctx).Query(ctx, `SELECT p.data,p.created_at,p.updated_at,j,v.price,v.stock`+from+` AND ($4='' OR v.id<$4) ORDER BY `+order+` LIMIT 100 OFFSET $5`, append(args, q.BeforeID, q.Offset)...)
+	rows, err := s.DB.Querier(ctx).Query(ctx, `SELECT p.data,p.created_at,p.updated_at,j,v.price,v.stock`+from+` AND ($4='' OR v.id<$4) ORDER BY `+order+` LIMIT $5 OFFSET $6`, append(args, q.BeforeID, limit, q.Offset)...)
 	if err != nil {
 		return out, err
 	}
 	defer rows.Close()
 	for rows.Next() {
+		if len(out.Products) == 100 {
+			cursor := out.Products[len(out.Products)-1].Variants[0].ID
+			out.NextCursor = &cursor
+			break
+		}
 		var p shop.Product
 		var v shop.Variant
 		var data, model []byte

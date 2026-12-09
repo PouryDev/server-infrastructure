@@ -1,0 +1,40 @@
+{
+  "host": "bmidemo.localhost",
+  "startedAt": "2026-11-23T09:40:24.897871+00:00",
+  "status": "passed",
+  "checks": [
+    "seeded public catalog, local artwork, font, and frontend routes",
+    "demo OTP authentication, CSRF, customer/seller/admin authorization and secret masking",
+    "customer profile and saved-address persistence with ownership separation",
+    "wishlist persists across signed-in sessions with ownership, validation, deduplication and clear",
+    "BANI10 eligibility, authoritative quote, checkout idempotency, order ownership, payment replay and exact stock reservation",
+    "seller fulfillment, verified-purchase review moderation, return workflow and analytics export",
+    "seller branding persists and stale revision is rejected",
+    "seller collection create, update, public product resolution, revision conflict and delete",
+    "all optional modules disabled: clean public data, core pages and quote remain available",
+    "temporary modules, collection and branding restored",
+    "Torob, SnappShop, Gapchi and installment capabilities with protected feeds and masked admin reads"
+  ],
+  "zibal": {
+    "state": "not_requested"
+  },
+  "order": "34e612c6-3ee9-4357-a160-49e596d19b82",
+  "finishedAt": "2026-11-23T09:40:31.410041+00:00",
+  "restoration": {
+    "verified": true,
+    "modules": {
+      "analytics": true,
+      "attachments": true,
+      "collections": true,
+      "discounts": true,
+      "support": false,
+      "wishlist": true
+    },
+    "name": "بانی‌مد",
+    "theme": {
+      "primary": "#00bf6f",
+      "accent": "#ff5f55"
+    },
+    "temporaryCollectionsRemaining": false
+  }
+}

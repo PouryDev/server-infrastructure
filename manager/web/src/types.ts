@@ -60,7 +60,6 @@ export type Page =
   | "shipping"
   | "buildship"
   | "environment"
-  | "storefront"
   | "deployments";
 export type Change = {
   project: Project;

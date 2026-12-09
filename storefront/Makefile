@@ -1,4 +1,4 @@
-# Generated with make new-go-project; every Go/Node command runs inside Docker.
+# Generated with make new-go-project; Go commands run inside Docker.
 SHELL := bash
 .SHELLFLAGS := -e -o pipefail -c
 .DEFAULT_GOAL := help
@@ -30,16 +30,7 @@ test: prepare ## Run domain, architecture, HTTP and provider-contract tests
 	$(GO) go test -count=1 ./...
 build: prepare ## Build all application binaries
 	$(GO) go build ./...
-js-test: ## Test cart rendering and offline worker privacy boundaries
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --test internal/adapter/web/tests/*.test.cjs
-check: fmt-check vet lint test js-test ## Run formatting, vet, static analysis and tests
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/app.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/sw.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/navigation.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/theme-preview.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/customer.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/merchandising.js
-	docker run --rm -v "$(CURDIR)":/src:ro -w /src docker.arvancloud.ir/library/node:22-alpine node --check internal/adapter/web/assets/business.js
+check: fmt-check vet lint test ## Run formatting, vet, static analysis and tests
 tidy: prepare ## Resolve Go modules
 	$(GO) go mod tidy
 vendor: prepare ## Vendor dependencies for an offline image build

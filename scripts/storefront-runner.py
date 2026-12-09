@@ -3,6 +3,7 @@
 import concurrent.futures, hashlib, hmac, http.server, json, os, pathlib, re, subprocess, threading, time
 import urllib.parse
 from project_deployments import Projects, MAX_UPLOAD
+from storefront_modules import MODULES, provision_modules
 ROOT=pathlib.Path(os.environ.get('STOREFRONT_INFRA_ROOT','/infra'))
 DATA=pathlib.Path('/data'); DATA.mkdir(exist_ok=True)
 TOKEN=os.environ.get('MANAGER_GATEWAY_TOKEN','')
@@ -41,14 +42,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
    try:
     result=subprocess.run(['docker','image','ls','--filter','reference=storefront-api:*','--format','{{.Repository}}:{{.Tag}}'],capture_output=True,text=True,timeout=10,check=True)
     images=sorted({x for x in result.stdout.splitlines() if re.fullmatch(r'storefront-api:[a-zA-Z0-9_.-]+',x) and not x.endswith(':latest')},reverse=True)
-    catalog=json.loads((ROOT/'storefront/catalog.json').read_text())
+    modules=[{'id': key, 'name': title} for key, title in MODULES]
     jobs=[json.loads(p.read_text()) for p in sorted(DATA.glob('*.json'),reverse=True)][:100]
     journals=pathlib.Path(os.environ.get('STOREFRONT_APPS_ROOT','/apps'))/'.storefront'
     if journals.exists():
      for path in journals.glob('*.json'):
       state=json.loads(path.read_text())
       if not any(j['name']==state['name'] for j in jobs):jobs.append({'id':'existing-'+state['name'],'name':state['name'],'domain':state['domain'],'status':'ready' if state.get('done') else 'interrupted','phase':state['stage'],'url':state.get('origin',''),'createdAt':state.get('createdAt',0)})
-    catalog.update(images=images,jobs=jobs);return self.send(200,catalog)
+    return self.send(200,{'images':images,'modules':modules,'jobs':jobs})
    except Exception:return self.send(503,{'error':'Storefront catalog unavailable'})
   return self.send(404,{'error':'Unknown runner endpoint'})
  def auth(self):
@@ -76,7 +77,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
   try:
    n=int(self.headers.get('Content-Length','0'))
    if n<1 or n>4096:raise ValueError('Invalid body size')
-   req=json.loads(self.rfile.read(n));key=req.pop('key','')
+   req=json.loads(self.rfile.read(n))
+   if not isinstance(req,dict):raise ValueError('Invalid storefront request')
+   key=req.pop('key','')
+   provision_modules(req)
    if not re.fullmatch(r'[a-f0-9-]{36}',key):raise ValueError('Invalid request key')
    if not re.fullmatch(r'[a-z][a-z0-9-]{1,30}',req.get('name','')):raise ValueError('Invalid store name')
    fingerprint=hashlib.sha256(json.dumps(req,sort_keys=True).encode()).hexdigest();path=DATA/(key+'.json')

@@ -86,9 +86,14 @@ func (c *Client) Notify(ctx context.Context, token string, p shop.Product) error
 		return fmt.Errorf("torob webhook transport failed")
 	}
 	defer response.Body.Close()
-	_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 4096))
 	if response.StatusCode != http.StatusOK {
 		return fmt.Errorf("torob webhook returned status %d", response.StatusCode)
+	}
+	var acceptance struct {
+		Message string `json:"message"`
+	}
+	if err := json.NewDecoder(io.LimitReader(response.Body, 4096)).Decode(&acceptance); err != nil || acceptance.Message != "success" {
+		return fmt.Errorf("torob webhook did not acknowledge the catalog update")
 	}
 	return nil
 }
@@ -146,7 +151,7 @@ func MapProduct(origin string, p shop.Product) Product {
 	if v.Stock <= 0 {
 		price = 0
 	}
-	return Product{ID: v.ID, URL: VariantURL(origin, p, v), GroupID: p.ID, Title: limit(title, 500), Price: price, OldPrice: v.OldPrice / 10, Available: v.Stock > 0, Category: p.Category, Images: images, Description: limit(p.Description, 500), Specs: specs, Guarantee: p.Guarantee, Added: p.CreatedAt.Format(time.RFC3339), Updated: p.UpdatedAt.Format(time.RFC3339)}
+	return Product{ID: v.ID, URL: VariantURL(origin, p, v), GroupID: p.ID, Title: limit(title, 500), Price: price, OldPrice: v.OldPrice / 10, Available: v.Stock > 0, Category: limit(p.Category, 200), Images: images, Description: limit(p.Description, 500), Specs: specs, Guarantee: limit(p.Guarantee, 200), Added: p.CreatedAt.Format(time.RFC3339), Updated: p.UpdatedAt.Format(time.RFC3339)}
 }
 func contains(values []string, value string) bool {
 	for _, v := range values {

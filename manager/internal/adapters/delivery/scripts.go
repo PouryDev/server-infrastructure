@@ -188,7 +188,10 @@ if [ "$tag" != "-" ]; then
   printf 'TAG=%s\n' "$tag" > "$dir/.tag.next"
 fi
 if [ "$kind" = deploy ]; then
-  if ! compose "$release/compose.yaml" "" config --format json --no-env-resolution > "$release/rendered.next" 2> "$release/preflight.err"; then
+  # Rendering must keep inactive tool/migration definitions: the limit/env
+  # override can still refer to them. Profiles remain on the rendered services,
+  # so this does not start them during the subsequent service-scoped up.
+  if ! compose "$release/compose.yaml" "" --profile '*' config --format json --no-env-resolution > "$release/rendered.next" 2> "$release/preflight.err"; then
     restore_all; echo MANAGER_PREFLIGHT_FAILED; exit 1
   fi
   mv "$release/rendered.next" "$release/rendered.yaml"

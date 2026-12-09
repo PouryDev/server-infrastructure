@@ -2,14 +2,13 @@ package commerce
 
 import (
 	"context"
-	"fmt"
 	"strings"
 	"time"
 
 	"github.com/PouryDev/storefront/internal/domain/shop"
 )
 
-// ShipOrder snapshots the dispatch details atomically with the fulfillment state.
+// ShipOrder snapshots optional dispatch details atomically with the fulfillment state.
 func (s *Service) ShipOrder(ctx context.Context, u shop.User, id string, shipment shop.Shipment) error {
 	if !u.CanManage() {
 		return shop.ErrForbidden
@@ -26,9 +25,6 @@ func (s *Service) ShipOrder(ctx context.Context, u shop.User, id string, shipmen
 		}
 		if o.Status != "processing" || o.PaymentStatus != "paid" {
 			return shop.ErrConflict
-		}
-		if o.Quote.Delivery.Kind != "pickup" && (shipment.Carrier == "" || shipment.TrackingCode == "") {
-			return fmt.Errorf("%w: نام حمل‌کننده و کد رهگیری را وارد کنید", shop.ErrInvalid)
 		}
 		shipment.ShippedAt = time.Now().UTC()
 		o.Shipment = shipment

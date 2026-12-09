@@ -2,9 +2,21 @@ package store
 
 import (
 	"context"
+	"fmt"
 	"github.com/PouryDev/storefront/internal/domain/shop"
 	"time"
 )
+
+func (s *Store) CreateUser(ctx context.Context, u shop.User) error {
+	tag, err := s.DB.Querier(ctx).Exec(ctx, "INSERT INTO shop_users(id,phone,name,role,password_hash) VALUES($1,$2,$3,'customer',$4) ON CONFLICT DO NOTHING", u.ID, u.Phone, u.Name, u.PasswordHash)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() != 1 {
+		return fmt.Errorf("%w: حسابی با این شماره وجود دارد؛ وارد حساب شوید", shop.ErrConflict)
+	}
+	return nil
+}
 
 func (s *Store) User(ctx context.Context, id string) (shop.User, error) {
 	var u shop.User
@@ -15,6 +27,18 @@ func (s *Store) UserByPhone(ctx context.Context, p string) (shop.User, error) {
 	var u shop.User
 	e := s.DB.Querier(ctx).QueryRow(ctx, "SELECT id,phone,name,role,password_hash FROM shop_users WHERE phone=$1", p).Scan(&u.ID, &u.Phone, &u.Name, &u.Role, &u.PasswordHash)
 	return u, missing(e)
+}
+func (s *Store) UserByLogin(ctx context.Context, alias string) (shop.User, error) {
+	var u shop.User
+	err := s.DB.Querier(ctx).QueryRow(ctx, "SELECT u.id,u.phone,u.name,u.role,u.password_hash FROM shop_users u JOIN shop_login_aliases a ON a.user_id=u.id WHERE a.alias=$1", alias).Scan(&u.ID, &u.Phone, &u.Name, &u.Role, &u.PasswordHash)
+	return u, missing(err)
+}
+func (s *Store) UpgradePasswordHash(ctx context.Context, id, previous, next string) error {
+	tag, err := s.DB.Querier(ctx).Exec(ctx, "UPDATE shop_users SET password_hash=$3 WHERE id=$1 AND password_hash=$2", id, previous, next)
+	if err == nil && tag.RowsAffected() != 1 {
+		return shop.ErrConflict
+	}
+	return err
 }
 func (s *Store) SaveUser(ctx context.Context, u shop.User) error {
 	_, e := s.DB.Querier(ctx).Exec(ctx, "INSERT INTO shop_users(id,phone,name,role,password_hash) VALUES($1,$2,$3,$4,$5) ON CONFLICT(id) DO UPDATE SET name=excluded.name,password_hash=excluded.password_hash", u.ID, u.Phone, u.Name, u.Role, u.PasswordHash)

@@ -17,6 +17,10 @@ type Kavenegar struct {
 	Client        *http.Client
 }
 
+func (k Kavenegar) Configured() bool {
+	return strings.TrimSpace(k.Key) != "" && strings.TrimSpace(k.Template) != ""
+}
+
 func (k Kavenegar) Send(ctx context.Context, phone, code string) error {
 	if k.Key == "" || k.Template == "" {
 		return fmt.Errorf("SMS not configured")

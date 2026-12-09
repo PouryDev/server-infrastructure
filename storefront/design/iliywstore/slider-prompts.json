@@ -1,0 +1,46 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Responsive banners for the two active production slides only",
+  "assets": [
+    {
+      "key": "iliyw-slide-1-desktop",
+      "prompt": "Edit target: the attached original production shop photograph. Create a wide 2:1 landscape desktop hero banner for Iliywstore's charcoal-black and violet Persian ecommerce website. Preserve the same man holding the black framed Allah and dollar artwork with photographic fidelity: same real product, product details and lettering, and same person's identity, body and hands; do not invent, redraw or replace the product. Recompose the existing photograph as the left half of a polished commercial banner, with the product clearly visible and a seamless near-black #10131c / subtle violet gradient extending across the right half for RTL Persian typography. A clean editorial layout, understated violet glow, realistic photo, not an illustration, no additional objects. The text area and the photograph should feel like one finished ecommerce campaign image. Render only these exact texts, with correctly joined Persian lettering and excellent legibility: small brand: \"ایلی استور\"; large bold title: \"Iliywstore\"; prominent Persian subtitle: \"خاص بودن یعنی دکوری که هیچ‌جا ندیدی\"; violet call-to-action pill text: \"ترکیب الله و دلار\". Keep all texts and the entire important product inside a central safe area, at least 9% margin from all canvas edges; put no important text at the bottom where carousel dots appear. On mobile especially use fewer, larger text lines, no tiny captions; preserve all specified wording. Text belongs inside the raster banner itself, no webpage chrome, no extra logos, no badges, no prices, no fake discounts, no invented sale messaging. Output one finished banner, no multi-panel contact sheet, opaque background.",
+      "generatedPath": "/home/admin1/.codex-pk/generated_images/01a209a1-7386-7f93-af1f-abeb87d54756/exec-284a8eaf-fdd7-4b70-8e89-73040618fbef.png",
+      "file": "slider-1-desktop.png",
+      "sha256": "8b7dd5f6f4ad4d9761c314ec899c645fbc4215cc9dae2267db4a343a0102a70c",
+      "mediaId": "iliyw-dark-1-desktop-8b7dd5f6f4ad",
+      "bannerId": "iliyw-banner-1",
+      "variant": "desktop"
+    },
+    {
+      "key": "iliyw-slide-1-mobile",
+      "prompt": "Edit target: the attached original production shop photograph. Create a 3:2 landscape mobile slider banner, purposefully rearranged for a 390-pixel-wide phone screen for Iliywstore's charcoal-black and violet Persian ecommerce website. Preserve the same man holding the black framed Allah and dollar artwork with photographic fidelity: same real product, product details and lettering, and same person's identity, body and hands; do not invent, redraw or replace the product. Recompose the existing photograph as the left half of a polished commercial banner, with the product clearly visible and a seamless near-black #10131c / subtle violet gradient extending across the right half for RTL Persian typography. A clean editorial layout, understated violet glow, realistic photo, not an illustration, no additional objects. The text area and the photograph should feel like one finished ecommerce campaign image. Render only these exact texts, with correctly joined Persian lettering and excellent legibility: small brand: \"ایلی استور\"; large bold title: \"Iliywstore\"; large Persian subtitle on two short lines: \"خاص بودن یعنی دکوری که هیچ‌جا ندیدی\"; small violet call-to-action pill text: \"ترکیب الله و دلار\". Keep all texts and the entire important product inside a central safe area, at least 9% margin from all canvas edges; put no important text at the bottom where carousel dots appear. On mobile especially use fewer, larger text lines, no tiny captions; preserve all specified wording. Text belongs inside the raster banner itself, no webpage chrome, no extra logos, no badges, no prices, no fake discounts, no invented sale messaging. Output one finished banner, no multi-panel contact sheet, opaque background.",
+      "generatedPath": "/home/admin1/.codex-pk/generated_images/01a209a1-7386-7f93-af1f-abeb87d54756/exec-7ee16706-15fb-42ed-bab3-57778d324e24.png",
+      "file": "slider-1-mobile.png",
+      "sha256": "3437cf26878ad46fc3bcda3310227702a2bfff6045b030376d097f3b88321872",
+      "mediaId": "iliyw-dark-1-mobile-3437cf26878a",
+      "bannerId": "iliyw-banner-1",
+      "variant": "mobile"
+    },
+    {
+      "key": "iliyw-slide-3-desktop",
+      "prompt": "Edit target: the attached original production shop photograph. Create a wide 2:1 landscape desktop hero banner for Iliywstore's charcoal-black and violet Persian ecommerce website. Preserve the exact same Honda motorcycle shadow-box frame, Japanese flag, dollar rolls, black frame and the same hands holding it with photographic fidelity: same real product, product details and lettering, and same person's identity, body and hands; do not invent, redraw or replace the product. Recompose the existing photograph as the left half of a polished commercial banner, with the product clearly visible and a seamless near-black #10131c / subtle violet gradient extending across the right half for RTL Persian typography. A clean editorial layout, understated violet glow, realistic photo, not an illustration, no additional objects. The text area and the photograph should feel like one finished ecommerce campaign image. Render only these exact texts, with correctly joined Persian lettering and excellent legibility: small brand: \"ایلی استور\"; large bold Persian headline: \"تابلو باکس CB1300\"; prominent Persian subtitle: \"دوست پسرتو تبدیل به شوهر کن\"; violet call-to-action pill text: \"کلیک کن\". Keep all texts and the entire important product inside a central safe area, at least 9% margin from all canvas edges; put no important text at the bottom where carousel dots appear. On mobile especially use fewer, larger text lines, no tiny captions; preserve all specified wording. Text belongs inside the raster banner itself, no webpage chrome, no extra logos, no badges, no prices, no fake discounts, no invented sale messaging. Output one finished banner, no multi-panel contact sheet, opaque background.",
+      "generatedPath": "/home/admin1/.codex-pk/generated_images/01a209a1-7386-7f93-af1f-abeb87d54756/exec-9a8b8ad2-5234-4702-9cef-a88fe210f072.png",
+      "file": "slider-3-desktop.png",
+      "sha256": "ed4500ea6b2af5461f842a8386e8604cf20c0fd4209f3caf4fd57417f9a7feae",
+      "mediaId": "iliyw-dark-3-desktop-ed4500ea6b2a",
+      "bannerId": "iliyw-banner-3",
+      "variant": "desktop"
+    },
+    {
+      "key": "iliyw-slide-3-mobile",
+      "prompt": "Edit target: the attached original production shop photograph. Create a 3:2 landscape mobile slider banner, purposefully rearranged for a 390-pixel-wide phone screen for Iliywstore's charcoal-black and violet Persian ecommerce website. Preserve the exact same Honda motorcycle shadow-box frame, Japanese flag, dollar rolls, black frame and the same hands holding it with photographic fidelity: same real product, product details and lettering, and same person's identity, body and hands; do not invent, redraw or replace the product. Recompose the existing photograph as the left half of a polished commercial banner, with the product clearly visible and a seamless near-black #10131c / subtle violet gradient extending across the right half for RTL Persian typography. A clean editorial layout, understated violet glow, realistic photo, not an illustration, no additional objects. The text area and the photograph should feel like one finished ecommerce campaign image. Render only these exact texts, with correctly joined Persian lettering and excellent legibility: small brand: \"ایلی استور\"; large bold Persian headline: \"تابلو باکس CB1300\"; large Persian subtitle on two short lines: \"دوست پسرتو تبدیل به شوهر کن\"; small violet call-to-action pill text: \"کلیک کن\". Keep all texts and the entire important product inside a central safe area, at least 9% margin from all canvas edges; put no important text at the bottom where carousel dots appear. On mobile especially use fewer, larger text lines, no tiny captions; preserve all specified wording. Text belongs inside the raster banner itself, no webpage chrome, no extra logos, no badges, no prices, no fake discounts, no invented sale messaging. Output one finished banner, no multi-panel contact sheet, opaque background.",
+      "generatedPath": "/home/admin1/.codex-pk/generated_images/01a209a1-7386-7f93-af1f-abeb87d54756/exec-da61f7c7-92b0-43e0-ab29-815c1b08efd7.png",
+      "file": "slider-3-mobile.png",
+      "sha256": "49e3c099d920bbb37a19ddcbbb8a398e2143bc122a48a902f393c47b8eaebce0",
+      "mediaId": "iliyw-dark-3-mobile-49e3c099d920",
+      "bannerId": "iliyw-banner-3",
+      "variant": "mobile"
+    }
+  ]
+}

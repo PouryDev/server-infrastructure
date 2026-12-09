@@ -10,6 +10,8 @@ ENV GOPROXY=${GOPROXY}
 RUN if [ -d vendor ]; then export GOFLAGS="$GOFLAGS -mod=vendor"; fi; \
     go build -tags timetzdata -ldflags="-s -w" -o /out/api ./cmd/api && \
     go build -tags timetzdata -ldflags="-s -w" -o /out/migrate ./cmd/migrate && \
+    go build -tags timetzdata -ldflags="-s -w" -o /out/import-legacy ./cmd/import-legacy && \
+    go build -tags timetzdata -ldflags="-s -w" -o /out/publish-content ./cmd/publish-content && \
     echo "app:x:65532:65532::/:/sbin/nologin" > /out/passwd
 
 FROM scratch
@@ -17,6 +19,8 @@ COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certifica
 COPY --from=build /out/passwd /etc/passwd
 COPY --from=build /out/api /api
 COPY --from=build /out/migrate /migrate
+COPY --from=build /out/import-legacy /import-legacy
+COPY --from=build /out/publish-content /publish-content
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/api"]

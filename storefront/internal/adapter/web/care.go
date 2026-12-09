@@ -11,12 +11,17 @@ func (s *Server) careRoutes(m *http.ServeMux) {
 			failure(w, shop.ErrNotFound)
 			return
 		}
-		var in shop.Review
+		var in struct {
+			ProductID string `json:"productId"`
+			Rating    int    `json:"rating"`
+			Title     string `json:"title"`
+			Body      string `json:"body"`
+		}
 		if e := decode(w, r, &in); e != nil {
 			failure(w, e)
 			return
 		}
-		if e := s.Care.Review(r.Context(), u, in); e != nil {
+		if e := s.Care.Review(r.Context(), u, shop.Review{ProductID: in.ProductID, Rating: in.Rating, Title: in.Title, Body: in.Body}); e != nil {
 			failure(w, e)
 			return
 		}

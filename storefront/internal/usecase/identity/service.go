@@ -40,7 +40,7 @@ type Service struct {
 }
 
 func New(r Repository, sms SMS, secret string, demo bool) (*Service, error) {
-	h := kitauth.NewArgon2id()
+	h := legacyPasswordHasher{kitauth.NewArgon2id()}
 	dummy, e := h.Hash(uuid.NewString())
 	return &Service{Repo: r, SMS: sms, Hasher: h, Secret: []byte(secret), Demo: demo, dummy: dummy}, e
 }
@@ -59,6 +59,9 @@ func (s *Service) codeHash(phone, code string) string {
 	return hex.EncodeToString(m.Sum(nil))
 }
 func (s *Service) RequestOTP(ctx context.Context, raw, ip string) (string, error) {
+	if !s.OTPAvailable() {
+		return "", fmt.Errorf("%w: ورود پیامکی برای این فروشگاه فعال نیست؛ با رمز عبور وارد شوید", shop.ErrForbidden)
+	}
 	phone, e := shop.Phone(raw)
 	if e != nil {
 		return "", e
@@ -99,7 +102,24 @@ func (s *Service) Authenticate(ctx context.Context, raw, password, code, ip stri
 	var u shop.User
 	phone, e := shop.Phone(raw)
 	if e != nil {
-		return u, "", "", e
+		if code != "" || len(raw) > 255 || strings.TrimSpace(raw) == "" {
+			return u, "", "", shop.ErrInvalid
+		}
+		ok, err := s.Repo.Allow(ctx, "login-alias:"+Hash(ip)+":"+Hash(strings.ToLower(strings.TrimSpace(raw))), 10, 10*time.Minute)
+		if err != nil || !ok {
+			return u, "", "", fmt.Errorf("تعداد تلاش‌ها زیاد است؛ کمی بعد تلاش کنید")
+		}
+		lookup, supported := s.Repo.(interface {
+			UserByLogin(context.Context, string) (shop.User, error)
+		})
+		if supported {
+			u, e = lookup.UserByLogin(ctx, strings.ToLower(strings.TrimSpace(raw)))
+		}
+		if !supported || e != nil {
+			_, _, _ = s.Hasher.Verify(password, s.dummy)
+			return shop.User{}, "", "", fmt.Errorf("شماره همراه، نام کاربری یا رمز عبور صحیح نیست")
+		}
+		phone = u.Phone
 	}
 	ok, e := s.Repo.Allow(ctx, "login:"+Hash(ip)+":"+phone, 10, 10*time.Minute)
 	if e != nil || !ok {
@@ -110,6 +130,9 @@ func (s *Service) Authenticate(ctx context.Context, raw, password, code, ip stri
 		return u, "", "", e
 	}
 	if code != "" {
+		if !s.OTPAvailable() {
+			return shop.User{}, "", "", shop.ErrForbidden
+		}
 		valid, err := s.Repo.ConsumeOTP(ctx, phone, s.codeHash(phone, code))
 		if err != nil {
 			return u, "", "", err
@@ -128,9 +151,22 @@ func (s *Service) Authenticate(ctx context.Context, raw, password, code, ip stri
 		if e == nil && u.PasswordHash != "" {
 			hash = u.PasswordHash
 		}
-		valid, _, err := s.Hasher.Verify(password, hash)
+		valid, rehash, err := s.Hasher.Verify(password, hash)
 		if err != nil || !valid || e != nil || u.PasswordHash == "" {
 			return shop.User{}, "", "", fmt.Errorf("شماره موبایل یا رمز عبور صحیح نیست")
+		}
+		if rehash {
+			if upgrade, ok := s.Repo.(interface {
+				UpgradePasswordHash(context.Context, string, string, string) error
+			}); ok {
+				next, err := s.Hasher.Hash(password)
+				if err != nil {
+					return shop.User{}, "", "", err
+				}
+				if err = upgrade.UpgradePasswordHash(ctx, u.ID, hash, next); err != nil {
+					return shop.User{}, "", "", err
+				}
+			}
 		}
 	}
 	plain, csrf := token(), token()
@@ -147,7 +183,7 @@ func (s *Service) Logout(ctx context.Context, t string) error {
 	return s.Repo.DeleteSession(ctx, Hash(t))
 }
 func (s *Service) Password(ctx context.Context, u shop.User, password string) error {
-	if len(password) < 10 || len(password) > 128 {
+	if !validPassword(password) {
 		return fmt.Errorf("رمز باید بین ۱۰ و ۱۲۸ نویسه باشد")
 	}
 	h, e := s.Hasher.Hash(password)

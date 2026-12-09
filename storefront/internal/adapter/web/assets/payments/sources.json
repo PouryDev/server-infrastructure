@@ -1,0 +1,61 @@
+{
+  "downloadedOn": "2026-11-24",
+  "logos": [
+    {
+      "id": "zibal",
+      "url": "https://zibal.ir/_next/static/media/logo-zibal.a6e7a0b1.svg",
+      "mime": "image/svg+xml",
+      "bytes": 2093,
+      "sha256": "2b11696be1d58bfee632012570296a9d080f9d6d5540bc0cd2903fcf33231adb",
+      "asset": "/assets/payments/zibal.svg"
+    },
+    {
+      "id": "zarinpal",
+      "url": "https://www.zarinpal.com/icons/apple-touch-icon.png",
+      "mime": "image/png",
+      "bytes": 3099,
+      "sha256": "8baaaab24181b5354e6bb58b1c84d16997178c5dcfe5783c793faf7d4e0951fd",
+      "asset": "/assets/payments/zarinpal.png"
+    },
+    {
+      "id": "snappay",
+      "url": "https://snapppay.ir/wp-content/uploads/2025/10/snapppay-logo.svg",
+      "mime": "image/svg+xml",
+      "bytes": 6622,
+      "sha256": "1cff8dbe9b689243b23c66e7609b79e8b948d6c733a17bbe7f5b23f39f100e1d",
+      "asset": "/assets/payments/snappay.svg"
+    },
+    {
+      "id": "digipay",
+      "url": "https://www.mydigipay.com/bck-assets/images/logos/logo.svg",
+      "mime": "image/svg+xml",
+      "bytes": 3816,
+      "sha256": "8e019998bceeb36312e8e30ad40221043b300c214b7ae79e2c5b4a800c8e7dfb",
+      "asset": "/assets/payments/digipay.svg"
+    },
+    {
+      "id": "azkivam",
+      "url": "https://azkivam.com/img/logo/azkivam-logo.svg",
+      "mime": "image/svg+xml",
+      "bytes": 4704,
+      "sha256": "f42670f81f2fa8280cfd5f9435d72855d0e372ad8abaddeed8339cbaff6634fa",
+      "asset": "/assets/payments/azkivam.svg"
+    },
+    {
+      "id": "torobpay",
+      "url": "https://torobpay.com/apple-touch-icon.png",
+      "mime": "image/png",
+      "bytes": 1841,
+      "sha256": "55b661aceb5a7fcb9e656c8e0ef685825bc630bacc9ad3f11b1179adaeae4bd0",
+      "asset": "/assets/payments/torobpay.png"
+    },
+    {
+      "id": "tara",
+      "url": "https://tara360.ir/wp-content/uploads/2023/08/Logo-Tara-2th-1.svg",
+      "mime": "image/svg+xml",
+      "bytes": 1767,
+      "sha256": "66d12e3eb350d50ce72c069cfb2fc90e4420858c688bec28e16d94586ed8b174",
+      "asset": "/assets/payments/tara.svg"
+    }
+  ]
+}

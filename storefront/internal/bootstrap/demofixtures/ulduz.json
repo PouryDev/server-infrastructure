@@ -1,0 +1,1541 @@
+[
+  {
+    "id": "ulduz-floral-sweatshirt",
+    "slug": "floral-sweatshirt",
+    "name": "دورس گلدوزی گل",
+    "category": "دورس و بافت",
+    "brand": "مندوست",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-561455-1.jpg",
+    "images": [
+      "/assets/images/product-561455-1.jpg",
+      "/assets/images/product-561455-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "کرم",
+            "color": "#e5dac4"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-floral-sweatshirt-xs",
+        "name": "کرم / XS",
+        "sku": "ULD-01-XS",
+        "price": 6850000,
+        "oldPrice": 7850000,
+        "stock": 0,
+        "size": "XS",
+        "color": "#e5dac4",
+        "colorName": "کرم",
+        "image": "/assets/images/product-561455-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-floral-sweatshirt-s",
+        "name": "کرم / S",
+        "sku": "ULD-01-S",
+        "price": 6850000,
+        "oldPrice": 7850000,
+        "stock": 9,
+        "size": "S",
+        "color": "#e5dac4",
+        "colorName": "کرم",
+        "image": "/assets/images/product-561455-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-floral-sweatshirt-m",
+        "name": "کرم / M",
+        "sku": "ULD-01-M",
+        "price": 6850000,
+        "oldPrice": 7850000,
+        "stock": 10,
+        "size": "M",
+        "color": "#e5dac4",
+        "colorName": "کرم",
+        "image": "/assets/images/product-561455-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-floral-sweatshirt-l",
+        "name": "کرم / L",
+        "sku": "ULD-01-L",
+        "price": 6850000,
+        "oldPrice": 7850000,
+        "stock": 11,
+        "size": "L",
+        "color": "#e5dac4",
+        "colorName": "کرم",
+        "image": "/assets/images/product-561455-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-printed-bomber",
+    "slug": "printed-bomber",
+    "name": "بامبر طرح‌دار",
+    "category": "کت و رویه",
+    "brand": "تولیکا",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-510065-1.jpg",
+    "images": [
+      "/assets/images/product-510065-1.jpg",
+      "/assets/images/product-510065-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "طوسی",
+            "color": "#b9b4b1"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-printed-bomber-xs",
+        "name": "طوسی / XS",
+        "sku": "ULD-02-XS",
+        "price": 8900000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#b9b4b1",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-printed-bomber-s",
+        "name": "طوسی / S",
+        "sku": "ULD-02-S",
+        "price": 8900000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#b9b4b1",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-printed-bomber-m",
+        "name": "طوسی / M",
+        "sku": "ULD-02-M",
+        "price": 8900000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#b9b4b1",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-printed-bomber-l",
+        "name": "طوسی / L",
+        "sku": "ULD-02-L",
+        "price": 8900000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#b9b4b1",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-510065-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-striped-tee",
+    "slug": "striped-tee",
+    "name": "تیشرت راه‌راه روزمره",
+    "category": "تیشرت",
+    "brand": "آر ان اس",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-525374-1.jpg",
+    "images": [
+      "/assets/images/product-525374-1.jpg",
+      "/assets/images/product-525374-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#454344"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-striped-tee-xs",
+        "name": "مشکی / XS",
+        "sku": "ULD-03-XS",
+        "price": 3950000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#454344",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-525374-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-tee-s",
+        "name": "مشکی / S",
+        "sku": "ULD-03-S",
+        "price": 3950000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#454344",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-525374-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-tee-m",
+        "name": "مشکی / M",
+        "sku": "ULD-03-M",
+        "price": 3950000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#454344",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-525374-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-tee-l",
+        "name": "مشکی / L",
+        "sku": "ULD-03-L",
+        "price": 3950000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#454344",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-525374-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-essential-tee",
+    "slug": "essential-tee",
+    "name": "تیشرت بیسیک مشکی",
+    "category": "تیشرت",
+    "brand": "برند پی لس",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-588103-1.jpg",
+    "images": [
+      "/assets/images/product-588103-1.jpg",
+      "/assets/images/product-588103-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#252525"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-essential-tee-xs",
+        "name": "مشکی / XS",
+        "sku": "ULD-04-XS",
+        "price": 2850000,
+        "oldPrice": 3850000,
+        "stock": 8,
+        "size": "XS",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-588103-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-tee-s",
+        "name": "مشکی / S",
+        "sku": "ULD-04-S",
+        "price": 2850000,
+        "oldPrice": 3850000,
+        "stock": 9,
+        "size": "S",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-588103-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-tee-m",
+        "name": "مشکی / M",
+        "sku": "ULD-04-M",
+        "price": 2850000,
+        "oldPrice": 3850000,
+        "stock": 10,
+        "size": "M",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-588103-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-tee-l",
+        "name": "مشکی / L",
+        "sku": "ULD-04-L",
+        "price": 2850000,
+        "oldPrice": 3850000,
+        "stock": 11,
+        "size": "L",
+        "color": "#252525",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-588103-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ],
+    "attachments": [
+      {
+        "id": "design",
+        "label": "طرح دلخواه (آزمایشی و اختیاری)",
+        "min": 0,
+        "max": 1,
+        "maxBytes": 5242880,
+        "types": [
+          "image/jpeg",
+          "image/png",
+          "application/pdf"
+        ],
+        "help": "برای تست پیوست سفارش، یک تصویر یا PDF اضافه کن."
+      }
+    ]
+  },
+  {
+    "id": "ulduz-colorblock-tee",
+    "slug": "colorblock-tee",
+    "name": "تیشرت کالربلاک",
+    "category": "تیشرت",
+    "brand": "برند پی لس",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-588133-1.jpg",
+    "images": [
+      "/assets/images/product-588133-1.jpg",
+      "/assets/images/product-588133-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "آبی",
+            "color": "#325b88"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-colorblock-tee-xs",
+        "name": "آبی / XS",
+        "sku": "ULD-05-XS",
+        "price": 3650000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#325b88",
+        "colorName": "آبی",
+        "image": "/assets/images/product-588133-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-colorblock-tee-s",
+        "name": "آبی / S",
+        "sku": "ULD-05-S",
+        "price": 3650000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#325b88",
+        "colorName": "آبی",
+        "image": "/assets/images/product-588133-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-colorblock-tee-m",
+        "name": "آبی / M",
+        "sku": "ULD-05-M",
+        "price": 3650000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#325b88",
+        "colorName": "آبی",
+        "image": "/assets/images/product-588133-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-colorblock-tee-l",
+        "name": "آبی / L",
+        "sku": "ULD-05-L",
+        "price": 3650000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#325b88",
+        "colorName": "آبی",
+        "image": "/assets/images/product-588133-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-wide-pants",
+    "slug": "wide-pants",
+    "name": "شلوار بگ مشکی",
+    "category": "شلوار",
+    "brand": "تولین",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-553049-1.jpg",
+    "images": [
+      "/assets/images/product-553049-1.jpg",
+      "/assets/images/product-553049-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#2c2b2a"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-wide-pants-xs",
+        "name": "مشکی / XS",
+        "sku": "ULD-06-XS",
+        "price": 7450000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-wide-pants-s",
+        "name": "مشکی / S",
+        "sku": "ULD-06-S",
+        "price": 7450000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-wide-pants-m",
+        "name": "مشکی / M",
+        "sku": "ULD-06-M",
+        "price": 7450000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-wide-pants-l",
+        "name": "مشکی / L",
+        "sku": "ULD-06-L",
+        "price": 7450000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-553049-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-cotton-pants",
+    "slug": "cotton-pants",
+    "name": "شلوار کتان روزمره",
+    "category": "شلوار",
+    "brand": "تولیکا",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-495563-1.jpg",
+    "images": [
+      "/assets/images/product-495563-1.jpg",
+      "/assets/images/product-495563-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#2c2b2a"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-cotton-pants-xs",
+        "name": "مشکی / XS",
+        "sku": "ULD-07-XS",
+        "price": 6900000,
+        "oldPrice": 7900000,
+        "stock": 8,
+        "size": "XS",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-cotton-pants-s",
+        "name": "مشکی / S",
+        "sku": "ULD-07-S",
+        "price": 6900000,
+        "oldPrice": 7900000,
+        "stock": 9,
+        "size": "S",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-cotton-pants-m",
+        "name": "مشکی / M",
+        "sku": "ULD-07-M",
+        "price": 6900000,
+        "oldPrice": 7900000,
+        "stock": 10,
+        "size": "M",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-cotton-pants-l",
+        "name": "مشکی / L",
+        "sku": "ULD-07-L",
+        "price": 6900000,
+        "oldPrice": 7900000,
+        "stock": 11,
+        "size": "L",
+        "color": "#2c2b2a",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-495563-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-striped-knit",
+    "slug": "striped-knit",
+    "name": "پولوشرت بافت راه‌راه",
+    "category": "دورس و بافت",
+    "brand": "سوپردرای",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-508889-1.jpg",
+    "images": [
+      "/assets/images/product-508889-1.jpg",
+      "/assets/images/product-508889-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "کرم",
+            "color": "#b7ac99"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-striped-knit-xs",
+        "name": "کرم / XS",
+        "sku": "ULD-08-XS",
+        "price": 6850000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#b7ac99",
+        "colorName": "کرم",
+        "image": "/assets/images/product-508889-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-knit-s",
+        "name": "کرم / S",
+        "sku": "ULD-08-S",
+        "price": 6850000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#b7ac99",
+        "colorName": "کرم",
+        "image": "/assets/images/product-508889-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-knit-m",
+        "name": "کرم / M",
+        "sku": "ULD-08-M",
+        "price": 6850000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#b7ac99",
+        "colorName": "کرم",
+        "image": "/assets/images/product-508889-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-striped-knit-l",
+        "name": "کرم / L",
+        "sku": "ULD-08-L",
+        "price": 6850000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#b7ac99",
+        "colorName": "کرم",
+        "image": "/assets/images/product-508889-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-essential-sweater",
+    "slug": "essential-sweater",
+    "name": "پلیور ساده روزمره",
+    "category": "دورس و بافت",
+    "brand": "سوپردرای",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-565367-1.jpg",
+    "images": [
+      "/assets/images/product-565367-1.jpg",
+      "/assets/images/product-565367-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "طوسی",
+            "color": "#b7b3ae"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-essential-sweater-xs",
+        "name": "طوسی / XS",
+        "sku": "ULD-09-XS",
+        "price": 7850000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#b7b3ae",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-565367-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-sweater-s",
+        "name": "طوسی / S",
+        "sku": "ULD-09-S",
+        "price": 7850000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#b7b3ae",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-565367-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-sweater-m",
+        "name": "طوسی / M",
+        "sku": "ULD-09-M",
+        "price": 7850000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#b7b3ae",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-565367-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-essential-sweater-l",
+        "name": "طوسی / L",
+        "sku": "ULD-09-L",
+        "price": 7850000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#b7b3ae",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-565367-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-linen-layer",
+    "slug": "linen-layer",
+    "name": "کت لینن کرم",
+    "category": "کت و رویه",
+    "brand": "فلاویا",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-536552-1.jpg",
+    "images": [
+      "/assets/images/product-536552-1.jpg",
+      "/assets/images/product-536552-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "کرم",
+            "color": "#ad906e"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-linen-layer-xs",
+        "name": "کرم / XS",
+        "sku": "ULD-10-XS",
+        "price": 9850000,
+        "oldPrice": 10850000,
+        "stock": 8,
+        "size": "XS",
+        "color": "#ad906e",
+        "colorName": "کرم",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-linen-layer-s",
+        "name": "کرم / S",
+        "sku": "ULD-10-S",
+        "price": 9850000,
+        "oldPrice": 10850000,
+        "stock": 9,
+        "size": "S",
+        "color": "#ad906e",
+        "colorName": "کرم",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-linen-layer-m",
+        "name": "کرم / M",
+        "sku": "ULD-10-M",
+        "price": 9850000,
+        "oldPrice": 10850000,
+        "stock": 10,
+        "size": "M",
+        "color": "#ad906e",
+        "colorName": "کرم",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-linen-layer-l",
+        "name": "کرم / L",
+        "sku": "ULD-10-L",
+        "price": 9850000,
+        "oldPrice": 10850000,
+        "stock": 11,
+        "size": "L",
+        "color": "#ad906e",
+        "colorName": "کرم",
+        "image": "/assets/images/product-536552-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-daily-tee",
+    "slug": "daily-tee",
+    "name": "تیشرت بیسیک روزمره",
+    "category": "تیشرت",
+    "brand": "برند پی لس",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-334900-1.jpg",
+    "images": [
+      "/assets/images/product-334900-1.jpg",
+      "/assets/images/product-334900-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "مشکی",
+            "color": "#434343"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-daily-tee-xs",
+        "name": "مشکی / XS",
+        "sku": "ULD-11-XS",
+        "price": 3250000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#434343",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-334900-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-daily-tee-s",
+        "name": "مشکی / S",
+        "sku": "ULD-11-S",
+        "price": 3250000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#434343",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-334900-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-daily-tee-m",
+        "name": "مشکی / M",
+        "sku": "ULD-11-M",
+        "price": 3250000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#434343",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-334900-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-daily-tee-l",
+        "name": "مشکی / L",
+        "sku": "ULD-11-L",
+        "price": 3250000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#434343",
+        "colorName": "مشکی",
+        "image": "/assets/images/product-334900-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ulduz-casual-tee",
+    "slug": "casual-tee",
+    "name": "تیشرت راحت تابستانی",
+    "category": "تیشرت",
+    "brand": "برند پی لس",
+    "description": "این محصول و قیمت آن برای تست فروشگاه اولدوز گالری نمونه هستند. رنگ و سایز دلخواه را مشخص کنید و موجودی همان ترکیب را ببینید. مشخصات و جدول اندازه‌های واقعی پیش از فروش توسط فروشنده تکمیل می‌شوند.",
+    "image": "/assets/images/product-588109-1.jpg",
+    "images": [
+      "/assets/images/product-588109-1.jpg",
+      "/assets/images/product-588109-2.jpg"
+    ],
+    "tags": [
+      "نمونه آزمایشی",
+      "استایل روزمره",
+      "تینیجری"
+    ],
+    "badge": "تازه رسیده",
+    "active": true,
+    "specs": {
+      "کاربرد": "روزمره",
+      "نوع کاتالوگ": "نمونه آزمایشی",
+      "راهنمای سایز": "سایزها برای تست هستند؛ پیش از فروش واقعی اندازه‌ها تکمیل می‌شوند."
+    },
+    "weightGrams": 350,
+    "attributes": [
+      {
+        "id": "size",
+        "name": "سایز",
+        "options": [
+          {
+            "id": "xs",
+            "value": "XS"
+          },
+          {
+            "id": "s",
+            "value": "S"
+          },
+          {
+            "id": "m",
+            "value": "M"
+          },
+          {
+            "id": "l",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "color",
+        "name": "رنگ",
+        "options": [
+          {
+            "id": "main",
+            "value": "طوسی",
+            "color": "#aaaaaa"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "ulduz-casual-tee-xs",
+        "name": "طوسی / XS",
+        "sku": "ULD-12-XS",
+        "price": 3450000,
+        "oldPrice": 0,
+        "stock": 8,
+        "size": "XS",
+        "color": "#aaaaaa",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-588109-1.jpg",
+        "attributes": {
+          "size": "xs",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-casual-tee-s",
+        "name": "طوسی / S",
+        "sku": "ULD-12-S",
+        "price": 3450000,
+        "oldPrice": 0,
+        "stock": 9,
+        "size": "S",
+        "color": "#aaaaaa",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-588109-1.jpg",
+        "attributes": {
+          "size": "s",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-casual-tee-m",
+        "name": "طوسی / M",
+        "sku": "ULD-12-M",
+        "price": 3450000,
+        "oldPrice": 0,
+        "stock": 10,
+        "size": "M",
+        "color": "#aaaaaa",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-588109-1.jpg",
+        "attributes": {
+          "size": "m",
+          "color": "main"
+        }
+      },
+      {
+        "id": "ulduz-casual-tee-l",
+        "name": "طوسی / L",
+        "sku": "ULD-12-L",
+        "price": 3450000,
+        "oldPrice": 0,
+        "stock": 11,
+        "size": "L",
+        "color": "#aaaaaa",
+        "colorName": "طوسی",
+        "image": "/assets/images/product-588109-1.jpg",
+        "attributes": {
+          "size": "l",
+          "color": "main"
+        }
+      }
+    ]
+  }
+]

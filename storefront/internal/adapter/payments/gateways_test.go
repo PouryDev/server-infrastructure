@@ -3,11 +3,12 @@ package payments
 import (
 	"context"
 	"encoding/json"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/PouryDev/storefront/internal/usecase/commerce"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/PouryDev/storefront/internal/usecase/commerce"
 )
 
 func TestZarinpalUsesSavedRialAmount(t *testing.T) {
@@ -79,7 +80,7 @@ func TestZibalAlreadyVerifiedRequiresMatchingInquiry(t *testing.T) {
 func TestDemoCannotActivateLiveGateways(t *testing.T) {
 	demo := New(true, "http://shoptest.localhost")
 	live := New(false, "https://shop.example")
-	for _, id := range []string{"zibal", "zarinpal", "snappay", "digipay", "azkivam", "torobpay", "tara"} {
+	for _, id := range []string{"snappay", "digipay", "azkivam", "torobpay", "tara"} {
 		p, ok := demo.Provider(id)
 		if !ok || p.Available() {
 			t.Fatalf("live gateway %s available in demo", id)
@@ -94,5 +95,92 @@ func TestDemoCannotActivateLiveGateways(t *testing.T) {
 	}
 	if _, ok := live.Provider("demo"); ok {
 		t.Fatal("demo provider in live registry")
+	}
+	for _, id := range []string{"zibal", "zarinpal"} {
+		demoProvider, _ := demo.Provider(id)
+		liveProvider, _ := live.Provider(id)
+		sandbox := shop.Gateway{ID: id}
+		if !ConfigureSandbox(&sandbox) || !sandbox.Sandbox || !sandbox.Enabled {
+			t.Fatal(sandbox)
+		}
+		sandbox.Enabled = false
+		if ConfigureSandbox(&sandbox) || sandbox.Enabled {
+			t.Fatal("owner preference overwritten")
+		}
+		liveConfig := shop.Gateway{ID: id, Credential: "live-merchant"}
+		if _, err := demoProvider.Request(context.Background(), liveConfig, commerce.PaymentRequest{}); err == nil {
+			t.Fatal("live merchant accepted in demo", id)
+		}
+		if _, err := liveProvider.Request(context.Background(), sandbox, commerce.PaymentRequest{}); err == nil {
+			t.Fatal("sandbox config accepted in live shop", id)
+		}
+	}
+}
+
+func TestZarinpalSandboxUsesOfficialHostAndTestMerchant(t *testing.T) {
+	g := &Gateway{Kind: "zarinpal", sandbox: true, Client: &http.Client{
+		Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			if r.URL.Host != "sandbox.zarinpal.com" || r.URL.Path != "/pg/v4/payment/request.json" {
+				t.Fatal(r.URL)
+			}
+			var in struct {
+				Merchant string            `json:"merchant_id"`
+				Metadata map[string]string `json:"metadata"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&in); err != nil || in.Merchant != zarinpalTestID || in.Metadata["order_id"] != "order" || in.Metadata["mobile"] != "" {
+				t.Fatal(in, err)
+			}
+			w := httptest.NewRecorder()
+			_, _ = w.WriteString(`{"data":{"code":100,"authority":"S123"}}`)
+			return w.Result(), nil
+		}),
+	}}
+	cfg := shop.Gateway{ID: "zarinpal"}
+	ConfigureSandbox(&cfg)
+	result, err := g.Request(context.Background(), cfg, commerce.PaymentRequest{OrderID: "order", Amount: 150000, Phone: "+989121234567"})
+	if err != nil || result.Authority != "S123" || result.URL != "https://sandbox.zarinpal.com/pg/StartPay/S123" {
+		t.Fatal(result, err)
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestZibalSandboxKeepsVerifiedReferenceWithoutBankReference(t *testing.T) {
+	verified := false
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var in struct {
+			Merchant string `json:"merchant"`
+			TrackID  int64  `json:"trackId"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&in); err != nil || in.Merchant != zibalTestMerchant || in.TrackID != 123 {
+			t.Error(in, err)
+		}
+		if r.URL.Path == "/verify" {
+			if verified {
+				_, _ = w.Write([]byte(`{"result":201}`))
+				return
+			}
+			verified = true
+		} else if r.URL.Path != "/inquiry" {
+			t.Error(r.URL.Path)
+		}
+		_, _ = w.Write([]byte(`{"result":100,"status":1,"amount":100000,"refNumber":null,"orderId":"order"}`))
+	}))
+	defer server.Close()
+	g := Gateway{Kind: "zibal", Base: server.URL, Client: server.Client(), sandbox: true}
+	cfg := shop.Gateway{ID: "zibal"}
+	ConfigureSandbox(&cfg)
+	order := shop.Order{ID: "order", Authority: "123", Quote: shop.Quote{Total: 100000}}
+	for range 2 {
+		reference, err := g.Verify(context.Background(), cfg, order)
+		if err != nil || reference != "TEST-ZIBAL-123" {
+			t.Fatal(reference, err)
+		}
+	}
+	order.Quote.Total++
+	if _, err := g.Verify(context.Background(), cfg, order); err == nil {
+		t.Fatal("sandbox accepted amount mismatch")
 	}
 }

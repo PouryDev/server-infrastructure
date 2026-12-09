@@ -49,6 +49,7 @@ activate, disable and test it. Services opt in through `HTTP_PROXY` / `HTTPS_PRO
 set `NO_PROXY` for internal services. The host has loopback-only proxy ports 10809
 and 10808. Configuration persists in `infra_xray-data`. See the [VPN setup and
 supported links](manager/README.md#shared-outbound-vpn-client-xray).
+Go clients can use [GoKit `vpn`](gokit/README.md#shared-outbound-vpn-vpn) for explicit HTTP CONNECT/SOCKS5 dialers and transports without direct fallback.
 
 ## Go kit (`gokit/`)
 
@@ -250,6 +251,6 @@ docs/project-integration/   AGENTS.md + skill for the projects that deploy here
 
 ## Storefront product and manager launcher
 
-`storefront/` adds a Go SSR store product generated with `make new-go-project`. In the manager, **فروشگاه‌ساز** creates isolated instances on the current local/server host, with twenty design presets, mobile-only authentication, optional modules and separate customer/seller/developer access. `http://shoptest.localhost` is the local demo. See [storefront/README.md](storefront/README.md) for credentials, provider integration evidence and operating boundaries.
+`storefront/` provides a Go commerce API with phone authentication and separate customer, seller, and administrator permissions. Instances have isolated database roles, credentials, uploads, and runtime limits. See [storefront/README.md](storefront/README.md) for API checks, sandbox payment contracts, and deployment.
 
-Commands: `make storefront-check`, `make storefront-integration`, `make storefront-smoke`, `make storefront-image`, `make storefront-create` (JSON stdin), and `make storefront-release NAME=shop IMAGE=storefront-api:tag`. Build/start the launcher using `make manager-up`. No accounting/Mizan module is used.
+Commands include `make storefront-check`, `make storefront-integration`, `make storefront-smoke`, `make storefront-image`, `make storefront-create` (JSON stdin), and `make storefront-release NAME=shop IMAGE=storefront-api:tag`.

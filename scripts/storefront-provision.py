@@ -4,6 +4,7 @@ Input is JSON over stdin, never shell fragments. Secrets are generated on the ta
 Run through make storefront-create. Source .env is read only by the existing provisioner.
 """
 import contextlib, fcntl, json, os, pathlib, re, secrets, subprocess, sys, tempfile, time
+from storefront_modules import provision_modules
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def atomic(path, data):
@@ -34,19 +35,21 @@ def env_values():
 
 def main():
     req = json.load(sys.stdin)
-    if set(req)-{'name','domain','title','theme','ownerPhone','adminPhone','demo','image','modules','smsKey','smsTemplate','accent'}: raise ValueError('Unknown storefront option')
-    name=req.get('name',''); domain=req.get('domain',''); theme=req.get('theme','atelier')
+    modules = provision_modules(req)
+    name=req.get('name',''); domain=req.get('domain','')
     if not re.fullmatch(r'[a-z][a-z0-9-]{1,30}',name) or name in {'infra','manager','postgres','redis','rabbitmq','nginx','storefront'}:raise ValueError('Invalid store name')
     if not re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}',domain):raise ValueError('Invalid domain')
-    catalog=json.loads((ROOT/'storefront/catalog.json').read_text())
-    if theme not in {t['id'] for t in catalog['themes']}:raise ValueError('Invalid theme')
-    if not re.fullmatch(r'#[0-9a-fA-F]{6}',req.get('accent','#17655d')):raise ValueError('Invalid accent color')
     for k in ('ownerPhone','adminPhone'):
         if not re.fullmatch(r'\+989[0-9]{9}',req.get(k,'')):raise ValueError('Iranian owner/admin phones are required')
     if req['ownerPhone']==req['adminPhone']:raise ValueError('Owner and admin must have different phone numbers')
     demo=bool(req.get('demo',False))
+    demo_catalog=req.get('demoCatalog','')
+    if demo_catalog not in ('','banimode','ulduz','hamid','lenz') or (demo_catalog and not demo):raise ValueError('demoCatalog is only available for demo stores (banimode, ulduz, hamid or lenz)')
     if demo and not domain.endswith('.localhost'):raise ValueError('Demo mode is only allowed on .localhost')
-    if not demo and (not req.get('smsKey') or not req.get('smsTemplate')):raise ValueError('SMS credentials and OTP template are required for live stores')
+    if bool(req.get('smsKey')) != bool(req.get('smsTemplate')):raise ValueError('Provide both SMS credentials and OTP template, or leave both empty for password login')
+    auth_mock=req.get('authMock',demo)
+    if not isinstance(auth_mock,bool):raise ValueError('authMock must be boolean')
+    if auth_mock and not domain.endswith('.localhost'):raise ValueError('Mock authentication is only allowed on .localhost')
     image=req.get('image','')
     if not re.fullmatch(r'storefront-api:[a-zA-Z0-9_.-]+',image):raise ValueError('Choose a built immutable storefront image')
     env=env_values(); apps=pathlib.Path(env['APPS_DIR']); data=pathlib.Path(env['DATA_DIR']); root=apps/name
@@ -79,7 +82,7 @@ def main():
       config=root/'storefront.env'
       if not config.exists():
         owner_password=secrets.token_urlsafe(18); admin_password=secrets.token_urlsafe(18)
-        values={'STORE_INSTANCE':name,'STORE_ORIGIN':state['origin'],'STORE_SECRET':secrets.token_hex(32),'STORE_UPLOADS':'/data/uploads','STORE_DEMO':str(demo).lower(),'STORE_OWNER_PHONE':req['ownerPhone'],'STORE_OWNER_PASSWORD':owner_password,'STORE_ADMIN_PHONE':req['adminPhone'],'STORE_ADMIN_PASSWORD':admin_password,'STORE_INITIAL_THEME':theme,'STORE_INITIAL_ACCENT':req.get('accent','#17655d'),'STORE_INITIAL_TITLE':req.get('title',name),'STORE_INITIAL_MODULES':','.join(req.get('modules',['blog','attachments','discounts','analytics','wishlist'])),'KAVENEGAR_API_KEY':req.get('smsKey',''),'KAVENEGAR_TEMPLATE':req.get('smsTemplate',''),'GAPCHI_IDENTITY_SECRET':''}
+        values={'STORE_INSTANCE':name,'STORE_ORIGIN':state['origin'],'STORE_SECRET':secrets.token_hex(32),'STORE_UPLOADS':'/data/uploads','STORE_DEMO':str(demo).lower(),'STORE_AUTH_MOCK':str(auth_mock).lower(),'STORE_DEMO_CATALOG':demo_catalog,'STORE_OWNER_PHONE':req['ownerPhone'],'STORE_OWNER_PASSWORD':owner_password,'STORE_ADMIN_PHONE':req['adminPhone'],'STORE_ADMIN_PASSWORD':admin_password,'STORE_INITIAL_TITLE':req.get('title',name),'STORE_INITIAL_MODULES':','.join(modules),'KAVENEGAR_API_KEY':req.get('smsKey',''),'KAVENEGAR_TEMPLATE':req.get('smsTemplate',''),'GAPCHI_IDENTITY_SECRET':''}
         if any('\n' in str(v) or '\r' in str(v) for v in values.values()):raise ValueError('Configuration must be single-line')
         atomic(config,'\n'.join(k+'='+str(v) for k,v in values.items())+'\n')
       run(['docker','run','--rm','-v',str(data/'apps'/name)+':/data',env.get('REGISTRY','docker.arvancloud.ir')+'/library/alpine:3.24','mkdir','-p','/data/uploads'])

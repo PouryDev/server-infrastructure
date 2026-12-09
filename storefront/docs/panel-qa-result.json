@@ -1,0 +1,174 @@
+{
+  "host": "bmidemo.localhost",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "authentication, CSRF, manager boundaries and useful empty account data",
+      "status": "passed"
+    },
+    {
+      "name": "managed category hierarchy and brands: create, duplicate rejection, cycles and stale revisions",
+      "status": "passed"
+    },
+    {
+      "name": "products use canonical managed labels, nullable brandId and safe in-use deletion",
+      "status": "passed"
+    },
+    {
+      "name": "ancestor filters, automatic rules, rename propagation and versioned public navigation cache",
+      "status": "passed"
+    },
+    {
+      "name": "archive hides the entire category branch and brand without corrupting product identities",
+      "status": "passed"
+    },
+    {
+      "name": "bounded seller product and order pages expose useful totals and separate next-page records",
+      "status": "passed"
+    },
+    {
+      "name": "accurate 7/30/90-day dashboard, zero-filled Tehran buckets, revenue arithmetic and disabled analytics",
+      "status": "passed"
+    },
+    {
+      "name": "customer profile persistence, address ownership and real server-side filtered order pagination",
+      "status": "passed"
+    },
+    {
+      "name": "account, seller and admin HTML load the shared controls and current assets",
+      "status": "passed"
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "temporary customer address removed",
+      "status": "restored"
+    },
+    {
+      "name": "temporary collection removed",
+      "status": "restored"
+    },
+    {
+      "name": "temporary product archived and taxonomy detached",
+      "status": "restored"
+    },
+    {
+      "name": "temporary brand removed",
+      "status": "restored"
+    },
+    {
+      "name": "temporary category removed",
+      "status": "restored"
+    },
+    {
+      "name": "temporary category removed",
+      "status": "restored"
+    }
+  ],
+  "startedAt": "2026-11-23T11:37:04.027299+00:00",
+  "scope": "Real HTTP through shared nginx; explicitly seeded local demo only; no payments",
+  "notCovered": [
+    "Password submission: not performed in browser",
+    "Physical device and cross-browser matrix"
+  ],
+  "httpRequests": 123,
+  "finishedAt": "2026-11-23T11:37:11.312182+00:00",
+  "deployment": {
+    "image": "bmidemo-api:banimode-panels-1795436003",
+    "container": "bmidemo-bmidemo-api-1",
+    "state": "running",
+    "health": "healthy",
+    "httpSmokeImage": "bmidemo-api:banimode-panels-1795436001",
+    "note": "HTTP smoke used the same backend; subsequent changes were browser controls and responsive CSS."
+  },
+  "verification": {
+    "storefrontCheck": {
+      "status": "passed",
+      "scope": "Formatting, vet, lint (0 issues), Go tests and build"
+    },
+    "postgresIntegration": {
+      "status": "passed",
+      "packages": [
+        "internal/adapter/store",
+        "internal/bootstrap"
+      ],
+      "scope": "Shared PostgreSQL/PgBouncer: taxonomy, hierarchy, nullable brands, concurrency, outbox, pagination beyond 500 records, stock, paid order statuses, localized search and idempotent demo history"
+    },
+    "nodeTests": {
+      "status": "passed",
+      "passed": 32,
+      "skipped": 0
+    },
+    "publicTaxonomy": {
+      "httpStatus": 200,
+      "categories": 4,
+      "brands": 12
+    }
+  },
+  "browserQA": {
+    "status": "passed",
+    "viewports": [
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 768
+      },
+      {
+        "width": 1280
+      }
+    ],
+    "routes": {
+      "sellerDesktop": 11,
+      "sellerMobile": 12,
+      "adminDesktop": 5,
+      "adminMobile": 5,
+      "customerDesktop": 6,
+      "customerMobileSubpages": 5,
+      "customerMobileOverview": true
+    },
+    "checks": [
+      "Navigation, usable page content and no horizontal overflow across audited routes",
+      "Product inline required errors preserve form state; Persian price and stock input; tag chip entry",
+      "Actual product photo upload and persisted inactive sample product with null brandId",
+      "Searchable optional brand with Persian/Arabic normalization and bounded popover",
+      "Search-only picker interaction does not mark the product form dirty; drafts have no broken public view link",
+      "Mobile drawer 44px button and 20px icon; inert closed navigation, focus trap, Escape and focus restoration",
+      "Real chart point tooltip and 7/30 day controls",
+      "Seeded customer overview, address and wishlist; actual order pagination to page two",
+      "Empty customer overview includes useful actions; seller access denied for customer role",
+      "Administrator restored through normal demo authentication"
+    ],
+    "scope": "Observed desktop and responsive browser layouts, not a claim of identical pixels on every device or browser."
+  },
+  "screenshots": [
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/admin-integrations-desktop.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/customer-empty-mobile.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/customer-overview-desktop.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/customer-overview-mobile.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/product-editor-mobile.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/seller-dashboard-desktop.jpg",
+    "/home/admin1/.codex-pk/visualizations/2026/11/23/01a207a8-9cda-7823-8ce0-265fa385de3b/panels/seller-dashboard-mobile.jpg"
+  ],
+  "demoData": {
+    "customerPhone": "09120000103",
+    "customerHistory": {
+      "deliveredPaidOrders": 53,
+      "canceledOrders": 3,
+      "addresses": 1,
+      "wishlistItems": 1
+    },
+    "catalog": {
+      "publishedReferenceProducts": 25,
+      "usefulInactiveProductEditorSample": 1
+    },
+    "cleanup": "Removed only proven temporary QA taxonomy and draft records; retained all 63 orders, nonfixture stock, settings, collections and memberships.",
+    "payments": "Historical sample orders use the demo gateway; no real payment provider was called."
+  },
+  "verifiedAt": "2026-11-23T12:08:28.202176+00:00"
+}

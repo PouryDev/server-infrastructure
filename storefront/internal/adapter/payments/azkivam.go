@@ -6,11 +6,11 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"fmt"
-	"github.com/PouryDev/storefront/internal/domain/shop"
-	"github.com/PouryDev/storefront/internal/usecase/commerce"
 	"math/big"
 	"strconv"
-	"strings"
+
+	"github.com/PouryDev/storefront/internal/domain/shop"
+	"github.com/PouryDev/storefront/internal/usecase/commerce"
 )
 
 func azkiProviderID(order string) uint64 {
@@ -40,6 +40,9 @@ func azkiItems(in commerce.PaymentRequest) []map[string]any {
 	lines := []line{}
 	sum := int64(0)
 	for _, l := range in.Lines {
+		if l.Quantity <= 0 || l.Price < 0 {
+			return nil
+		}
 		total := l.Price * int64(l.Quantity)
 		sum += total
 		lines = append(lines, line{l.Name, l.Quantity, total, in.Origin + "/products/" + l.Slug})
@@ -47,6 +50,9 @@ func azkiItems(in commerce.PaymentRequest) []map[string]any {
 	if in.Shipping > 0 {
 		sum += in.Shipping
 		lines = append(lines, line{"هزینه ارسال", 1, in.Shipping, in.Origin})
+	}
+	if sum <= 0 || in.Amount <= 0 || in.Amount > sum {
+		return nil
 	}
 	items := []map[string]any{}
 	remaining := in.Amount
@@ -70,11 +76,12 @@ func azkiItems(in commerce.PaymentRequest) []map[string]any {
 	return items
 }
 func (b *BNPL) azkiRequest(ctx context.Context, c Credentials, t string, in commerce.PaymentRequest) (commerce.PaymentResult, error) {
-	if c.MerchantID == "" {
-		return commerce.PaymentResult{}, fmt.Errorf("شناسه پذیرنده ازکی‌وام لازم است")
+	items := azkiItems(in)
+	if len(items) == 0 {
+		return commerce.PaymentResult{}, shop.ErrInvalid
 	}
 	var out azkiEnvelope
-	e := b.call(ctx, c, t, "POST", "/payment/purchase", map[string]any{"amount": in.Amount, "redirect_uri": in.Callback, "fallback_uri": in.Callback, "provider_id": azkiProviderID(in.OrderID), "mobile_number": "0" + strings.TrimPrefix(in.Phone, "+98"), "merchant_id": c.MerchantID, "items": azkiItems(in)}, &out)
+	e := b.call(ctx, c, t, "POST", "/payment/purchase", map[string]any{"amount": in.Amount, "redirect_uri": in.Callback, "fallback_uri": in.Callback, "provider_id": azkiProviderID(in.OrderID), "mobile_number": localPhone(in.Phone), "merchant_id": c.MerchantID, "items": items}, &out)
 	if e != nil {
 		return commerce.PaymentResult{}, e
 	}
@@ -149,6 +156,9 @@ func BindCallback(o shop.Order, values map[string]string) (shop.Order, error) {
 		if get("transactionId") != o.ID || get("state") != "OK" {
 			return o, shop.ErrInvalid
 		}
+		if o.Gateway == "torobpay" && get("amount") == "" {
+			break // TorobPay can return only state and the transaction ID embedded in the callback URL.
+		}
 		amount, e := strconv.ParseInt(get("amount"), 10, 64)
 		if e != nil || amount != o.Quote.Total {
 			return o, shop.ErrInvalid
@@ -172,11 +182,11 @@ func BindCallback(o shop.Order, values map[string]string) (shop.Order, error) {
 			return o, shop.ErrInvalid
 		}
 	case "zibal":
-		if get("trackId") != o.Authority {
+		if o.Authority == "" || get("trackId") != o.Authority || get("success") != "1" || (get("orderId") != "" && get("orderId") != o.ID) {
 			return o, shop.ErrInvalid
 		}
 	case "zarinpal":
-		if get("Authority") != o.Authority || get("Status") != "OK" {
+		if o.Authority == "" || get("Authority") != o.Authority || get("Status") != "OK" {
 			return o, shop.ErrInvalid
 		}
 	}

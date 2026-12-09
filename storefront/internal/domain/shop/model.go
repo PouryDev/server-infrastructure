@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 )
 
 var ErrInvalid = errors.New("اطلاعات واردشده معتبر نیست")
@@ -28,6 +29,13 @@ func (u User) CanManage() bool { return u.Role == "seller" || u.Role == "admin" 
 var phoneRE = regexp.MustCompile(`^\+989[0-9]{9}$`)
 
 func Phone(raw string) (string, error) {
+	// Copied RTL phone numbers may include bidi marks or non-breaking spaces.
+	raw = strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) || unicode.Is(unicode.Cf, r) {
+			return -1
+		}
+		return r
+	}, raw)
 	raw = strings.NewReplacer("۰", "0", "۱", "1", "۲", "2", "۳", "3", "۴", "4", "۵", "5", "۶", "6", "۷", "7", "۸", "8", "۹", "9", "٠", "0", "١", "1", "٢", "2", "٣", "3", "٤", "4", "٥", "5", "٦", "6", "٧", "7", "٨", "8", "٩", "9", " ", "", "-", "", "(", "", ")", "").Replace(strings.TrimSpace(raw))
 	if strings.HasPrefix(raw, "0098") {
 		raw = "+98" + raw[4:]
@@ -63,11 +71,12 @@ func (a AttachmentRule) Validate() error {
 }
 
 type Variant struct {
-	Color     string `json:"color,omitempty"`
-	ColorName string `json:"colorName,omitempty"`
-	Size      string `json:"size,omitempty"`
-	Image     string `json:"image,omitempty"`
-	OldPrice  int64  `json:"oldPrice,omitempty"`
+	Attributes map[string]string `json:"attributes,omitempty"`
+	Color      string            `json:"color,omitempty"`
+	ColorName  string            `json:"colorName,omitempty"`
+	Size       string            `json:"size,omitempty"`
+	Image      string            `json:"image,omitempty"`
+	OldPrice   int64             `json:"oldPrice,omitempty"`
 
 	StockChange *int `json:"stockChange,omitempty"`
 
@@ -78,13 +87,21 @@ type Variant struct {
 	Stock int    `json:"stock"`
 }
 type Product struct {
-	Brand       string            `json:"brand,omitempty"`
-	Guarantee   string            `json:"guarantee,omitempty"`
-	WeightGrams int               `json:"weightGrams,omitempty"`
-	Images      []string          `json:"images,omitempty"`
-	Specs       map[string]string `json:"specs,omitempty"`
-	CreatedAt   time.Time         `json:"createdAt,omitempty"`
-	UpdatedAt   time.Time         `json:"updatedAt,omitempty"`
+	// ComplementProductIDs are merchant-curated additions, never inferred compatibility claims.
+	ComplementProductIDs []string           `json:"complementProductIds,omitempty"`
+	Attributes           []ProductAttribute `json:"attributes,omitempty"`
+	CategoryID           string             `json:"categoryId,omitempty"`
+	CategoryPath         []string           `json:"categoryPath,omitempty"`
+	BrandID              *string            `json:"brandId"`
+	BrandIDExplicit      bool               `json:"-"`
+	Tags                 []string           `json:"tags"`
+	Brand                string             `json:"brand,omitempty"`
+	Guarantee            string             `json:"guarantee,omitempty"`
+	WeightGrams          int                `json:"weightGrams,omitempty"`
+	Images               []string           `json:"images,omitempty"`
+	Specs                map[string]string  `json:"specs,omitempty"`
+	CreatedAt            time.Time          `json:"createdAt,omitempty"`
+	UpdatedAt            time.Time          `json:"updatedAt,omitempty"`
 
 	ID          string           `json:"id"`
 	Slug        string           `json:"slug"`
@@ -107,6 +124,31 @@ func (p Product) Variant(id string) (Variant, error) {
 	return Variant{}, ErrNotFound
 }
 func (p Product) Validate() error {
+	if len(p.ComplementProductIDs) > 12 {
+		return ErrInvalid
+	}
+	complements := map[string]bool{}
+	for _, id := range p.ComplementProductIDs {
+		if id == "" || id == p.ID || len(id) > 100 || complements[id] {
+			return ErrInvalid
+		}
+		complements[id] = true
+	}
+	if p.Category != "" && !meaningfulTaxonomyName(p.Category) || p.Brand != "" && !meaningfulTaxonomyName(p.Brand) {
+		return ErrInvalid
+	}
+	if err := ValidateCatalogLabels(p.CategoryPath, 16); err != nil {
+		return err
+	}
+	if len(p.CategoryID) > 100 || p.BrandID != nil && (len(*p.BrandID) > 100 || *p.BrandID == "") {
+		return ErrInvalid
+	}
+	if err := ValidateCatalogLabels(p.Tags, 50); err != nil {
+		return err
+	}
+	if err := p.ValidateAttributes(); err != nil {
+		return err
+	}
 	if err := p.ValidateDetails(); err != nil {
 		return err
 	}
@@ -115,7 +157,9 @@ func (p Product) Validate() error {
 	}
 	seen := map[string]bool{}
 	for _, v := range p.Variants {
-		if v.ID == "" || seen[v.ID] || v.Price < 10000 || v.Price > 1_000_000_000_000 || v.Stock < 0 || v.Stock > 1_000_000 || (v.StockChange != nil && (*v.StockChange < -1_000_000 || *v.StockChange > 1_000_000)) {
+		// Drafts may retain a source price below the selling minimum; publication still requires a valid price.
+		draftPrice := !p.Active && v.Price >= 0
+		if v.ID == "" || seen[v.ID] || (v.Price < 10000 && !draftPrice) || v.Price > 1_000_000_000_000 || v.Stock < 0 || v.Stock > 1_000_000 || (v.StockChange != nil && (*v.StockChange < -1_000_000 || *v.StockChange > 1_000_000)) {
 			return ErrInvalid
 		}
 		seen[v.ID] = true
@@ -149,116 +193,77 @@ func (p BNPLPolicy) Allows(product, variant string) bool {
 }
 
 type Gateway struct {
-	Description string `json:"description,omitempty"`
+	CredentialUpdates map[string]string `json:"credentialUpdates,omitempty"`
+	ClearCredential   bool              `json:"clearCredential,omitempty"`
+	Description       string            `json:"description,omitempty"`
 
 	ID         string     `json:"id"`
 	Name       string     `json:"name"`
 	Enabled    bool       `json:"enabled"`
 	BNPL       bool       `json:"bnpl"`
+	Sandbox    bool       `json:"sandbox,omitempty"`
 	Credential string     `json:"credential,omitempty"`
 	Policy     BNPLPolicy `json:"policy"`
 	Configured bool       `json:"configured"`
 }
-type SectionItem struct {
-	Title string `json:"title"`
-	Text  string `json:"text"`
-}
-type Section struct {
-	Body   string        `json:"body,omitempty"`
-	Image  string        `json:"image,omitempty"`
-	Href   string        `json:"href,omitempty"`
-	Button string        `json:"button,omitempty"`
-	Items  []SectionItem `json:"items,omitempty"`
-
-	CollectionID string `json:"collectionId,omitempty"`
-	Kind         string `json:"kind"`
-	Title        string `json:"title"`
-	Enabled      bool   `json:"enabled"`
-}
 type Settings struct {
-	DeliveryMethods []DeliveryMethod `json:"deliveryMethods"`
-	Torob           TorobSettings    `json:"torob"`
-	Pages           []ContentPage    `json:"pages"`
-	Navigation      []NavigationLink `json:"navigation"`
+	ReturnPolicy       ReturnPolicy              `json:"returnPolicy,omitempty"`
+	Announcement       string                    `json:"announcement,omitempty"`
+	Promotions         []CatalogPromotion        `json:"promotions,omitempty"`
+	Description        string                    `json:"description,omitempty"`
+	SocialLinks        []ContentLink             `json:"socialLinks,omitempty"`
+	ContentPages       map[string]ContentPage    `json:"contentPages,omitempty"`
+	OrderNotifications OrderNotificationSettings `json:"orderNotifications,omitzero"`
+	EnamadHTML         string                    `json:"enamadHtml"`
+	Theme              Theme                     `json:"theme"`
+	Banners            []PromoBanner             `json:"banners"`
+	Collections        []Collection              `json:"collections"`
+	SnappShop          MarketplaceSettings       `json:"snappshop"`
+	DeliveryMethods    []DeliveryMethod          `json:"deliveryMethods"`
+	Torob              TorobSettings             `json:"torob"`
 
-	Collections []Collection      `json:"collections"`
-	Content     map[string]string `json:"content"`
-
-	Revision      int             `json:"revision"`
-	Name          string          `json:"name"`
-	Tagline       string          `json:"tagline"`
-	Logo          string          `json:"logo"`
-	Accent        string          `json:"accent"`
-	Theme         string          `json:"theme"`
-	Modules       map[string]bool `json:"modules"`
-	Sections      []Section       `json:"sections"`
-	Gateways      []Gateway       `json:"gateways"`
-	GapchiURL     string          `json:"gapchiUrl"`
-	GapchiChannel string          `json:"gapchiChannel"`
-	Shipping      int64           `json:"shipping"`
-	FreeShipping  int64           `json:"freeShipping"`
-	Announcement  string          `json:"announcement"`
+	Revision                  int             `json:"revision"`
+	Name                      string          `json:"name"`
+	Logo                      string          `json:"logo"`
+	Modules                   map[string]bool `json:"modules"`
+	Gateways                  []Gateway       `json:"gateways"`
+	GapchiURL                 string          `json:"gapchiUrl"`
+	GapchiChannel             string          `json:"gapchiChannel"`
+	GapchiIdentitySecret      string          `json:"gapchiIdentitySecret,omitempty"`
+	GapchiIdentityConfigured  bool            `json:"gapchiIdentityConfigured"`
+	ClearGapchiIdentitySecret bool            `json:"clearGapchiIdentitySecret,omitempty"`
+	Shipping                  int64           `json:"shipping"`
+	FreeShipping              int64           `json:"freeShipping"`
 }
 
 func (s Settings) Public() Settings {
+	s.OrderNotifications = OrderNotificationSettings{}
+	s.EnamadHTML, _ = SanitizeEnamad(s.EnamadHTML)
+	s.GapchiIdentityConfigured = s.GapchiIdentitySecret != ""
+	s.GapchiIdentitySecret = ""
+	s.ClearGapchiIdentitySecret = false
 	s.Gateways = append([]Gateway(nil), s.Gateways...)
-	s.Theme = ""
 	s.Torob.Configured = s.Torob.WebhookToken != ""
 	s.Torob.WebhookToken = ""
+	s.Torob.ClearToken = false
+	s.SnappShop.Configured = s.SnappShop.Token != ""
+	s.SnappShop.Token = ""
+	s.SnappShop.ClearToken = false
 	for i := range s.Gateways {
 		s.Gateways[i].Configured = s.Gateways[i].Credential != ""
 		s.Gateways[i].Credential = ""
+		s.Gateways[i].CredentialUpdates = nil
+		s.Gateways[i].ClearCredential = false
 	}
 	return s
 }
 
-type Theme struct {
-	ID         string `json:"id"`
-	Name       string `json:"name"`
-	Category   string `json:"category"`
-	Layout     string `json:"layout"`
-	Accent     string `json:"accent"`
-	Background string `json:"background"`
-}
-
-func Themes() []Theme {
-	return []Theme{
-		{"catalog", "کلاسیک", "رسمی · کاتالوگ ساختاریافته", "formal", "#17655d", "#f6f7f9"},
-		{"orbit", "اوربیت", "استارتاپی · کارت‌های شناور", "startup", "#6040b0", "#f5f3fc"},
-		{"pulse", "پالس", "پویا · حرکت و تعامل", "motion", "#b52742", "#fff7f8"},
-		{"mono", "مونو", "مینیمال · محصولمحور", "minimal-shop", "#252525", "#fafafa"},
-		{"bazaar", "بازار", "مارکت‌پلیس · خرید سریع", "marketplace", "#b93b21", "#fff8f4"},
-		{"street", "بروت", "جسور · تایپوگرافی و خطوط", "brutalist", "#4844a8", "#f3f3fc"},
-		{"atelier", "آتلیه", "لوکس · ویترین گزیده", "luxury", "#855137", "#faf7f4"},
-		{"play", "پلی", "بازیگوش · فرم‌های نرم", "playful", "#276d59", "#f6faf7"},
-		{"journal", "ژورنال", "مجله‌ای · کشف و خرید", "editorial-shop", "#94412e", "#fcfaf6"},
-		{"terminal", "ترمینال", "فنی · مشخصات و مقایسه", "terminal", "#23715c", "#f1f7f5"},
-		{"mode", "مد", "پوشاک · ویترین تمام‌عرض", "fashion", "#963344", "#fff9fa"},
-		{"bloom", "بلوم", "زیبایی · فرم‌های نرم", "beauty", "#8b376b", "#fff6fb"},
-		{"volt", "ولت", "دیجیتال · مشخصات فنی", "electronics", "#2855bc", "#f3f6fd"},
-		{"fresh", "فرش", "سوپرمارکت · خرید روزانه", "grocery", "#23633a", "#f5faf4"},
-		{"little", "لیتل", "کودک · رنگ و بازی", "kids", "#6445a2", "#faf7ff"},
-		{"craft", "کرافت", "دست‌ساز · داستان محصول", "artisan", "#805233", "#faf7f2"},
-	}
-}
-func FindTheme(id string) (Theme, bool) {
-	// Resolve older store selections to their maintained design family.
-	aliases := map[string]string{"boutique": "atelier", "active": "pulse", "pixel": "terminal", "forge": "catalog", "drive": "catalog", "desk": "mono", "form": "atelier", "nest": "play", "aurelia": "atelier", "harvest": "bazaar", "paper": "mono"}
-	if next, ok := aliases[id]; ok {
-		id = next
-	}
-	for _, t := range Themes() {
-		if t.ID == id {
-			return t, true
-		}
-	}
-	return Theme{}, false
-}
-
 type Discount struct {
-	MinQuantity  int `json:"minQuantity"`
-	BuyQuantity  int `json:"buyQuantity"`
-	FreeQuantity int `json:"freeQuantity"`
+	Categories   []string `json:"categories"`
+	Tags         []string `json:"tags"`
+	MinQuantity  int      `json:"minQuantity"`
+	BuyQuantity  int      `json:"buyQuantity"`
+	FreeQuantity int      `json:"freeQuantity"`
 
 	ID          string    `json:"id"`
 	Code        string    `json:"code"`
@@ -286,7 +291,11 @@ type CartLine struct {
 	Attachments []string `json:"attachments"`
 }
 type OrderLine struct {
-	Slug string `json:"slug"`
+	CategoryPath []string `json:"categoryPath,omitempty"`
+	Tags         []string `json:"tags,omitempty"`
+	Slug         string   `json:"slug"`
+	Category     string   `json:"category,omitempty"`
+	Brand        string   `json:"brand,omitempty"`
 
 	ProductID   string           `json:"productId"`
 	VariantID   string           `json:"variantId"`
@@ -318,7 +327,7 @@ func (d Discount) Amount(q Quote, phone string, now time.Time, uses, customerUse
 	eligibleQty := 0
 	eligibleLines := []OrderLine{}
 	for _, l := range q.Lines {
-		if len(d.Products) == 0 && len(d.Variants) == 0 || slices.Contains(d.Products, l.ProductID) || slices.Contains(d.Variants, l.VariantID) {
+		if d.MatchesLine(l) {
 			eligible += l.Price * int64(l.Quantity)
 			eligibleQty += l.Quantity
 			eligibleLines = append(eligibleLines, l)
@@ -381,6 +390,7 @@ type Address struct {
 	Postal   string `json:"postal"`
 }
 type Order struct {
+	LegacySource string   `json:"legacySource,omitempty"`
 	Shipment     Shipment `json:"shipment"`
 	CustomerNote string   `json:"customerNote,omitempty"`
 
@@ -414,16 +424,6 @@ type Upload struct {
 	Size      int64     `json:"size"`
 	CreatedAt time.Time `json:"createdAt"`
 }
-type Article struct {
-	ID          string    `json:"id"`
-	Slug        string    `json:"slug"`
-	Title       string    `json:"title"`
-	Excerpt     string    `json:"excerpt"`
-	Body        string    `json:"body"`
-	Image       string    `json:"image"`
-	Published   bool      `json:"published"`
-	PublishedAt time.Time `json:"publishedAt"`
-}
 type Event struct {
 	Kind      string    `json:"kind"`
 	ProductID string    `json:"productId"`
@@ -449,21 +449,4 @@ type Analytics struct {
 	Products  []Metric `json:"products"`
 	Campaigns []Metric `json:"campaigns"`
 	Gateways  []Metric `json:"gateways"`
-}
-
-// Design independently varies composition, density, cards and navigation for each shipped theme.
-type Design struct{ Hero, Grid, Card, Header string }
-
-func ThemeDesign(id string) Design {
-	theme, ok := FindTheme(id)
-	if !ok {
-		theme = Themes()[0]
-	}
-	return Design{Hero: theme.Layout, Grid: theme.ID, Card: theme.ID, Header: theme.Layout}
-}
-
-func DefaultContent() map[string]string {
-	return map[string]string{
-		"heroTitle": "انتخاب‌های تازه برای هر روز شما", "brandSubtitle": "فروشگاه آنلاین شما", "heroKicker": "با سلیقه زندگی کن / مجموعه تازه", "heroText": "اشیایی که هر روز می‌بینیم، بخشی از حال خوب ما هستند. انتخاب‌هایی با فکر، برای خانه‌ای شبیه خودتان.", "heroButton": "کشف مجموعه", "heroCaption": "برای لحظه‌های آرام", "heroCaptionSub": "جزئیات، همه‌چیزند.", "storyText": "ما به چیزهایی باور داریم که با گذشت زمان، دوست‌داشتنی‌تر می‌شوند. به بافت طبیعی، به طراحی با فکر، به اشیایی که قصه دارند.", "storyText2": "هر محصول برای یک دلیل انتخاب شده: اینکه زندگی روزمره را کمی زیباتر کند.", "footerText": "انتخاب‌های کوچک، تفاوت‌های ماندگار.", "aboutText": "ما به انتخاب آگاهانه باور داریم. اشیایی باکیفیت و طراحی ماندگار که بخشی از زندگی روزمره می‌شوند.", "shippingPolicy": "هزینه ارسال پیش از پرداخت نمایش داده می‌شود. وضعیت سفارش و مراحل آماده‌سازی را از حساب کاربری پیگیری کنید.", "returnPolicy": "برای بررسی شرایط بازگشت، با پشتیبانی فروشگاه تماس بگیرید.", "contactPhone": "", "contactAddress": "", "heroImage": "/assets/hero.jpg", "storyImage": "/assets/room.jpg",
-	}
 }

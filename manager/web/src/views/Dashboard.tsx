@@ -39,7 +39,6 @@ import { BuildShip } from "./BuildShip";
 import { Environment } from "./Environment";
 import { VPN } from "./VPN";
 import { Shipping } from "./Shipping";
-import { Storefronts } from "./Storefronts";
 import { ProjectDeployment } from "./ProjectDeployment";
 
 const titles: Record<Page, string> = {
@@ -50,7 +49,6 @@ const titles: Record<Page, string> = {
   shipping: "ارسال و Deploy",
   buildship: "ساخت و ارسال",
   environment: "متغیرهای محیطی",
-  storefront: "فروشگاه‌ساز",
   deployments: "دیپلوی پروژه",
 };
 
@@ -165,7 +163,6 @@ export function Dashboard({
     { id: "shipping" as const, icon: Rocket, title: "ارسال و Deploy" },
     { id: "buildship" as const, icon: Hammer, title: "ساخت و ارسال" },
     { id: "environment" as const, icon: KeyRound, title: "متغیرهای محیطی" },
- {id:"storefront" as const,icon:Layers3,title:"فروشگاه‌ساز"},
     { id: "audit" as const, icon: History, title: "تاریخچهٔ فعالیت‌ها" },
   ];
   return (
@@ -201,7 +198,8 @@ export function Dashboard({
                 setPage(item.id);
                 setSelected(null);
               }}
-              className={page === item.id ? "nav-item active" : "nav-item"}
+              className={`nav-item${page === item.id ? " active" : ""}`}
+              aria-current={page === item.id ? "page" : undefined}
             >
               <item.icon size={19} />
               <span>{item.title}</span>
@@ -264,9 +262,7 @@ export function Dashboard({
                 مرکز کنترل /{" "}
                 {page === "projects"
                   ? "PROJECTS"
-                  : page === "storefront"
-                    ? "STOREFRONT STUDIO"
-                    : page === "deployments"
+                  : page === "deployments"
                     ? "PROJECT DEPLOYMENT"
                     : page === "shipping"
                     ? "SHIP & DEPLOY"
@@ -288,9 +284,7 @@ export function Dashboard({
               <p>
                 {page === "projects"
                   ? "وضعیت سرویس‌ها، مصرف منابع و زمان اعتبار پروژه‌ها را زیر نظر داشته باشید."
-                  : page === "storefront"
-                    ? "فروشگاه‌های مستقل را با طراحی و امکانات دلخواه روی همین میزبان راه‌اندازی کنید."
-                    : page === "deployments"
+                  : page === "deployments"
                     ? "پروژه را از همین سیستم بسازید و روی مقصد انتخاب‌شده دیپلوی کنید؛ دامنه و env مقصد همین‌جا قابل تنظیم‌اند."
                     : page === "shipping"
                     ? "imageهای محلی را مستقیم به مقصد بفرستید و زیرساخت یا پروژه‌ها را راه‌اندازی کنید."
@@ -305,11 +299,7 @@ export function Dashboard({
                       : "سلامت و مصرف سرویس‌هایی که بین پروژه‌ها مشترک هستند."}
               </p>
             </div>
-            <button
-              className="secondary"
-              onClick={() => void sync()}
-              disabled={busy}
-            >
+            <button className="secondary" onClick={() => void sync()} disabled={busy}>
               <RefreshCw size={16} className={busy ? "spin" : ""} />
               همگام‌سازی
             </button>
@@ -594,7 +584,6 @@ export function Dashboard({
                 />
               )}
               {page === "deployments" && <ProjectDeployment csrf={session.csrf} onUnauthorized={onLogout} />}
-              {page === "storefront" && <Storefronts csrf={session.csrf} onUnauthorized={onLogout}/>}
               {page === "shipping" && (
                 <Shipping csrf={session.csrf} onUnauthorized={onLogout} />
               )}
